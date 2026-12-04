@@ -55,7 +55,8 @@ export interface AdventureDefinition {
   routeNotes: string;
   trailUrl: string;
   allTrails?: { url: string; embedUrl?: string; label?: string };
-  passportStamp: { name: string; address: string; url: string };
+  lookFor?: { text: string; sources: { label: string; url: string }[] };
+  passportStamp: { name: string; address: string; url: string; detail?: string };
   badge: { name: string; unlockedImage: string; lockedImage: string };
 }
 
