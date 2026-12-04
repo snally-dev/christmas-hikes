@@ -20,6 +20,9 @@
   .detail-columns {
     grid-template-columns: 1fr;
   }
+  .route-source-links {
+    grid-template-columns: 1fr;
+  }
   .field-grid--three {
     grid-template-columns: repeat(2, 1fr);
   }
