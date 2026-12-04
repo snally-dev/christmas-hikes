@@ -39,7 +39,7 @@ export interface AdventureDefinition {
   durationLabel?: string;
   allTrailsTimeLabel?: string;
   allTrailsRouteType: "verified" | "custom";
-  statsSource?: "alltrails" | "savedRouteProfile" | "calendar" | "nps";
+  statsSource?: "alltrails" | "savedRouteProfile" | "calendar" | "nps" | "atc";
   difficulty: Difficulty;
   routeType: RouteType;
   returnsToStart: boolean;
