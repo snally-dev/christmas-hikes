@@ -160,29 +160,15 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
         )
       ) : (
         <section className="paper-card trail-explorer">
-          <h2>
-            {hike.statsSource === "nps"
-              ? "Official NPS route guide"
-              : "Route map needs confirmation"}
-          </h2>
+          <h2>Official route guide and map</h2>
           <p>
-            {hike.statsSource === "nps"
-              ? "Follow the linked NPS guide for the planned route. The AllTrails link above is an optional alternate."
-              : allTrails
-                ? "The saved AllTrails map could not be reviewed. Follow the planned route notes only after confirming the map and current park conditions."
-                : "A route map has not been supplied for this planned route. Follow the route notes only after confirming the path and current park conditions."}
+            {allTrails
+              ? "Use the official route page and map for the planned hike. The AllTrails link above is a separate route option."
+              : "Use the official route page and map for the planned hike. Review the route notes and current park conditions before setting out."}
           </p>
-          {hike.statsSource === "nps" && (
-            <a className="text-link" href={hike.trailUrl} target="_blank" rel="noreferrer">
-              Open official NPS route guide <ExternalLink size={16} />
-            </a>
-          )}
-          {allTrails && hike.statsSource !== "nps" && (
-            <a className="text-link" href={allTrails} target="_blank" rel="noreferrer">
-              {hike.allTrails?.label ?? "Open the saved route in AllTrails"}{" "}
-              <ExternalLink size={16} />
-            </a>
-          )}
+          <a className="text-link" href={hike.trailUrl} target="_blank" rel="noreferrer">
+            Open official route page <ExternalLink size={16} />
+          </a>
         </section>
       )}
 
