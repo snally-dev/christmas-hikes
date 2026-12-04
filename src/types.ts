@@ -21,6 +21,9 @@ export interface AdventureDefinition {
   parkCode: string;
   parkUrl: string;
   address: string;
+  arrivalNote?: string;
+  feeNote?: string;
+  feeUrl?: string;
   trailhead: {
     name: string;
     coordinates: { latitude: number; longitude: number };
@@ -55,6 +58,10 @@ export interface AdventureDefinition {
   routeNotes: string;
   trailUrl: string;
   allTrails?: { url: string; embedUrl?: string; label?: string };
+  routeSources?: {
+    nps: { url: string; description: string };
+    allTrails: { url: string; description: string };
+  };
   lookFor?: { text: string; sources: { label: string; url: string }[] };
   passportStamp: { name: string; address: string; url: string; detail?: string };
   badge: { name: string; unlockedImage: string; lockedImage: string };
