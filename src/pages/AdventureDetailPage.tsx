@@ -167,7 +167,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
               : "Use the official route page and map for the planned hike. Review the route notes and current park conditions before setting out."}
           </p>
           <a className="text-link" href={hike.trailUrl} target="_blank" rel="noreferrer">
-            Open official route page <ExternalLink size={16} />
+            Open official route guide or map <ExternalLink size={16} />
           </a>
         </section>
       )}
@@ -208,7 +208,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
           </ul>
           <p className="route-notes">{hike.routeNotes}</p>
           {hike.lookFor && (
-            <aside className="look-for-story" aria-labelledby="look-for-title">
+            <aside className="look-for-story" aria-label="Look for">
               <span className="eyebrow">Look for</span>
               <h3 id="look-for-title">A story along the way</h3>
               <p>{hike.lookFor.text}</p>
@@ -224,7 +224,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             </aside>
           )}
           <a className="text-link" href={hike.trailUrl} target="_blank" rel="noreferrer">
-            Official trail guide <ExternalLink size={16} />
+            Official route guide or map <ExternalLink size={16} />
           </a>
           {hike.resources && (
             <ul className="resource-links">
@@ -270,7 +270,9 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             <span className="eyebrow">Passport stamp</span>
             <h2>{hike.passportStamp.name}</h2>
             <p>{hike.passportStamp.address}</p>
-            {hike.passportStamp.detail && <p className="passport-detail">{hike.passportStamp.detail}</p>}
+            {hike.passportStamp.detail && (
+              <p className="passport-detail">{hike.passportStamp.detail}</p>
+            )}
             <a className="text-link" href={hike.passportStamp.url} target="_blank" rel="noreferrer">
               Visitor information <ExternalLink size={16} />
             </a>
