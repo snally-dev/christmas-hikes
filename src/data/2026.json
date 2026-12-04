@@ -14,6 +14,9 @@
       "parkCode": "cato",
       "parkUrl": "https://www.nps.gov/cato/index.htm",
       "address": "14707 Park Central Road, Thurmont, MD 21788, USA",
+      "arrivalNote": "The parking pin is the gravel lot across from the Visitor Center. Start the Blue Blazes trail from the lot, then continue on the planned headquarters leg.",
+      "feeNote": "No entrance fee is required at Catoctin Mountain Park.",
+      "feeUrl": "https://www.nps.gov/cato/planyourvisit/fees.htm",
       "trailhead": {
         "name": "Gravel parking lot across from Catoctin Visitor Center",
         "coordinates": {
@@ -101,7 +104,17 @@
         "Find the wooden footbridge by the trailhead.",
         "Follow the orange blazes on the Park Headquarters leg, then retrace your route."
       ],
-      "distanceLabel": "≈2.43 miles (planned combined route)"
+      "distanceLabel": "≈2.43 miles (planned combined route)",
+      "routeSources": {
+        "nps": {
+          "url": "https://www.nps.gov/cato/planyourvisit/east-hiking-trails.htm",
+          "description": "Catoctin East Hiking Trails"
+        },
+        "allTrails": {
+          "url": "https://www.alltrails.com/trail/us/maryland/blue-blazes-whiskey-still-trail",
+          "description": "Blue Blazes Whiskey Still Trail · 0.6-mile still spur"
+        }
+      }
     },
     {
       "id": 2,
@@ -111,6 +124,9 @@
       "parkCode": "mono",
       "parkUrl": "https://www.nps.gov/mono/index.htm",
       "address": "Approximately 4280 Baker Valley Road, Frederick, MD 21704, USA",
+      "arrivalNote": "Go to Worthington Farm parking near Worthington House. This is separate from the Visitor Center at 5201 Urbana Pike, which is the stamp stop.",
+      "feeNote": "Monocacy National Battlefield has no entrance fee.",
+      "feeUrl": "https://www.nps.gov/mono/planyourvisit/fees.htm",
       "trailhead": {
         "name": "Worthington Farm parking near the historic house",
         "coordinates": {
@@ -213,7 +229,17 @@
       "statsSource": "nps",
       "distanceLabel": "1.9 miles (NPS)",
       "statsNote": "The NPS route is 1.9 miles; NPS does not publish elevation gain. The matching AllTrails listing is 2.0 miles, 249 ft gain, Easy (AllTrails).",
-      "routeGeometryVerified": false
+      "routeGeometryVerified": false,
+      "routeSources": {
+        "nps": {
+          "url": "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm",
+          "description": "Brooks Hill Trail · 1.9 miles (NPS)"
+        },
+        "allTrails": {
+          "url": "https://www.alltrails.com/trail/us/maryland/brooks-hill-loop-trail",
+          "description": "Brooks Hill Loop Trail · 2.0 miles (AllTrails)"
+        }
+      }
     },
     {
       "id": 5,
@@ -223,6 +249,9 @@
       "parkCode": "choh",
       "parkUrl": "https://www.nps.gov/choh/index.htm",
       "address": "205 W Potomac Street, Williamsport, MD 21795, USA",
+      "arrivalNote": "Enter Cushwa Basin at 205 W Potomac Street. The parking lot is unpaved gravel; the Trolley Barn visitor center is beside Cushwa Warehouse.",
+      "feeNote": "Cushwa Basin is in the C&O Canal area that is free to visit; the fee area is Great Falls in Potomac.",
+      "feeUrl": "https://www.nps.gov/choh/planyourvisit/fees.htm",
       "trailhead": {
         "name": "Cushwa Basin parking area",
         "coordinates": {
@@ -244,7 +273,7 @@
         "Cushwa Warehouse",
         "C&O Canal towpath"
       ],
-      "routeNotes": "Start at Cushwa Basin, 205 W Potomac Street, and follow the NPS walking tour to Lock 44 and back: 1.5 miles round trip. The lift-bridge stairs are steep. For a stroller, use the gravel rail trail from the basin to the crossing at Lock 44 about half a mile downstream; the total walk varies with the landmarks you add. This alternative is separate from the published 1.5-mile route. The optional custom AllTrails map is not verified, so use the NPS tour map for route guidance.",
+      "routeNotes": "Start at Cushwa Basin, 205 W Potomac Street, and follow the NPS walking tour to Lock 44 and back: 1.5 miles round trip. The lift-bridge stairs are steep. For a stroller, use the gravel rail trail from the basin to the crossing at Lock 44 about half a mile downstream; the total walk varies with the landmarks you add. This alternative is separate from the published 1.5-mile route. Use the NPS tour map for route guidance.",
       "trailUrl": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
       "passportStamp": {
         "name": "Passport stamps in the Trolley Barn beside Cushwa Warehouse",
@@ -264,11 +293,6 @@
       ],
       "mission": "Find Lock 44.",
       "secondMission": "Spot the aqueduct arches.",
-      "allTrailsRouteType": "custom",
-      "allTrails": {
-        "url": "https://www.alltrails.com/explore/custom-routes/cushwa-basin-aqueduct-lockhouse-44-fbd3ab1",
-        "label": "Optional custom AllTrails map · route details unverified"
-      },
       "durationMinutes": 100,
       "durationLabel": "1 hr 40 min",
       "distanceLabel": "1.5 miles (NPS walking tour)",
@@ -330,6 +354,16 @@
             "url": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm"
           }
         ]
+      },
+      "routeSources": {
+        "nps": {
+          "url": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
+          "description": "Williamsport Canal Walking Tour · 1.5-mile round trip"
+        },
+        "allTrails": {
+          "url": "https://www.alltrails.com/trail/us/maryland/c-o-canal-towpath-trail-williamsport-to-shepherdstown",
+          "description": "Longer towpath map · Williamsport to Shepherdstown"
+        }
       }
     },
     {
@@ -340,13 +374,16 @@
       "parkCode": "hafe",
       "parkUrl": "https://www.nps.gov/hafe/index.htm",
       "address": "171 Shoreline Drive, Harpers Ferry, WV 25425",
+      "arrivalNote": "Use the main Visitor Center lot beside the shuttle stop. The trail begins at the tree line behind the lot, south of the Visitor Center. Take the park shuttle from Lower Town back to this lot.",
+      "feeNote": "Park admission is $20 per private vehicle, $15 per motorcycle, or $10 per person arriving on foot or bicycle. The pass is valid for three days and includes the shuttle.",
+      "feeUrl": "https://www.nps.gov/hafe/planyourvisit/parking.htm",
       "trailhead": {
         "name": "Harpers Ferry National Historical Park Visitor Center main parking lot",
         "coordinates": {
           "latitude": 39.316667,
           "longitude": -77.756389
         },
-        "coordinateAccuracy": "approximate"
+        "coordinateAccuracy": "exact"
       },
       "description": "Follow the official NPS Visitor Center to Lower Town Trail one way from the tree line south of the Visitor Center to historic Lower Town. Explore town, then take the park shuttle back to the Visitor Center lot.",
       "distanceMiles": 1.6,
@@ -437,6 +474,16 @@
             "url": "https://www.nps.gov/places/000/shenandoah-pulp-factory.htm"
           }
         ]
+      },
+      "routeSources": {
+        "nps": {
+          "url": "https://www.nps.gov/hafe/planyourvisit/visitor-center-to-lower-town-trail.htm",
+          "description": "Visitor Center to Lower Town Trail · 1.6 miles one way"
+        },
+        "allTrails": {
+          "url": "https://www.alltrails.com/trail/us/west-virginia/harpers-ferry-lower-town-trail-loop",
+          "description": "Optional 4.2-mile loop"
+        }
       }
     },
     {
@@ -447,6 +494,9 @@
       "parkCode": "anti",
       "parkUrl": "https://www.nps.gov/anti/index.htm",
       "address": "Burnside Bridge parking, Auto Tour Stop 8, Sharpsburg, MD 21782, USA",
+      "arrivalNote": "Drive to the designated Burnside Bridge parking area at Auto Tour Stop 8. The trail and bridge visit share this parking area; the historic ford itself is private, so use the public marker.",
+      "feeNote": "Admission is $20 per private vehicle or $10 per person age 16 and older. NPS collects fees at the Visitor Center; allow for that separate stop before continuing to Auto Tour Stop 8.",
+      "feeUrl": "https://www.nps.gov/anti/planyourvisit/fees.htm",
       "trailhead": {
         "name": "Burnside Bridge parking area (Auto Tour Stop 8)",
         "coordinates": {
@@ -556,6 +606,16 @@
             "url": "https://www.loc.gov/item/2002713093/"
           }
         ]
+      },
+      "routeSources": {
+        "nps": {
+          "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
+          "description": "Snavely Ford Trail · 1.8-mile NPS loop"
+        },
+        "allTrails": {
+          "url": "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
+          "description": "2.0-mile combined loop"
+        }
       }
     },
     {
@@ -566,6 +626,9 @@
       "parkCode": "appa",
       "parkUrl": "https://www.nps.gov/appa/index.htm",
       "address": "Weverton Cliff Road, Knoxville, MD 21758, USA",
+      "arrivalNote": "From US 340, take MD 67 North, then turn right onto Weverton Cliff Road. The paved trailhead lot is on the right shortly after the turn. The A.T. skirts the back of the lot; follow the white blazes north.",
+      "feeNote": "The ATC guide lists no entrance fee. Check posted signs and park in designated spaces in the paved lot.",
+      "feeUrl": "https://appalachiantrail.org/hikes/weverton-cliffs/",
       "trailhead": {
         "name": "Weverton Cliffs AT parking lot",
         "coordinates": {
@@ -575,7 +638,7 @@
         "coordinateAccuracy": "approximate"
       },
       "description": "Take a self-guided First Day Hike north on the Appalachian Trail through steep switchbacks to the Weverton Cliffs overlook, then return by the same route.",
-      "distanceMiles": 2.0,
+      "distanceMiles": 2,
       "distanceEstimated": false,
       "difficulty": "moderate",
       "routeType": "out_and_back",
@@ -652,7 +715,17 @@
         "The A.T. is open year-round, but the rocky, steep climb can be slippery in winter. Check ATC trail updates and use sturdy footwear."
       ],
       "statsSource": "atc",
-      "statsNote": "ATC is the planned route source at 2.0 miles round trip. The linked AllTrails listing reports 1.7 miles and 570 ft gain for its own track."
+      "statsNote": "ATC is the planned route source at 2.0 miles round trip. The linked AllTrails listing reports 1.7 miles and 570 ft gain for its own track.",
+      "routeSources": {
+        "nps": {
+          "url": "https://www.nps.gov/appa/planyourvisit/maps.htm",
+          "description": "Appalachian Trail map"
+        },
+        "allTrails": {
+          "url": "https://www.alltrails.com/trail/us/maryland/weverton-cliffs--3",
+          "description": "Weverton Cliffs · 1.7 miles, 570 ft gain (AllTrails)"
+        }
+      }
     }
   ],
   "completionBadge": {
