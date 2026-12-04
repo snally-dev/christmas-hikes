@@ -150,7 +150,9 @@ export function AdventuresPage() {
                     {hike.distanceLabel ??
                       `${hike.distanceEstimated ? "≈" : ""}${hike.distanceMiles.toFixed(2)} mi`}
                   </span>
-                  <span>{hike.difficulty}</span>
+                  <span className={`difficulty-badge difficulty-badge--${hike.difficulty}`}>
+                    {hike.difficulty}
+                  </span>
                 </div>
               </div>
             </a>
