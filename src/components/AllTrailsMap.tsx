@@ -53,8 +53,8 @@ export function AllTrailsMap({ hike }: { hike: AdventureDefinition }) {
       <p>
         {source
           ? "If the map is unavailable, open the route in AllTrails."
-          : hike.allTrails?.label
-            ? "This optional alternate route opens in AllTrails; follow the official route guide for the planned hike."
+          : hike.allTrails
+            ? "Open the AllTrails listing above for its route map; use the official route guide for the planned hike."
             : "Open in AllTrails to explore the route map."}
       </p>
       {(hike.maxElevationFeet !== undefined || hike.minElevationFeet !== undefined) && (
