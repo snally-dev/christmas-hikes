@@ -120,6 +120,26 @@
         "label": "Catoctin Visitor Center · stamp stop",
         "url": "https://www.nps.gov/cato/planyourvisit/visitorcenter.htm",
         "detail": "Across the road from the parking lot; ask about stamp availability."
+      },
+      "trailName": "Blue Blazes Whiskey Still Trail, followed by our local Visitor Center to Park Headquarters leg.",
+      "trailTags": ["Blue Blazes Whiskey Still Trail · Park Headquarters leg"],
+      "story": {
+        "title": "A locomotive boiler in the woods",
+        "text": "The still beside the creek gives you an idea of what a small mountain operation looked like. When officers raided Blue Blazes on July 31, 1929, they found something on a different scale: 13 vats holding more than 25,000 gallons of mash, the grain mixture used before distilling. The operation was so large it used a boiler from a steam locomotive. Deputy Sheriff Clyde Hauver was fatally wounded during the raid, and accounts of what happened conflicted.",
+        "findIt": "At the creek-side exhibit, look at the size of the still on display and imagine the space 13 vats would have needed. Explain that the exhibit shows a smaller kind of still than the one officers found.",
+        "oneMoreThing": "Turning grain into whiskey also made it easier to carry to market over rough mountain roads.",
+        "sources": [
+          {
+            "label": "Blue Blazes Whiskey Still exhibit and historic images (NPS)",
+            "url": "https://www.nps.gov/cato/learn/historyculture/blue-blazes-whiskey-still-exhibit.htm"
+          }
+        ],
+        "moreHistorySources": [
+          {
+            "label": "More about the Blue Blazes still and mountain farming (NPS)",
+            "url": "https://www.nps.gov/cato/learn/historyculture/blue-blazes-whiskey-still-exhibit.htm"
+          }
+        ]
       }
     },
     {
@@ -158,8 +178,8 @@
         "https://www.nps.gov/mono/planyourvisit/conditions.htm",
         "https://www.alltrails.com/trail/us/maryland/brooks-hill-loop-trail"
       ],
-      "mission": "Find Worthington House.",
-      "secondMission": "Spot where field meets forest.",
+      "mission": "Find Worthington House. Which window level would Glenn have watched from?",
+      "secondMission": "Look for the row of Osage orange trees that once served as a living fence.",
       "allTrailsRouteType": "verified",
       "allTrails": {
         "url": "https://www.alltrails.com/trail/us/maryland/brooks-hill-loop-trail",
@@ -169,26 +189,13 @@
       "durationMinutes": 95,
       "allTrailsTimeLabel": "30–60 min",
       "durationLabel": "1 hr 35 min",
-      "lookFor": {
-        "text": "On July 9, 1864, six-year-old Glenn Worthington watched the battle through gaps in the boards covering a cellar window. He later wrote Fighting for Time. From Brooks Hill, look toward Thomas Farm, where Union troops were positioned.",
-        "sources": [
-          {
-            "label": "Worthington House story (NPS)",
-            "url": "https://home.nps.gov/places/000/worthington-house.htm"
-          },
-          {
-            "label": "Brooks Hill Loop (NPS)",
-            "url": "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm"
-          }
-        ]
-      },
       "scheduleNumber": 2,
       "missions": [
-        "Find Worthington House.",
-        "Spot where field meets forest.",
-        "Find a painted trail blaze and identify its color.",
-        "Find a tree with exposed roots or interesting bark.",
-        "At Brooks Hill, look toward Thomas Farm below."
+        "Find Worthington House. Which window level would Glenn have watched from?",
+        "Look for the row of Osage orange trees that once served as a living fence.",
+        "Find a blue blaze and follow it from field into woods.",
+        "Cross a wooden footbridge and look for the stream below.",
+        "From Brooks Hill, look toward Thomas Farm. Can you spot its buildings or describe the farm’s fields?"
       ],
       "resources": [
         {
@@ -251,6 +258,26 @@
         "label": "Monocacy Visitor Center · stamp stop",
         "url": "https://www.nps.gov/mono/planyourvisit/visitorcenters.htm",
         "detail": "5201 Urbana Pike, Frederick, MD 21704; this is a separate destination from Worthington Farm."
+      },
+      "trailName": "Blue-blazed Brooks Hill Loop at Worthington Farm.",
+      "trailTags": ["Brooks Hill Loop"],
+      "story": {
+        "title": "The rooster that answered the cannon",
+        "text": "On July 9, 1864, six-year-old Glenn Worthington sheltered in the farmhouse cellar with his family, neighbors, and enslaved workers. Through gaps in the boards covering a window, he watched Confederate troops advance toward Thomas Farm. Years later he remembered a detail a battlefield map could never show: every time a cannon in the yard fired, a rooster crowed. Glenn grew up to write Fighting for Time. After the battle, the house served as a field hospital for wounded soldiers from both armies.",
+        "findIt": "Start at the outside of Worthington House, then look toward Thomas Farm from higher ground. Tell Glenn’s story before the climb so Hazel knows whose view she’s looking for.",
+        "oneMoreThing": "The Osage orange hedge south of the house was likely planted as a living fence for the garden and orchard. Look for a line of trunks where you’d expect fence posts.",
+        "sources": [
+          {
+            "label": "Worthington House and Glenn Worthington story (NPS)",
+            "url": "https://www.nps.gov/places/000/worthington-house.htm"
+          }
+        ],
+        "moreHistorySources": [
+          {
+            "label": "See the Osage orange hedge photo and story (NPS)",
+            "url": "https://www.nps.gov/articles/000/mono-osage-orange-plant-story.htm"
+          }
+        ]
       }
     },
     {
@@ -282,7 +309,7 @@
         "Cushwa Warehouse",
         "C&O Canal towpath"
       ],
-      "routeNotes": "Start at Cushwa Basin, 205 W Potomac Street, and follow the NPS walking tour to Lock 44 and back: 1.5 miles round trip. The lift-bridge stairs are steep. For a stroller, use the gravel rail trail from the basin to the crossing at Lock 44 about half a mile downstream; the total walk varies with the landmarks you add. This alternative is separate from the published 1.5-mile route. Use the NPS tour map for route guidance.",
+      "routeNotes": "Start at Cushwa Basin, 205 W Potomac Street, and follow the NPS walking tour to Lock 44 and back: 1.5 miles round trip. The lift-bridge stairs are steep. Alternate approach: use the gravel rail trail from the basin to the crossing at Lock 44 about half a mile downstream; the total walk varies with the landmarks you add. This alternate is separate from the published 1.5-mile route. Use the NPS tour map for route guidance.",
       "trailUrl": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
       "passportStamp": {
         "name": "Passport stamps in the Trolley Barn beside Cushwa Warehouse",
@@ -295,8 +322,8 @@
         "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm",
         "https://www.nps.gov/choh/planyourvisit/conditions.htm"
       ],
-      "mission": "Find Lock 44.",
-      "secondMission": "Spot the aqueduct arches.",
+      "mission": "Find the old Cushwa Warehouse.",
+      "secondMission": "Find the wide basin where canal boats could turn around.",
       "durationMinutes": 100,
       "durationLabel": "1 hr 40 min",
       "distanceLabel": "1.5 miles (NPS walking tour)",
@@ -305,9 +332,9 @@
       "missions": [
         "Find the old Cushwa Warehouse.",
         "Find the wide basin where canal boats could turn around.",
-        "At the Conococheague Aqueduct, count the stone arches.",
-        "Find the Railroad Lift Bridge and point out its tracks.",
-        "Reach Lock 44 and compare its higher and lower ends."
+        "Count the stone arches of the Conococheague Aqueduct.",
+        "Find the Railroad Lift Bridge. Which part moved up to let boats pass?",
+        "At Lock 44, point to the higher and lower ends. How would a boat get from one to the other?"
       ],
       "resources": [
         {
@@ -342,23 +369,10 @@
       "routeGeometryVerified": false,
       "difficultyNote": "Family planning rating: easy; NPS does not publish a difficulty rating for this 1.5-mile walk. The towpath is flat, but the basin stairs are steep; NPS lists a gravel rail-trail alternative.",
       "seasonalNotes": [
-        "The Williamsport Visitor Center has a seasonal winter schedule; verify its current status before relying on indoor facilities. Cushwa Basin access includes a steep staircase that is not stroller or ADA accessible; NPS describes an alternate gravel rail-trail crossing near Lock 44. The canal section near the aqueduct may be dewatered; check current C&O conditions."
+        "The Williamsport Visitor Center has a seasonal winter schedule; verify its current status before relying on indoor facilities. Cushwa Basin access includes a steep staircase; NPS describes an alternate gravel rail-trail crossing near Lock 44. The canal section near the aqueduct may be dewatered; check current C&O conditions."
       ],
       "statsSource": "nps",
       "statsNote": "Distance is from the NPS walking tour. NPS does not publish elevation gain or an AllTrails time estimate for this route.",
-      "lookFor": {
-        "text": "The aqueduct carried the canal over Conococheague Creek on three 60-foot arches. In 1923, the Western Maryland Railway built a lift bridge that raised its tracks so boats could pass underneath. At Lock 44, compare the two ends and explain how a lock works like an elevator for boats.",
-        "sources": [
-          {
-            "label": "Conococheague Aqueduct (NPS)",
-            "url": "https://www.nps.gov/choh/conococheague-aqueduct.htm"
-          },
-          {
-            "label": "Williamsport walking tour (NPS)",
-            "url": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm"
-          }
-        ]
-      },
       "routeSources": {
         "nps": {
           "url": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
@@ -374,7 +388,7 @@
         "unlockedImage": "badges/05-williamsport-lock-44.webp",
         "lockedImage": "badges/05-williamsport-lock-44-locked.webp"
       },
-      "arrivalNote": "Start at Cushwa Basin beside Cushwa Warehouse. To avoid the steep lift-bridge stairs with a stroller, use the gravel rail trail about half a mile downstream to the Lock 44 crossing.",
+      "arrivalNote": "Start at Cushwa Basin beside Cushwa Warehouse. The lift-bridge stairs are steep. Alternate approach: take the gravel rail trail about half a mile downstream to the Lock 44 crossing.",
       "feeNote": "Cushwa Basin is in the C&O Canal area that is free to visit; the fee area is Great Falls in Potomac.",
       "feeUrl": "https://www.nps.gov/choh/planyourvisit/fees.htm",
       "drivingDestination": "Cushwa Basin, 205 W Potomac Street, Williamsport, MD 21795",
@@ -386,8 +400,32 @@
       "alternateParking": {
         "name": "Shorter Lock 44 parking option",
         "destination": "Lock 44 parking, end of Main Street, Williamsport, MD 21795",
-        "detail": "NPS identifies an accessible public lot at Lock 44, a good stroller access option. This is a separate start from the planned 1.5-mile Cushwa Basin round trip; lot space is limited.",
+        "detail": "NPS identifies a public lot at Lock 44. This is a separate start from the planned 1.5-mile Cushwa Basin round trip; lot space is limited.",
         "sourceUrl": "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm"
+      },
+      "trailName": "C&O Canal towpath from Cushwa Basin to Lock 44 and back. The gravel rail trail is an alternate approach to the crossing at Lock 44.",
+      "trailTags": ["C&O Canal towpath"],
+      "story": {
+        "title": "The day a canal boat fell out of the canal",
+        "text": "On April 20, 1920, Captain Myers unloaded a cargo of Cumberland coal at Cushwa Basin and headed back for another load. As his boat and mule team entered the Conococheague Aqueduct, the wall gave way. The boat landed in the creek below. Myers, his crew, and the mules survived. Water poured through the breach for a day, stranding boats upstream. The National Park Service has photographs of the wreck.",
+        "findIt": "Count the three arches and look at how the aqueduct carries the canal above the creek. Open the historic photo and find the spot where the wall failed.",
+        "oneMoreThing": "The Western Maryland Railway’s 1923 lift bridge raised the railroad tracks to let canal boats pass underneath. At Lock 44, look at the two ends of the chamber and work out how a boat could change levels without leaving the water.",
+        "sources": [
+          {
+            "label": "View historic photos of the Conococheague Aqueduct breach and wreck (NPS gallery)",
+            "url": "https://npgallery.nps.gov/SearchResults/albumid/5fb3dcfe-c331-4065-88e7-7f184df84d96"
+          },
+          {
+            "label": "Conococheague Aqueduct breach story (NPS)",
+            "url": "https://home.nps.gov/teachers/classrooms/conococheague-aqueduct-breach.htm"
+          }
+        ],
+        "moreHistorySources": [
+          {
+            "label": "Williamsport Canal Walking Tour and lift bridge history (NPS)",
+            "url": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm"
+          }
+        ]
       }
     },
     {
@@ -417,7 +455,7 @@
         "Wetlands, the Shenandoah Pulp Mill ruins, and the old canal",
         "Historic Lower Town and three passport stamps"
       ],
-      "routeNotes": "Start at the tree line behind the main parking lot, south of the Visitor Center. The route descends about 150 feet overall, including one steep ravine descent on 97 stone steps, and crosses Shoreline Drive before passing wetlands. Continue by the Shenandoah Pulp Mill ruins and remnants of the old Shenandoah Canal to historic Lower Town. The NPS trail is 1.6 miles one way. Allow 30–60 minutes of hiking, plus time to explore Lower Town. Catch the park shuttle in Lower Town to return to the Visitor Center lot. Optional add-on: from The Point, walk across the Goodloe Byron Footbridge over the Potomac and back to Lower Town; this crossing is separate from the 1.6-mile base hike and is not part of its five objectives.",
+      "routeNotes": "Start at the tree line behind the main parking lot, south of the Visitor Center. The route descends about 150 feet overall, including one steep ravine descent on 97 stone steps, and crosses Shoreline Drive before passing wetlands. Continue by the Shenandoah Pulp Mill ruins and remnants of the old Shenandoah Canal to historic Lower Town. The NPS trail is 1.6 miles one way. Allow 30–60 minutes of hiking, plus time to explore Lower Town. Catch the park shuttle in Lower Town to return to the Visitor Center lot. Optional add-on: from The Point, walk across the Goodloe Byron Footbridge over the Potomac and back to Lower Town. The crossing reaches the C&O Canal towpath on the Maryland side; walking the towpath is not part of this optional crossing or the 1.6-mile base hike.",
       "trailUrl": "https://www.nps.gov/hafe/planyourvisit/upload/Visitor-Center-to-Lower-Town-trail-map.pdf",
       "passportStamp": {
         "name": "Lower Town Bookshop — Harpers Ferry, Appalachian Trail, and C&O Canal stamps",
@@ -432,13 +470,13 @@
         "https://www.nps.gov/hafe/planyourvisit/conditions.htm",
         "https://www.alltrails.com/trail/us/west-virginia/harpers-ferry-lower-town-trail-loop"
       ],
-      "mission": "Count the stone steps as you go down the ravine. Do you get 97?",
-      "secondMission": "Spot the wetlands after the Shoreline Drive crossing. Look for a patch of reeds or standing water.",
+      "mission": "Find the stone staircase down the ravine.",
+      "secondMission": "Spot the pulp mill ruins and look for what remains of the old canal.",
       "missions": [
-        "Count the stone steps as you go down the ravine. Do you get 97?",
-        "Spot the wetlands after the Shoreline Drive crossing. Look for a patch of reeds or standing water.",
-        "Find the ruins of the Shenandoah Pulp Mill.",
-        "Look for what’s left of the old Shenandoah Canal.",
+        "Find the stone staircase down the ravine.",
+        "Spot the pulp mill ruins and look for what remains of the old canal.",
+        "Find John Brown’s Fort and the stone marker where it originally stood.",
+        "At The Point, spot where the Shenandoah meets the Potomac.",
         "Find the Lower Town Bookshop and stamp your passport."
       ],
       "resources": [
@@ -482,15 +520,6 @@
       "elevationGainLabel": "About 150 ft downhill",
       "durationLabel": "30–60 min hiking, plus time to explore Lower Town",
       "statsNote": "Distance is the NPS mileage for the 1.6-mile one-way trail. The 4.2-mile AllTrails loop is a separate longer option.",
-      "lookFor": {
-        "text": "Thomas Savery built the pulp mill in 1887–88 at the former lower locks of the Shenandoah Canal. Water powered machinery that ground wood into pulp for paper. Ask Hazel to spot the ruins from the public trail.",
-        "sources": [
-          {
-            "label": "Shenandoah Pulp Factory (NPS)",
-            "url": "https://www.nps.gov/places/000/shenandoah-pulp-factory.htm"
-          }
-        ]
-      },
       "routeSources": {
         "nps": {
           "url": "https://www.nps.gov/hafe/planyourvisit/visitor-center-to-lower-town-trail.htm",
@@ -509,7 +538,38 @@
       "arrivalNote": "Use the main Visitor Center lot beside the shuttle stop; start at the tree line behind it, south of the Visitor Center. From Lower Town, take the park shuttle back to this lot.",
       "feeNote": "Park admission is $20 per private vehicle, $15 per motorcycle, or $10 per person arriving on foot or bicycle. The pass is valid for three days and includes the shuttle.",
       "feeUrl": "https://www.nps.gov/hafe/planyourvisit/parking.htm",
-      "drivingDestination": "171 Shoreline Drive, Harpers Ferry, WV 25425"
+      "drivingDestination": "171 Shoreline Drive, Harpers Ferry, WV 25425",
+      "trailName": "NPS Visitor Center to Lower Town Trail, connecting to the Appalachian Trail near Lower Town. Optional: the Byron Footbridge crossing follows the Appalachian Trail over the Potomac and connects to the C&O Canal towpath in Maryland.",
+      "trailTags": [
+        "Visitor Center to Lower Town Trail · Appalachian Trail (optional bridge crossing)"
+      ],
+      "story": {
+        "title": "A brick building that went to Chicago",
+        "text": "The little brick building in Lower Town began as the U.S. Armory’s fire-engine house. It became known as John Brown’s Fort after Brown and several followers barricaded themselves inside in 1859. Decades later it was dismantled and shipped to Chicago, where it went on display near the World’s Columbian Exposition. NPS says only 11 people visited in its first ten days. It eventually came back to Harpers Ferry, but a railroad embankment covered its original foundation. Today you can see both the building and the stone marker that shows where it once stood.",
+        "findIt": "Look for the brick engine house and the obelisk marking its original site. Have Hazel point from one to the other.",
+        "oneMoreThing": "On the walk into town, look for the Shenandoah Pulp Mill ruins. The mill was built in 1887–88 over the site of the old canal’s lower locks, using water power to turn wood into pulp for paper. Keep the optional Byron Footbridge crossing separate and note that it follows the Appalachian Trail over the Potomac.",
+        "sources": [
+          {
+            "label": "John Brown’s Fort history and historic photos (NPS)",
+            "url": "https://www.nps.gov/thingstodo/visit-john-browns-fort.htm"
+          },
+          {
+            "label": "Stone monument at the fort’s original location (NPS)",
+            "url": "https://www.nps.gov/places/000/john-brown-monument-original-fort-location.htm"
+          }
+        ],
+        "moreHistorySources": [
+          {
+            "label": "Shenandoah Pulp Factory history (NPS)",
+            "url": "https://www.nps.gov/places/000/shenandoah-pulp-factory.htm"
+          },
+          {
+            "label": "Byron Footbridge crossing details (NPS)",
+            "url": "https://www.nps.gov/choh/planyourvisit/byron-bridge.htm"
+          }
+        ]
+      },
+      "missionNote": "Lower Town stops can be visited in any order. None of these missions requires the optional footbridge crossing."
     },
     {
       "id": 4,
@@ -547,8 +607,8 @@
         "https://www.nps.gov/anti/planyourvisit/conditions.htm",
         "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop"
       ],
-      "mission": "Spot the witness sycamore.",
-      "secondMission": "Count the bridge arches.",
+      "mission": "Follow Antietam Creek until you can see it bend.",
+      "secondMission": "Find a trail marker on the Snavely Ford loop and use it to check your direction.",
       "allTrailsRouteType": "verified",
       "durationMinutes": 125,
       "durationLabel": "2 hr 5 min",
@@ -560,11 +620,11 @@
       },
       "scheduleNumber": 5,
       "missions": [
-        "Open the NPS map and trace the Snavely Ford loop from Stop 8.",
-        "Follow Antietam Creek. What shape do its banks make?",
-        "On the last hill, notice how the trail climbs back toward Stop 8.",
+        "Follow Antietam Creek until you can see it bend.",
+        "Find a trail marker on the Snavely Ford loop and use it to check your direction.",
         "Count the stone arches at Burnside Bridge.",
-        "From the public path, find the Burnside witness sycamore. What stands out on its bark?"
+        "Match the witness sycamore beside the bridge to the young tree in Gardner’s 1862 photo.",
+        "Look up at the steep bank across the creek. What could someone up there see that someone on the bridge couldn’t?"
       ],
       "resources": [
         {
@@ -611,19 +671,6 @@
       ],
       "statsSource": "nps",
       "statsNote": "NPS publishes the loop distance but not elevation gain or a time estimate.",
-      "lookFor": {
-        "text": "Burnside Bridge was built in 1836 and has three stone arches. Alexander Gardner photographed the young sycamore beside it just after the 1862 battle. Compare the original photograph with the tree beside the public path.",
-        "sources": [
-          {
-            "label": "Burnside Bridge (NPS)",
-            "url": "https://www.nps.gov/places/antietam-battlefield-burnside-bridge.htm"
-          },
-          {
-            "label": "Gardner’s Burnside Bridge photograph (Library of Congress)",
-            "url": "https://www.loc.gov/item/2002713093/"
-          }
-        ]
-      },
       "routeSources": {
         "nps": {
           "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
@@ -647,6 +694,38 @@
         "label": "Antietam Visitor Center · park pass and passport stamp",
         "url": "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm",
         "detail": "5831 Dunker Church Road, Sharpsburg, MD 21782. Pay the park entrance fee here before driving to Auto Tour Stop 8."
+      },
+      "trailName": "NPS Snavely Ford Trail loop from Auto Tour Stop 8, followed by a separate walk from the same lot to Burnside Bridge.",
+      "trailTags": ["Snavely Ford Trail · Burnside Bridge walk"],
+      "story": {
+        "title": "Find the tree in the photograph",
+        "text": "Open Alexander Gardner’s September 1862 photograph before walking down to the bridge. Look for a young sycamore growing right beside the stonework. The tree in the photograph is the same one you can see today. Back then the crossing was known as the Rohrbach or Lower Bridge. It had been built in 1836 to connect two towns. On September 17, 1862, Union troops struggled for hours to cross beneath the steep bank on the far side.",
+        "findIt": "Match the three stone arches and the tree to Gardner’s photograph. Then look up at the bluff from the public path and let Hazel explain why the crossing was hard.",
+        "oneMoreThing": "The Snavely Ford loop tells a different part of the same story. Isaac Rodman’s Union troops crossed downstream while fighting continued at the bridge. Point out the public marker if you encounter it. The historic ford itself is on private property.",
+        "sources": [
+          {
+            "label": "Open Alexander Gardner’s September 1862 Burnside Bridge photograph (Library of Congress)",
+            "url": "https://www.loc.gov/pictures/item/2002713093/"
+          },
+          {
+            "label": "Witness Sycamore beside Burnside Bridge (NPS)",
+            "url": "https://www.nps.gov/anti/learn/nature/trees-and-shrubs.htm"
+          },
+          {
+            "label": "Burnside Bridge history (NPS)",
+            "url": "https://www.nps.gov/places/antietam-battlefield-burnside-bridge.htm"
+          },
+          {
+            "label": "Open the NPS annotated Gardner photo showing the witness tree",
+            "url": "https://npgallery.nps.gov/AssetDetail/49892793-8d5b-4cd4-a0f7-e5e53c5d94cb"
+          }
+        ],
+        "moreHistorySources": [
+          {
+            "label": "Snavely Ford Trail and public marker (NPS)",
+            "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm"
+          }
+        ]
       }
     },
     {
@@ -685,8 +764,8 @@
         "https://appalachiantrail.org/trail-updates/",
         "https://www.alltrails.com/trail/us/maryland/weverton-cliffs--3"
       ],
-      "mission": "Spot a white A.T. blaze.",
-      "secondMission": "Spot a bend in the Potomac.",
+      "mission": "Spot a white Appalachian Trail blaze.",
+      "secondMission": "Find a switchback. Why do you think the trail zigzags here?",
       "allTrailsRouteType": "verified",
       "allTrails": {
         "url": "https://www.alltrails.com/trail/us/maryland/weverton-cliffs--3",
@@ -697,23 +776,14 @@
       "durationMinutes": 95,
       "allTrailsTimeLabel": "1–1½ hr",
       "durationLabel": "1 hr 35 min",
-      "lookFor": {
-        "text": "From a safe spot well back from the edge, ask Hazel to trace the Potomac with her finger and describe where the valley narrows. On the climb, ask why a switchback feels different from walking straight uphill.",
-        "sources": [
-          {
-            "label": "Weverton Cliffs hike guide (ATC)",
-            "url": "https://appalachiantrail.org/hikes/weverton-cliffs/"
-          }
-        ]
-      },
       "distanceLabel": "2.0 miles round trip (ATC)",
       "scheduleNumber": 6,
       "missions": [
-        "Spot a white A.T. blaze.",
-        "Spot a bend in the Potomac.",
-        "Find a switchback and explain why trails zigzag uphill.",
-        "Find an interesting rock formation without climbing on it.",
-        "From a safe viewpoint, describe how the river valley and far ridges fit together."
+        "Spot a white Appalachian Trail blaze.",
+        "Find a switchback. Why do you think the trail zigzags here?",
+        "Spot the short side trail to the overlook. Which way would a northbound A.T. hiker keep going?",
+        "If the view is clear, trace a bend in the Potomac from a safe spot.",
+        "If the view is clear, pick out a far ridge. How many layers of hills can you see behind it?"
       ],
       "resources": [
         {
@@ -754,10 +824,29 @@
         "unlockedImage": "badges/01-weverton-cliffs.webp",
         "lockedImage": "badges/01-weverton-cliffs-locked.webp"
       },
-      "arrivalNote": "From US 340, take MD 67 North and turn right onto Weverton Cliff Road; the paved lot is on the right shortly after. The A.T. skirts the back of the lot; follow its white blazes north.",
+      "arrivalNote": "From US 340, take MD 67 North and turn right onto Weverton Cliff Road; the paved lot is on the right shortly after. The Appalachian Trail skirts the back of the lot; follow its white blazes north.",
       "feeNote": "The ATC guide provides no entrance-fee information for this trailhead. Check posted parking signs and use designated spaces in the paved lot.",
-      "feeUrl": "https://appalachiantrail.org/hikes/weverton-cliffs/",
-      "drivingDestination": "39.333196,-77.683306"
+      "drivingDestination": "39.333196,-77.683306",
+      "trailName": "Northbound white-blazed Appalachian Trail, then the short overlook spur; return the same way.",
+      "trailTags": ["Appalachian Trail · Weverton Cliffs overlook spur"],
+      "story": {
+        "title": "The factory town Casper Wever imagined",
+        "text": "From the cliffs, look down at the Potomac and imagine choosing a place to build a factory before electric motors. Casper Wever saw a stretch of river that dropped about 15 feet past his property, enough to make water power attractive. The canal and railroad offered ways to move goods. A steel-and-file works supplied files to the Harpers Ferry armory for a time, and the community had a train station, store, hotel, and saloon. The industrial town Wever imagined never took hold.",
+        "findIt": "Trace the Potomac from a safe spot at the overlook. Ask Hazel why a drop in the river could matter to a factory owner.",
+        "oneMoreThing": "On the climb, follow the same white blazes a northbound A.T. thru-hiker follows. At the short overlook spur, point out where your walk leaves the long-distance trail. Tell the town story from the overlook without promising that individual historic structures are visible below.",
+        "sources": [
+          {
+            "label": "Weverton and Casper Wever (C&O Canal Trust)",
+            "url": "https://www.canaltrust.org/pyv/weverton-and-casper-wever/"
+          }
+        ],
+        "moreHistorySources": [
+          {
+            "label": "Weverton Cliffs route and A.T. overview (Appalachian Trail Conservancy)",
+            "url": "https://appalachiantrail.org/hikes/weverton-cliffs/"
+          }
+        ]
+      }
     }
   ],
   "startLabel": "First hike",

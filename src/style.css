@@ -489,6 +489,12 @@ a {
   padding-inline-start: 1.5em;
   line-height: 1.55;
 }
+.mission-note {
+  margin: 0 0 12px;
+  color: var(--muted-ink);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
 .trail-mission li + li {
   margin-top: 10px;
 }

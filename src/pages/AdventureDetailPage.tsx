@@ -49,6 +49,15 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             {hike.park} <ExternalLink size={14} />
           </a>
           <p>{hike.description}</p>
+          {hike.trailTags && (
+            <div className="trail-tags detail-trail-tags" aria-label="Trail tags">
+              {hike.trailTags.map((tag) => (
+                <span className="trail-tag" key={tag}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
           <div className="detail-facts">
             <div>
               <Route />
@@ -188,6 +197,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
 
       <section className="paper-card trail-mission">
         <h2>Trail missions</h2>
+        {hike.missionNote && <p className="mission-note">{hike.missionNote}</p>}
         <ol>
           {missions.map((mission, index) => {
             const complete = completedMissions[index];
@@ -211,6 +221,11 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
       <div className="detail-columns">
         <section className="paper-card">
           <span className="eyebrow">Trail notes</span>
+          {hike.trailName && (
+            <p className="trail-youre-on">
+              <strong>Trail you’re on:</strong> {hike.trailName}
+            </p>
+          )}
           <h2>What you’ll discover</h2>
           <ul className="highlight-list">
             {hike.highlights.map((item) => (
@@ -221,13 +236,15 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             ))}
           </ul>
           <p className="route-notes">{hike.routeNotes}</p>
-          {hike.lookFor && (
-            <aside className="look-for-story" aria-label="Look for">
-              <span className="eyebrow">Look for</span>
-              <h3 id="look-for-title">A story along the way</h3>
-              <p>{hike.lookFor.text}</p>
+          {hike.story && (
+            <article className="look-for-story trail-story" aria-label="Trail story">
+              <h3>{hike.story.title}</h3>
+              <p>{hike.story.text}</p>
+              <p className="story-find-it">
+                <strong>Find it:</strong> {hike.story.findIt}
+              </p>
               <ul className="resource-links look-for-sources">
-                {hike.lookFor.sources
+                {hike.story.sources
                   .filter((source) => !routeSourceUrls.has(source.url))
                   .map((source) => (
                     <li key={source.url}>
@@ -237,11 +254,33 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
                     </li>
                   ))}
               </ul>
-            </aside>
+              <details className="more-history">
+                <summary>More history</summary>
+                <p>
+                  <strong>One more thing:</strong> {hike.story.oneMoreThing}
+                </p>
+                <ul className="resource-links">
+                  {hike.story.moreHistorySources
+                    .filter(
+                      (source) =>
+                        !routeSourceUrls.has(source.url) &&
+                        source.url !== hike.trailUrl &&
+                        !hike.story?.sources.some((storySource) => storySource.url === source.url),
+                    )
+                    .map((source) => (
+                      <li key={source.url}>
+                        <a className="text-link" href={source.url} target="_blank" rel="noreferrer">
+                          {source.label} <ExternalLink size={14} />
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+              </details>
+            </article>
           )}
           {hike.routeGeometryVerified !== false &&
             hike.trailUrl !== hike.routeSources?.nps.url &&
-            !hike.lookFor?.sources.some((source) => source.url === hike.trailUrl) && (
+            !hike.story?.sources.some((source) => source.url === hike.trailUrl) && (
               <a className="text-link" href={hike.trailUrl} target="_blank" rel="noreferrer">
                 Official route guide or map <ExternalLink size={16} />
               </a>

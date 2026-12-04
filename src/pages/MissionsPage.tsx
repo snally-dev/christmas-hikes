@@ -17,6 +17,7 @@ export function MissionsPage() {
           <section className="paper-card trail-mission" key={hike.id}>
             <span className="eyebrow">Hike {hike.scheduleNumber ?? hike.id}</span>
             <h2>{hike.name}</h2>
+            {hike.missionNote && <p className="mission-note">{hike.missionNote}</p>}
             <ol>
               {(hike.missions ?? [hike.mission, hike.secondMission]).map((mission) => (
                 <li key={mission}>{mission}</li>

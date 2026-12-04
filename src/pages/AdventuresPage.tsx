@@ -145,6 +145,15 @@ export function AdventuresPage() {
                 </span>
                 <h3>{hike.name}</h3>
                 <p>{hike.park}</p>
+                {hike.trailTags && (
+                  <div className="trail-tags" aria-label="Trail tags">
+                    {hike.trailTags.map((tag) => (
+                      <span className="trail-tag" key={tag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
                 <div className="trail-meta">
                   <span>
                     {hike.distanceLabel ??

@@ -4,7 +4,7 @@ import App from "./App";
 import { AllTrailsMap } from "./components/AllTrailsMap";
 import { RecordsProvider } from "./context/RecordsContext";
 import { hikes } from "./data/hikes";
-import { loadRecords, saveRecords } from "./lib/storage";
+import { loadRecords, saveRecords, STORAGE_KEY } from "./lib/storage";
 import { legacyMissionChecksFor, missionChecksFor, MISSION_PROGRESS_VERSION } from "./lib/missions";
 
 let scrollToSpy: ReturnType<typeof vi.spyOn>;
@@ -30,6 +30,15 @@ afterEach(() => {
 describe("challenge flow", () => {
   it("renders every supplied adventure in dataset order", () => {
     expect(hikes.map((hike) => hike.id)).toEqual([3, 2, 5, 6, 4, 1]);
+    expect(hikes.map((hike) => hike.trailTags)).toEqual([
+      ["Blue Blazes Whiskey Still Trail · Park Headquarters leg"],
+      ["Brooks Hill Loop"],
+      ["C&O Canal towpath"],
+      ["Visitor Center to Lower Town Trail · Appalachian Trail (optional bridge crossing)"],
+      ["Snavely Ford Trail · Burnside Bridge walk"],
+      ["Appalachian Trail · Weverton Cliffs overlook spur"],
+    ]);
+    expect(hikes.every((hike) => hike.story?.sources.length)).toBe(true);
     renderApp();
     const headings = screen
       .getAllByRole("heading", { level: 3 })
@@ -40,6 +49,9 @@ describe("challenge flow", () => {
       const heading = screen.getByRole("heading", { name: hike.name });
       const card = heading.closest("a");
       expect(card).toHaveTextContent(hike.distanceLabel ?? `${hike.distanceMiles.toFixed(2)} mi`);
+      for (const tag of hike.trailTags ?? []) {
+        expect(within(card!).getByText(tag)).toBeVisible();
+      }
     }
   });
 
@@ -54,12 +66,13 @@ describe("challenge flow", () => {
     );
     expect(harpers.distanceMiles).toBe(1.6);
     expect(harpers.missions).toEqual([
-      "Count the stone steps as you go down the ravine. Do you get 97?",
-      "Spot the wetlands after the Shoreline Drive crossing. Look for a patch of reeds or standing water.",
-      "Find the ruins of the Shenandoah Pulp Mill.",
-      "Look for what’s left of the old Shenandoah Canal.",
+      "Find the stone staircase down the ravine.",
+      "Spot the pulp mill ruins and look for what remains of the old canal.",
+      "Find John Brown’s Fort and the stone marker where it originally stood.",
+      "At The Point, spot where the Shenandoah meets the Potomac.",
       "Find the Lower Town Bookshop and stamp your passport.",
     ]);
+    expect(harpers.missionNote).toContain("visited in any order");
     window.location.hash = `#adventure/${harpers.slug}`;
     renderApp();
 
@@ -185,23 +198,30 @@ describe("challenge flow", () => {
     });
   });
 
-  it("renders sourced Look for stories and five ordered missions without changing the challenge total", async () => {
-    const routesWithStories = hikes.filter((hike) => hike.id !== 3);
+  it("renders trail tags, landmark stories, expandable history, and five ordered missions", async () => {
     expect(hikes.reduce((sum, hike) => sum + hike.distanceMiles, 0)).toBe(11.23);
     expect(hikes.map((hike) => hike.missions?.length)).toEqual([5, 5, 5, 5, 5, 5]);
 
-    for (const hike of routesWithStories) {
+    for (const hike of hikes) {
       window.location.hash = `#adventure/${hike.slug}`;
       renderApp();
-      expect(await screen.findByRole("heading", { name: "A story along the way" })).toBeVisible();
-      const story = screen.getByRole("complementary", { name: "Look for" });
-      expect(story).toHaveTextContent(hike.lookFor!.text.replaceAll("*", ""));
-      for (const source of hike.lookFor!.sources) {
-        const sourceLink =
-          hike.routeSources?.nps.url === source.url
-            ? screen.getByRole("link", { name: /^NPS/ })
-            : within(story).getByRole("link", { name: source.label });
-        expect(sourceLink).toHaveAttribute("href", source.url);
+      expect(await screen.findByRole("heading", { name: hike.story!.title })).toBeVisible();
+      expect(document.querySelector(".trail-youre-on")).toHaveTextContent(hike.trailName!);
+      for (const tag of hike.trailTags ?? []) {
+        expect(within(document.querySelector(".detail-trail-tags")!).getByText(tag)).toBeVisible();
+      }
+      const story = screen.getByRole("article", { name: "Trail story" });
+      expect(story).toHaveTextContent(hike.story!.text);
+      expect(story).toHaveTextContent(`Find it: ${hike.story!.findIt}`);
+      const history = screen.getByText("More history").closest("details")!;
+      expect(history).not.toHaveAttribute("open");
+      fireEvent.click(screen.getByText("More history"));
+      expect(history).toHaveTextContent(`One more thing: ${hike.story!.oneMoreThing}`);
+      for (const source of [...hike.story!.sources, ...hike.story!.moreHistorySources]) {
+        const sourceLink = screen
+          .getAllByRole("link")
+          .find((link) => link.getAttribute("href") === source.url);
+        expect(sourceLink).toBeDefined();
       }
       const missionList = screen
         .getByRole("heading", { name: "Trail missions" })
@@ -227,11 +247,11 @@ describe("challenge flow", () => {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
-    expect(missionChecksFor(harpers, saved)).toEqual([false, true, false, true, false]);
+    expect(missionChecksFor(harpers, saved)).toEqual([false, true, false, false, false]);
     expect(missionChecksFor(harpers, { ...saved, missionProgressVersion: 2 })).toEqual([
       false,
       true,
-      true,
+      false,
       false,
       false,
     ]);
@@ -241,7 +261,7 @@ describe("challenge flow", () => {
         missionProgressVersion: 2,
         missionsCompleted: [true, true],
       }),
-    ).toEqual([false, true, true, false, false]);
+    ).toEqual([false, true, false, false, false]);
     expect(legacyMissionChecksFor(saved)).toEqual({ version: 1, completed: oldChecks });
     expect(
       missionChecksFor(harpers, { ...saved, missionProgressVersion: MISSION_PROGRESS_VERSION }),
@@ -249,7 +269,7 @@ describe("challenge flow", () => {
     const weverton = hikes.find((hike) => hike.id === 1)!;
     expect(
       missionChecksFor(weverton, { ...saved, hikeId: 1, missionsCompleted: [true, true] }),
-    ).toEqual([true, false, false, true, false]);
+    ).toEqual([true, false, false, false, false]);
     const williamsport = hikes.find((hike) => hike.id === 5)!;
     expect(
       missionChecksFor(williamsport, {
@@ -259,6 +279,56 @@ describe("challenge flow", () => {
         missionsCompleted: [true, true, false, true, false],
       }),
     ).toEqual([true, false, true, false, true]);
+
+    const priorVersion3Checks = [true, true, true, true, true];
+    expect(
+      missionChecksFor(
+        hikes.find((hike) => hike.id === 2)!,
+        {
+          ...saved,
+          hikeId: 2,
+          missionProgressVersion: 3,
+          missionsCompleted: priorVersion3Checks,
+        },
+      ),
+    ).toEqual([true, false, true, false, true]);
+    expect(
+      missionChecksFor(
+        hikes.find((hike) => hike.id === 2)!,
+        {
+          ...saved,
+          hikeId: 2,
+          missionProgressVersion: 3,
+          missionsCompleted: [false, true, false, false, false],
+        },
+      ),
+    ).toEqual([false, false, true, false, false]);
+    expect(
+      missionChecksFor(harpers, {
+        ...saved,
+        missionProgressVersion: 3,
+        missionsCompleted: priorVersion3Checks,
+      }),
+    ).toEqual([true, true, false, false, true]);
+    expect(
+      missionChecksFor(
+        hikes.find((hike) => hike.id === 4)!,
+        {
+          ...saved,
+          hikeId: 4,
+          missionProgressVersion: 3,
+          missionsCompleted: priorVersion3Checks,
+        },
+      ),
+    ).toEqual([true, true, true, true, false]);
+    expect(
+      missionChecksFor(weverton, {
+        ...saved,
+        hikeId: 1,
+        missionProgressVersion: 3,
+        missionsCompleted: priorVersion3Checks,
+      }),
+    ).toEqual([true, true, false, true, true]);
   });
 
   it("earns the correct badge and preserves it across a remount", async () => {
@@ -467,10 +537,14 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
       (_, element) => element?.tagName === "P" && !!element.textContent?.includes(hike.feeNote!),
     ),
   ).toBeVisible();
-  expect(screen.getByRole("link", { name: "Current fee details" })).toHaveAttribute(
-    "href",
-    hike.feeUrl,
-  );
+  if (hike.feeUrl) {
+    expect(screen.getByRole("link", { name: "Current fee details" })).toHaveAttribute(
+      "href",
+      hike.feeUrl,
+    );
+  } else {
+    expect(screen.queryByRole("link", { name: "Current fee details" })).toBeNull();
+  }
   expect(screen.getByRole("navigation", { name: "Trail navigation links" })).toBeVisible();
   if (hike.secondaryWayfindingLink) {
     expect(screen.getByRole("link", { name: "Visitor center details" })).toHaveAttribute(
@@ -581,35 +655,87 @@ it("lists five missions for each hike while keeping legacy checks aligned", asyn
 
   expect(await screen.findByRole("heading", { name: "Trail missions" })).toBeVisible();
   expect(screen.queryByText(/squirrel/i)).toBeNull();
+  expect(screen.getByText(hikes.find((hike) => hike.id === 6)!.missionNote!)).toBeVisible();
   for (const hike of hikes) {
     expect(screen.getByRole("heading", { name: hike.name })).toBeVisible();
     expect(hike.missions).toHaveLength(5);
+    expect(hike.mission).toBe(hike.missions![0]);
+    expect(hike.secondMission).toBe(hike.missions![1]);
     for (const mission of hike.missions!) expect(screen.getByText(mission)).toBeVisible();
   }
+  expect(hikes.find((hike) => hike.id === 3)?.missions).toEqual([
+    "Find the old still.",
+    "Spot the creek beside the trail.",
+    "Read an interpretive sign about whiskey-making history.",
+    "Find the wooden footbridge by the trailhead.",
+    "Follow the orange blazes on the Park Headquarters leg, then retrace your route.",
+  ]);
+  expect(hikes.find((hike) => hike.id === 2)?.missions).toEqual([
+    "Find Worthington House. Which window level would Glenn have watched from?",
+    "Look for the row of Osage orange trees that once served as a living fence.",
+    "Find a blue blaze and follow it from field into woods.",
+    "Cross a wooden footbridge and look for the stream below.",
+    "From Brooks Hill, look toward Thomas Farm. Can you spot its buildings or describe the farm’s fields?",
+  ]);
+  expect(hikes.find((hike) => hike.id === 5)?.missions).toEqual([
+    "Find the old Cushwa Warehouse.",
+    "Find the wide basin where canal boats could turn around.",
+    "Count the stone arches of the Conococheague Aqueduct.",
+    "Find the Railroad Lift Bridge. Which part moved up to let boats pass?",
+    "At Lock 44, point to the higher and lower ends. How would a boat get from one to the other?",
+  ]);
+  expect(hikes.find((hike) => hike.id === 6)?.missions).toEqual([
+    "Find the stone staircase down the ravine.",
+    "Spot the pulp mill ruins and look for what remains of the old canal.",
+    "Find John Brown’s Fort and the stone marker where it originally stood.",
+    "At The Point, spot where the Shenandoah meets the Potomac.",
+    "Find the Lower Town Bookshop and stamp your passport.",
+  ]);
+  expect(hikes.find((hike) => hike.id === 4)?.missions).toEqual([
+    "Follow Antietam Creek until you can see it bend.",
+    "Find a trail marker on the Snavely Ford loop and use it to check your direction.",
+    "Count the stone arches at Burnside Bridge.",
+    "Match the witness sycamore beside the bridge to the young tree in Gardner’s 1862 photo.",
+    "Look up at the steep bank across the creek. What could someone up there see that someone on the bridge couldn’t?",
+  ]);
+  expect(hikes.find((hike) => hike.id === 1)?.missions).toEqual([
+    "Spot a white Appalachian Trail blaze.",
+    "Find a switchback. Why do you think the trail zigzags here?",
+    "Spot the short side trail to the overlook. Which way would a northbound A.T. hiker keep going?",
+    "If the view is clear, trace a bend in the Potomac from a safe spot.",
+    "If the view is clear, pick out a far ridge. How many layers of hills can you see behind it?",
+  ]);
   expect(loadRecords().records).toEqual([]);
 });
 
 it("loads a previously saved Blue Blazes entry and its two mission checks", () => {
+  const blueBlazes = hikes.find((hike) => hike.id === 3)!;
+  expect(blueBlazes.slug).toBe("blue-blazes");
+  expect(STORAGE_KEY).toBe("snally.christmas-hikes.2026");
   const now = new Date().toISOString();
-  saveRecords([
-    {
-      hikeId: 3,
-      completed: true,
-      completedDate: "2026-12-01",
-      actualDistanceMiles: 2.4,
-      weather: [],
-      discoveries: [],
-      passportStampCollected: false,
-      missionCompleted: true,
-      secondMissionCompleted: true,
-      completedEntireHike: true,
-      favoritePart: "We found the still together.",
-      createdAt: now,
-      updatedAt: now,
-    },
-  ]);
+  const savedEntry = {
+    hikeId: 3,
+    completed: true,
+    completedDate: "2026-12-01",
+    actualDistanceMiles: 2.4,
+    weather: [],
+    discoveries: [],
+    passportStampCollected: false,
+    missionCompleted: true,
+    secondMissionCompleted: true,
+    completedEntireHike: true,
+    favoritePart: "We found the still together.",
+    createdAt: now,
+    updatedAt: now,
+  };
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({ schemaVersion: 1, challengeYear: 2026, records: [savedEntry] }),
+  );
   window.location.hash = "#record/blue-blazes";
   renderApp();
+
+  expect(loadRecords().records).toEqual([savedEntry]);
 
   expect(
     screen.getByRole("heading", { name: "Blue Blazes Whiskey Still & Park Headquarters" }),

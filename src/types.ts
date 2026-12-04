@@ -52,6 +52,7 @@ export interface AdventureDefinition {
   mission: string;
   secondMission: string;
   missions?: string[];
+  missionNote?: string;
   resources?: { label: string; url: string }[];
   routeGeometryVerified?: boolean;
   difficultyNote?: string;
@@ -59,13 +60,22 @@ export interface AdventureDefinition {
   seasonalNotes?: string[];
   highlights: string[];
   routeNotes: string;
+  trailName?: string;
+  trailTags?: string[];
   trailUrl: string;
   allTrails?: { url: string; embedUrl?: string; label?: string };
   routeSources?: {
     nps: { url: string; description: string };
     allTrails: { url: string; description: string };
   };
-  lookFor?: { text: string; sources: { label: string; url: string }[] };
+  story?: {
+    title: string;
+    text: string;
+    findIt: string;
+    oneMoreThing: string;
+    sources: { label: string; url: string }[];
+    moreHistorySources: { label: string; url: string }[];
+  };
   passportStamp: { name: string; address: string; url: string; detail?: string };
   badge: { name: string; unlockedImage: string; lockedImage: string };
 }
