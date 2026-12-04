@@ -50,7 +50,7 @@ describe("challenge flow", () => {
     );
     expect(harpers.allTrails?.label).toBe("Longer option · 4.2-mile loop on AllTrails");
     expect(harpers.trailUrl).toBe(
-      "https://www.nps.gov/hafe/planyourvisit/visitor-center-to-lower-town-trail.htm",
+      "https://www.nps.gov/hafe/planyourvisit/upload/Visitor-Center-to-Lower-Town-trail-map.pdf",
     );
     expect(harpers.distanceMiles).toBe(1.6);
     expect(harpers.missions).toEqual([
@@ -82,6 +82,10 @@ describe("challenge flow", () => {
     expect(
       screen.getByText(/Optional add-on: from The Point, walk across the Goodloe Byron Footbridge/),
     ).toBeVisible();
+    expect(screen.getByRole("link", { name: "Open official route guide or map" })).toHaveAttribute(
+      "href",
+      harpers.trailUrl,
+    );
   });
 
   it("keeps each calendar hike paired with its route link and location", () => {
@@ -90,7 +94,10 @@ describe("challenge flow", () => {
     expect(byId(2).allTrails?.url).toBe(
       "https://www.alltrails.com/trail/us/maryland/brooks-hill-loop-trail",
     );
-    expect(byId(5).allTrails).toBeUndefined();
+    expect(byId(5).allTrails).toMatchObject({
+      url: "https://www.alltrails.com/explore/custom-routes/cushwa-basin-aqueduct-lockhouse-44-fbd3ab1",
+      label: expect.stringContaining("Optional custom AllTrails map"),
+    });
     expect(byId(4).allTrails?.url).toBe(
       "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
     );
@@ -101,7 +108,8 @@ describe("challenge flow", () => {
       "https://www.alltrails.com/trail/us/maryland/weverton-cliffs--3",
     );
     expect(byId(6)).toMatchObject({
-      trailUrl: "https://www.nps.gov/hafe/planyourvisit/visitor-center-to-lower-town-trail.htm",
+      trailUrl:
+        "https://www.nps.gov/hafe/planyourvisit/upload/Visitor-Center-to-Lower-Town-trail-map.pdf",
       trailhead: { coordinates: { latitude: 39.316667, longitude: -77.756389 } },
       distanceMiles: 1.6,
       distanceLabel: "1.6 miles one way (NPS)",
@@ -114,7 +122,7 @@ describe("challenge flow", () => {
       statsNote: expect.stringContaining("AllTrails stats were not rechecked"),
     });
     expect(byId(2)).toMatchObject({
-      difficulty: "easy",
+      difficulty: "moderate",
       distanceMiles: 1.9,
       distanceLabel: "1.9 miles (NPS)",
       statsSource: "nps",
@@ -140,8 +148,34 @@ describe("challenge flow", () => {
     expect(byId(1)).toMatchObject({
       distanceMiles: 2.0,
       distanceLabel: "2.0 miles round trip (ATC)",
-      elevationGainFeet: 564,
+      elevationGainFeet: 570,
+      elevationGainLabel: "570 ft gain (AllTrails listing)",
     });
+  });
+
+  it("renders sourced Look for stories and five ordered missions without changing the challenge total", async () => {
+    const routesWithStories = hikes.filter((hike) => hike.id !== 3);
+    expect(hikes.reduce((sum, hike) => sum + hike.distanceMiles, 0)).toBe(11.23);
+    expect(hikes.map((hike) => hike.missions?.length)).toEqual([5, 5, 5, 5, 5, 5]);
+
+    for (const hike of routesWithStories) {
+      window.location.hash = `#adventure/${hike.slug}`;
+      renderApp();
+      expect(await screen.findByRole("heading", { name: "A story along the way" })).toBeVisible();
+      const story = screen.getByRole("complementary", { name: "Look for" });
+      expect(story).toHaveTextContent(hike.lookFor!.text.replaceAll("*", ""));
+      for (const source of hike.lookFor!.sources) {
+        expect(within(story).getByRole("link", { name: source.label })).toHaveAttribute(
+          "href",
+          source.url,
+        );
+      }
+      const missionList = screen
+        .getByRole("heading", { name: "Trail missions" })
+        .closest("section")!;
+      expect(within(missionList).getAllByRole("listitem")).toHaveLength(5);
+      cleanup();
+    }
   });
 
   it("maps saved mission checks to matching objectives while keeping records on their original hikes", () => {
@@ -393,13 +427,14 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
     screen.getByText(hike.distanceLabel ?? `${hike.distanceMiles.toFixed(2)} miles`),
   ).toBeVisible();
   for (const resource of hike.resources ?? []) {
-    expect(screen.getByRole("link", { name: resource.label })).toHaveAttribute(
-      "href",
-      resource.url,
-    );
+    expect(
+      screen
+        .getAllByRole("link", { name: resource.label })
+        .some((link) => link.getAttribute("href") === resource.url),
+    ).toBe(true);
   }
 
-  expect(screen.getByRole("link", { name: "Official trail guide" })).toHaveAttribute(
+  expect(screen.getByRole("link", { name: "Official route guide or map" })).toHaveAttribute(
     "href",
     hike.trailUrl,
   );
@@ -413,7 +448,7 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
   }
   if (hike.routeGeometryVerified === false) {
     expect(screen.getByRole("heading", { name: "Official route guide and map" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Open official route page" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Open official route guide or map" })).toHaveAttribute(
       "href",
       hike.trailUrl,
     );
