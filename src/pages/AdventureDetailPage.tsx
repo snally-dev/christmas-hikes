@@ -207,6 +207,22 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             ))}
           </ul>
           <p className="route-notes">{hike.routeNotes}</p>
+          {hike.lookFor && (
+            <aside className="look-for-story" aria-labelledby="look-for-title">
+              <span className="eyebrow">Look for</span>
+              <h3 id="look-for-title">A story along the way</h3>
+              <p>{hike.lookFor.text}</p>
+              <ul className="resource-links look-for-sources">
+                {hike.lookFor.sources.map((source) => (
+                  <li key={source.url}>
+                    <a className="text-link" href={source.url} target="_blank" rel="noreferrer">
+                      {source.label} <ExternalLink size={14} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
           <a className="text-link" href={hike.trailUrl} target="_blank" rel="noreferrer">
             Official trail guide <ExternalLink size={16} />
           </a>
@@ -254,6 +270,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             <span className="eyebrow">Passport stamp</span>
             <h2>{hike.passportStamp.name}</h2>
             <p>{hike.passportStamp.address}</p>
+            {hike.passportStamp.detail && <p className="passport-detail">{hike.passportStamp.detail}</p>}
             <a className="text-link" href={hike.passportStamp.url} target="_blank" rel="noreferrer">
               Visitor information <ExternalLink size={16} />
             </a>
