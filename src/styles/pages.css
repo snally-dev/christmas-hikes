@@ -311,6 +311,24 @@
 .planner-card p {
   color: var(--muted-ink);
 }
+.look-for-story {
+  margin: 22px 0;
+  padding: 16px 18px;
+  border-left: 3px solid #c99a3d;
+  border-radius: 0 10px 10px 0;
+  background: rgba(220, 232, 223, 0.62);
+}
+.look-for-story h3 {
+  margin: 4px 0 8px;
+  font-size: 1.1rem;
+}
+.look-for-story p,
+.passport-detail {
+  line-height: 1.55;
+}
+.look-for-sources {
+  margin-bottom: 0;
+}
 .location-block {
   display: flex;
   margin: 20px 0 22px;
