@@ -164,15 +164,25 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
         <section className="paper-card trail-explorer">
           <h2>Official route guide and map</h2>
           <p>
-            {allTrails
-              ? "Use the official route page and map for the planned hike. The AllTrails link above is a separate route option."
-              : "Use the official route page and map for the planned hike. Review the route notes and current park conditions before setting out."}
+            Use the official route page and map for the planned hike. Review the route notes and
+            current park conditions before setting out.
           </p>
-          {hike.trailUrl !== hike.routeSources?.nps.url && (
-            <a className="text-link" href={hike.trailUrl} target="_blank" rel="noreferrer">
-              Open official route guide or map <ExternalLink size={16} />
-            </a>
-          )}
+          <a
+            className="text-link"
+            href={hike.trailUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={
+              hike.trailUrl === hike.routeSources?.nps.url
+                ? "NPS Official route guide and map"
+                : "Official route guide and map"
+            }
+          >
+            {hike.trailUrl === hike.routeSources?.nps.url
+              ? "NPS · Official route guide and map"
+              : "Official route guide and map"}{" "}
+            <ExternalLink size={16} />
+          </a>
         </section>
       )}
 
@@ -229,11 +239,13 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
               </ul>
             </aside>
           )}
-          {hike.trailUrl !== hike.routeSources?.nps.url && (
-            <a className="text-link" href={hike.trailUrl} target="_blank" rel="noreferrer">
-              Official route guide or map <ExternalLink size={16} />
-            </a>
-          )}
+          {hike.routeGeometryVerified !== false &&
+            hike.trailUrl !== hike.routeSources?.nps.url &&
+            !hike.lookFor?.sources.some((source) => source.url === hike.trailUrl) && (
+              <a className="text-link" href={hike.trailUrl} target="_blank" rel="noreferrer">
+                Official route guide or map <ExternalLink size={16} />
+              </a>
+            )}
           {hike.resources && (
             <ul className="resource-links">
               {hike.resources
@@ -261,27 +273,21 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
         <section className="paper-card">
           <span className="eyebrow">Find your way</span>
           <h2>Parking &amp; trailhead</h2>
-          <div className="location-block">
-            <MapPin />
-            <div>
-              <strong>{hike.trailhead.name}</strong>
-              <p>{hike.address}</p>
-              <p className="gps-coordinates">
-                GPS {hike.trailhead.coordinateAccuracy === "approximate" ? "parking pin · " : "· "}
-                {hike.trailhead.coordinates.latitude.toFixed(6)},{" "}
-                {hike.trailhead.coordinates.longitude.toFixed(6)}
-              </p>
-            </div>
-          </div>
-          {hike.arrivalNote && <p className="wayfinding-note">{hike.arrivalNote}</p>}
           <a
-            className="button button--secondary"
+            className="button button--primary drive-button"
             href={directions}
             target="_blank"
             rel="noreferrer"
           >
-            Drive to parking in Apple Maps <ExternalLink size={16} />
+            Drive to parking <ExternalLink size={16} />
           </a>
+          <div className="location-block">
+            <MapPin />
+            <div>
+              <strong>{hike.trailhead.name}</strong>
+              <p>{hike.arrivalNote}</p>
+            </div>
+          </div>
           {hike.feeNote && (
             <p className="wayfinding-note">
               <strong>Fees:</strong> {hike.feeNote}{" "}
@@ -292,17 +298,59 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
               )}
             </p>
           )}
-          {hike.routeSources && allTrailsSource && (
-            <nav className="route-source-links" aria-label="Trail navigation links">
+          {hike.secondaryWayfindingLink && (
+            <div className="secondary-wayfinding">
+              <strong>{hike.secondaryWayfindingLink.label}</strong>
+              {hike.secondaryWayfindingLink.detail && <p>{hike.secondaryWayfindingLink.detail}</p>}
               <a
-                className="route-source-link"
-                href={hike.routeSources.nps.url}
+                className="text-link"
+                href={hike.secondaryWayfindingLink.url}
                 target="_blank"
                 rel="noreferrer"
               >
-                <strong>NPS</strong>
-                <span>{hike.routeSources.nps.description}</span>
+                Visitor center details <ExternalLink size={14} />
               </a>
+            </div>
+          )}
+          {hike.alternateParking && (
+            <div className="alternate-parking">
+              <strong>{hike.alternateParking.name}</strong>
+              <p>{hike.alternateParking.detail}</p>
+              <a
+                className="text-link"
+                href={directionsUrl(hike, hike.alternateParking.destination)}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Drive to this parking lot <ExternalLink size={14} />
+              </a>
+              {hike.alternateParking.sourceUrl && (
+                <a
+                  className="alternate-parking-source"
+                  href={hike.alternateParking.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Lock 44 access details (NPS) <ExternalLink size={13} />
+                </a>
+              )}
+            </div>
+          )}
+          {hike.routeSources && allTrailsSource && (
+            <nav className="route-source-links" aria-label="Trail navigation links">
+              {!(
+                hike.routeGeometryVerified === false && hike.trailUrl === hike.routeSources.nps.url
+              ) && (
+                <a
+                  className="route-source-link"
+                  href={hike.routeSources.nps.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <strong>NPS</strong>
+                  <span>{hike.routeSources.nps.description}</span>
+                </a>
+              )}
               <a
                 className="route-source-link"
                 href={allTrailsSource}

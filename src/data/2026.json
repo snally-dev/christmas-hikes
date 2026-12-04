@@ -14,9 +14,15 @@
       "parkCode": "cato",
       "parkUrl": "https://www.nps.gov/cato/index.htm",
       "address": "14707 Park Central Road, Thurmont, MD 21788, USA",
-      "arrivalNote": "The parking pin is the gravel lot across from the Visitor Center. Start the Blue Blazes trail from the lot, then continue on the planned headquarters leg.",
+      "drivingDestination": "14707 Park Central Road, Thurmont, MD 21788",
+      "arrivalNote": "Park in the gravel lot across Park Central Road from the Visitor Center. Begin the Blue Blazes trail from this lot, then continue on the planned headquarters leg.",
       "feeNote": "No entrance fee is required at Catoctin Mountain Park.",
       "feeUrl": "https://www.nps.gov/cato/planyourvisit/fees.htm",
+      "secondaryWayfindingLink": {
+        "label": "Catoctin Visitor Center · stamp stop",
+        "url": "https://www.nps.gov/cato/planyourvisit/visitorcenter.htm",
+        "detail": "Across the road from the parking lot; ask about stamp availability."
+      },
       "trailhead": {
         "name": "Gravel parking lot across from Catoctin Visitor Center",
         "coordinates": {
@@ -124,11 +130,17 @@
       "parkCode": "mono",
       "parkUrl": "https://www.nps.gov/mono/index.htm",
       "address": "Approximately 4280 Baker Valley Road, Frederick, MD 21704, USA",
-      "arrivalNote": "Go to Worthington Farm parking near Worthington House. This is separate from the Visitor Center at 5201 Urbana Pike, which is the stamp stop.",
+      "drivingDestination": "39.361905,-77.400532",
+      "arrivalNote": "From Baker Valley Road, follow the Worthington Farm entrance lane to Worthington House and park in the gravel and dirt lot (Tour Stop 2). This is separate from the Visitor Center at 5201 Urbana Pike, the stamp stop.",
       "feeNote": "Monocacy National Battlefield has no entrance fee.",
       "feeUrl": "https://www.nps.gov/mono/planyourvisit/fees.htm",
+      "secondaryWayfindingLink": {
+        "label": "Monocacy Visitor Center · stamp stop",
+        "url": "https://www.nps.gov/mono/planyourvisit/visitorcenters.htm",
+        "detail": "5201 Urbana Pike, Frederick, MD 21704; this is a separate destination from Worthington Farm."
+      },
       "trailhead": {
-        "name": "Worthington Farm parking near the historic house",
+        "name": "Worthington Farm Tour Stop 2 parking near Worthington House",
         "coordinates": {
           "latitude": 39.361905,
           "longitude": -77.400532
@@ -249,9 +261,21 @@
       "parkCode": "choh",
       "parkUrl": "https://www.nps.gov/choh/index.htm",
       "address": "205 W Potomac Street, Williamsport, MD 21795, USA",
-      "arrivalNote": "Enter Cushwa Basin at 205 W Potomac Street. The parking lot is unpaved gravel; the Trolley Barn visitor center is beside Cushwa Warehouse.",
+      "drivingDestination": "Cushwa Basin, 205 W Potomac Street, Williamsport, MD 21795",
+      "arrivalNote": "Start at Cushwa Basin beside Cushwa Warehouse. To avoid the steep lift-bridge stairs with a stroller, use the gravel rail trail about half a mile downstream to the Lock 44 crossing.",
       "feeNote": "Cushwa Basin is in the C&O Canal area that is free to visit; the fee area is Great Falls in Potomac.",
       "feeUrl": "https://www.nps.gov/choh/planyourvisit/fees.htm",
+      "secondaryWayfindingLink": {
+        "label": "Trolley Barn Visitor Center · passport stamps",
+        "url": "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm",
+        "detail": "Beside Cushwa Warehouse at the basin."
+      },
+      "alternateParking": {
+        "name": "Shorter Lock 44 parking option",
+        "destination": "Lock 44 parking, end of Main Street, Williamsport, MD 21795",
+        "detail": "NPS identifies an accessible public lot at Lock 44, a good stroller access option. This is a separate start from the planned 1.5-mile Cushwa Basin round trip; lot space is limited.",
+        "sourceUrl": "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm"
+      },
       "trailhead": {
         "name": "Cushwa Basin parking area",
         "coordinates": {
@@ -374,7 +398,8 @@
       "parkCode": "hafe",
       "parkUrl": "https://www.nps.gov/hafe/index.htm",
       "address": "171 Shoreline Drive, Harpers Ferry, WV 25425",
-      "arrivalNote": "Use the main Visitor Center lot beside the shuttle stop. The trail begins at the tree line behind the lot, south of the Visitor Center. Take the park shuttle from Lower Town back to this lot.",
+      "drivingDestination": "171 Shoreline Drive, Harpers Ferry, WV 25425",
+      "arrivalNote": "Use the main Visitor Center lot beside the shuttle stop; start at the tree line behind it, south of the Visitor Center. From Lower Town, take the park shuttle back to this lot.",
       "feeNote": "Park admission is $20 per private vehicle, $15 per motorcycle, or $10 per person arriving on foot or bicycle. The pass is valid for three days and includes the shuttle.",
       "feeUrl": "https://www.nps.gov/hafe/planyourvisit/parking.htm",
       "trailhead": {
@@ -494,16 +519,22 @@
       "parkCode": "anti",
       "parkUrl": "https://www.nps.gov/anti/index.htm",
       "address": "Burnside Bridge parking, Auto Tour Stop 8, Sharpsburg, MD 21782, USA",
+      "drivingDestination": "39.449723,-77.732468",
       "arrivalNote": "Drive to the designated Burnside Bridge parking area at Auto Tour Stop 8. The trail and bridge visit share this parking area; the historic ford itself is private, so use the public marker.",
       "feeNote": "Admission is $20 per private vehicle or $10 per person age 16 and older. NPS collects fees at the Visitor Center; allow for that separate stop before continuing to Auto Tour Stop 8.",
       "feeUrl": "https://www.nps.gov/anti/planyourvisit/fees.htm",
+      "secondaryWayfindingLink": {
+        "label": "Antietam Visitor Center · park pass and passport stamp",
+        "url": "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm",
+        "detail": "5831 Dunker Church Road, Sharpsburg, MD 21782. Pay the park entrance fee here before driving to Auto Tour Stop 8."
+      },
       "trailhead": {
         "name": "Burnside Bridge parking area (Auto Tour Stop 8)",
         "coordinates": {
           "latitude": 39.449723,
           "longitude": -77.732468
         },
-        "coordinateAccuracy": "approximate"
+        "coordinateAccuracy": "exact"
       },
       "description": "Walk the official Snavely Ford loop, then visit Burnside Bridge and the Witness Sycamore from nearby Auto Tour Stop 8.",
       "distanceMiles": 1.8,
@@ -626,8 +657,9 @@
       "parkCode": "appa",
       "parkUrl": "https://www.nps.gov/appa/index.htm",
       "address": "Weverton Cliff Road, Knoxville, MD 21758, USA",
-      "arrivalNote": "From US 340, take MD 67 North, then turn right onto Weverton Cliff Road. The paved trailhead lot is on the right shortly after the turn. The A.T. skirts the back of the lot; follow the white blazes north.",
-      "feeNote": "The ATC guide lists no entrance fee. Check posted signs and park in designated spaces in the paved lot.",
+      "drivingDestination": "39.333196,-77.683306",
+      "arrivalNote": "From US 340, take MD 67 North and turn right onto Weverton Cliff Road; the paved lot is on the right shortly after. The A.T. skirts the back of the lot; follow its white blazes north.",
+      "feeNote": "The ATC guide provides no entrance-fee information for this trailhead. Check posted parking signs and use designated spaces in the paved lot.",
       "feeUrl": "https://appalachiantrail.org/hikes/weverton-cliffs/",
       "trailhead": {
         "name": "Weverton Cliffs AT parking lot",

@@ -20,5 +20,10 @@ export const challenge = editions[0];
 export const hikes = challenge.hikes;
 export const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 export const badgeUrl = (filename: string) => assetUrl(`badges/${filename}`);
-export const directionsUrl = (hike: AdventureDefinition) =>
-  `https://maps.apple.com/?dirflg=d&daddr=${hike.trailhead.coordinates.latitude},${hike.trailhead.coordinates.longitude}`;
+export const directionsUrl = (hike: AdventureDefinition, destination?: string) => {
+  const target =
+    destination ??
+    hike.drivingDestination ??
+    `${hike.trailhead.coordinates.latitude},${hike.trailhead.coordinates.longitude}`;
+  return `https://maps.apple.com/directions?destination=${encodeURIComponent(target)}&mode=driving`;
+};

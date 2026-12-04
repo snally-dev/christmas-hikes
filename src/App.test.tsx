@@ -83,7 +83,7 @@ describe("challenge flow", () => {
     expect(
       screen.getByText(/Optional add-on: from The Point, walk across the Goodloe Byron Footbridge/),
     ).toBeVisible();
-    expect(screen.getByRole("link", { name: "Open official route guide or map" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /Official route guide and map/ })).toHaveAttribute(
       "href",
       harpers.trailUrl,
     );
@@ -449,27 +449,45 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
   renderApp();
 
   const directions = screen.getByRole<HTMLAnchorElement>("link", {
-    name: "Drive to parking in Apple Maps",
+    name: "Drive to parking",
   });
   const destination = new URL(directions.href);
   const { latitude, longitude } = hike.trailhead.coordinates;
+  const expectedDestination = hike.drivingDestination ?? `${latitude},${longitude}`;
   expect(destination.origin).toBe("https://maps.apple.com");
-  expect(destination.searchParams.get("daddr")).toBe(`${latitude},${longitude}`);
-  expect(destination.searchParams.get("dirflg")).toBe("d");
+  expect(destination.pathname).toBe("/directions");
+  expect(destination.searchParams.get("destination")).toBe(expectedDestination);
+  expect(destination.searchParams.get("mode")).toBe("driving");
+  expect(destination.searchParams.get("source")).toBeNull();
+  expect([...destination.searchParams.keys()].sort()).toEqual(["destination", "mode"]);
+  expect(screen.getAllByRole("link", { name: "Drive to parking" })).toHaveLength(1);
   expect(screen.getByText(hike.arrivalNote!)).toBeVisible();
   expect(
     screen.getByText(
       (_, element) => element?.tagName === "P" && !!element.textContent?.includes(hike.feeNote!),
     ),
   ).toBeVisible();
-  expect(screen.getByText(/GPS/)).toHaveTextContent(
-    `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`,
-  );
   expect(screen.getByRole("link", { name: "Current fee details" })).toHaveAttribute(
     "href",
     hike.feeUrl,
   );
   expect(screen.getByRole("navigation", { name: "Trail navigation links" })).toBeVisible();
+  if (hike.secondaryWayfindingLink) {
+    expect(screen.getByRole("link", { name: "Visitor center details" })).toHaveAttribute(
+      "href",
+      hike.secondaryWayfindingLink.url,
+    );
+  }
+  if (hike.alternateParking) {
+    const alternateDirections = new URL(
+      screen.getByRole("link", { name: "Drive to this parking lot" }).getAttribute("href")!,
+    );
+    expect(alternateDirections.searchParams.get("destination")).toBe(
+      hike.alternateParking.destination,
+    );
+    expect(alternateDirections.searchParams.get("mode")).toBe("driving");
+    expect(alternateDirections.searchParams.get("source")).toBeNull();
+  }
   expect(screen.getByText(hike.difficulty, { selector: ".difficulty-badge" })).toHaveClass(
     `difficulty-badge--${hike.difficulty}`,
   );
@@ -478,7 +496,11 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
   ).toBeVisible();
   const npsSource = screen.getByRole("link", { name: /^NPS/ });
   expect(npsSource).toHaveAttribute("href", hike.routeSources!.nps.url);
-  expect(npsSource).toHaveTextContent(hike.routeSources!.nps.description);
+  if (hike.routeGeometryVerified === false && hike.trailUrl === hike.routeSources?.nps.url) {
+    expect(npsSource).toHaveTextContent("Official route guide and map");
+  } else {
+    expect(npsSource).toHaveTextContent(hike.routeSources!.nps.description);
+  }
   const allTrailsSources = screen.getAllByRole("link", { name: /^AllTrails/ });
   expect(allTrailsSources).toHaveLength(1);
   expect(allTrailsSources[0]).toHaveAttribute("href", hike.routeSources!.allTrails.url);
@@ -493,10 +515,8 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
     ).toBe(true);
   }
 
-  const routeGuide = screen.queryByRole("link", { name: "Official route guide or map" });
-  if (hike.trailUrl === hike.routeSources?.nps.url) {
-    expect(routeGuide).toBeNull();
-  } else {
+  const routeGuide = screen.queryByRole("link", { name: /Official route guide and map/ });
+  if (hike.routeGeometryVerified === false) {
     expect(routeGuide).toHaveAttribute("href", hike.trailUrl);
   }
   if (hike.allTrails && hike.allTrails.url !== hike.routeSources?.allTrails.url) {
@@ -514,9 +534,10 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
         screen.getAllByRole("link").some((link) => link.getAttribute("href") === hike.trailUrl),
       ).toBe(true);
     } else {
-      expect(
-        screen.getByRole("link", { name: "Open official route guide or map" }),
-      ).toHaveAttribute("href", hike.trailUrl);
+      expect(screen.getByRole("link", { name: /Official route guide and map/ })).toHaveAttribute(
+        "href",
+        hike.trailUrl,
+      );
     }
   } else if (hike.allTrails) {
     expect(

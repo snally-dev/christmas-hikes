@@ -21,9 +21,12 @@ export interface AdventureDefinition {
   parkCode: string;
   parkUrl: string;
   address: string;
+  drivingDestination?: string;
   arrivalNote?: string;
   feeNote?: string;
   feeUrl?: string;
+  secondaryWayfindingLink?: { label: string; url: string; detail?: string };
+  alternateParking?: { name: string; destination: string; detail: string; sourceUrl?: string };
   trailhead: {
     name: string;
     coordinates: { latitude: number; longitude: number };

@@ -368,10 +368,6 @@
 .planner-card p {
   color: var(--muted-ink);
 }
-.gps-coordinates {
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-}
 .wayfinding-note {
   margin: 13px 0;
   color: var(--muted-ink);
@@ -402,8 +398,38 @@
 }
 .location-block {
   display: flex;
-  margin: 20px 0 22px;
+  margin: 10px 0 12px;
   gap: 12px;
+}
+.drive-button {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+}
+.location-block > div {
+  min-width: 0;
+}
+.secondary-wayfinding,
+.alternate-parking {
+  margin-top: 13px;
+  padding: 12px;
+  background: rgba(220, 232, 223, 0.55);
+  border-radius: 9px;
+}
+.secondary-wayfinding p,
+.alternate-parking p {
+  margin: 5px 0 8px;
+  color: var(--muted-ink);
+  line-height: 1.45;
+}
+.alternate-parking-source,
+.fee-link {
+  display: inline-flex;
+  margin-left: 8px;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.9rem;
 }
 .location-block > svg,
 .passport-card > svg,
