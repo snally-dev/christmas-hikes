@@ -4,6 +4,11 @@ import { BadgeImage } from "../components/BadgeImage";
 import { useRecords } from "../context/RecordsContext";
 import { discoveryOptions, feelingOptions, weatherOptions } from "../lib/labels";
 import { calculateDuration, formatDuration } from "../lib/storage";
+import {
+  legacyMissionChecksFor,
+  MISSION_PROGRESS_VERSION,
+  missionChecksFor,
+} from "../lib/missions";
 import { isCalendarDate } from "../lib/season";
 import type { AdventureRecord, Discovery, Feeling, Weather } from "../types";
 
@@ -21,6 +26,7 @@ interface FormState {
   completedEntireHike: boolean;
   missionCompleted: boolean;
   secondMissionCompleted: boolean;
+  missionsCompleted: boolean[];
   spottedFourSquirrels: boolean;
   favoritePart: string;
   biggestSurprise: string;
@@ -32,6 +38,7 @@ export function RecordPage({ slug }: { slug: string }) {
   const { edition, today, getRecord, upsertRecord } = useRecords();
   const hike = edition.hikes.find((item) => item.slug === slug);
   const existing = hike ? getRecord(hike.id) : undefined;
+  const missions = hike?.missions ?? (hike ? [hike.mission, hike.secondMission] : []);
   const [validationError, setValidationError] = useState("");
   const [state, setState] = useState<FormState>(() => ({
     completedDate: existing?.completedDate ?? today,
@@ -47,6 +54,7 @@ export function RecordPage({ slug }: { slug: string }) {
     completedEntireHike: existing?.completedEntireHike ?? false,
     missionCompleted: existing?.missionCompleted ?? false,
     secondMissionCompleted: existing?.secondMissionCompleted ?? false,
+    missionsCompleted: hike ? missionChecksFor(hike, existing) : missions.map(() => false),
     spottedFourSquirrels: existing?.spottedFourSquirrels ?? false,
     favoritePart: existing?.favoritePart ?? "",
     biggestSurprise: existing?.biggestSurprise ?? "",
@@ -112,8 +120,13 @@ export function RecordPage({ slug }: { slug: string }) {
       discoveries: state.discoveries,
       passportStampCollected: state.passportStampCollected,
       completedEntireHike: state.completedEntireHike,
-      missionCompleted: state.missionCompleted,
-      secondMissionCompleted: state.secondMissionCompleted,
+      missionCompleted: state.missionsCompleted[0] ?? false,
+      secondMissionCompleted: state.missionsCompleted[1] ?? false,
+      missionsCompleted: state.missionsCompleted,
+      missionProgressVersion: [1, 2, 4, 5, 6].includes(hike.id)
+        ? MISSION_PROGRESS_VERSION
+        : existing?.missionProgressVersion,
+      legacyMissionCompletions: legacyMissionChecksFor(existing),
       spottedFourSquirrels: state.spottedFourSquirrels,
       favoritePart: state.favoritePart.trim() || undefined,
       biggestSurprise: state.biggestSurprise.trim() || undefined,
@@ -197,7 +210,7 @@ export function RecordPage({ slug }: { slug: string }) {
                 max="100"
                 step="any"
                 inputMode="decimal"
-                placeholder={`Planned: ${hike.distanceMiles.toFixed(2)} mi`}
+                placeholder={`Planned: ${hike.distanceLabel ?? `${hike.distanceMiles.toFixed(2)} mi`}`}
                 value={state.actualDistanceMiles}
                 onChange={(e) => setField("actualDistanceMiles", e.target.value)}
               />
@@ -307,24 +320,22 @@ export function RecordPage({ slug }: { slug: string }) {
           subtitle="Mark the moments worth celebrating."
         >
           <div className="toggle-list">
-            <Toggle
-              checked={state.missionCompleted}
-              onChange={(value) => setField("missionCompleted", value)}
-              icon="✓"
-              label={`Trail mission · ${hike.mission}`}
-            />
-            <Toggle
-              checked={state.secondMissionCompleted}
-              onChange={(value) => setField("secondMissionCompleted", value)}
-              icon="✓"
-              label={`Trail mission · ${hike.secondMission}`}
-            />
-            <Toggle
-              checked={state.spottedFourSquirrels}
-              onChange={(value) => setField("spottedFourSquirrels", value)}
-              icon="🐿️"
-              label="Spot four squirrels"
-            />
+            {missions.map((mission, index) => (
+              <Toggle
+                key={mission}
+                checked={state.missionsCompleted[index] ?? false}
+                onChange={(value) =>
+                  setField(
+                    "missionsCompleted",
+                    missions.map((_, current) =>
+                      current === index ? value : (state.missionsCompleted[current] ?? false),
+                    ),
+                  )
+                }
+                icon="✓"
+                label={`Trail mission · ${mission}`}
+              />
+            ))}
             <Toggle
               checked={state.passportStampCollected}
               onChange={(value) => setField("passportStampCollected", value)}

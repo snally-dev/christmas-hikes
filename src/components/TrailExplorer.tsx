@@ -224,8 +224,9 @@ function ElevationProfile({
   selectedDistance?: number;
   onSelect: (miles: number) => void;
 }) {
-  const min = hike.minElevationFeet;
-  const max = hike.maxElevationFeet;
+  const profileHeights = segments.flatMap((segment) => segment.map((point) => point[1]));
+  const min = hike.minElevationFeet ?? Math.min(...profileHeights);
+  const max = hike.maxElevationFeet ?? Math.max(...profileHeights);
   const x = (distance: number) => (distance / miles) * 600;
   const y = (height: number) => 130 - ((height - min) / Math.max(1, max - min)) * 120;
   const selectAtPointer = (event: PointerEvent<SVGSVGElement>) => {
@@ -239,7 +240,12 @@ function ElevationProfile({
       <dl className="trail-profile-facts">
         <div>
           <dt>Estimated climb</dt>
-          <dd>{Math.round(hike.elevationGainFeet)} ft</dd>
+          <dd>
+            {hike.elevationGainLabel ??
+              (hike.elevationGainFeet !== undefined
+                ? `${Math.round(hike.elevationGainFeet)} ft`
+                : "Not published")}
+          </dd>
         </div>
         <div>
           <dt>Highest point</dt>

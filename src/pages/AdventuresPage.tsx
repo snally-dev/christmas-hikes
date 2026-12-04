@@ -1,4 +1,4 @@
-import { CalendarDays, Check, Compass } from "lucide-react";
+import { Check, Compass } from "lucide-react";
 import { BadgeImage } from "../components/BadgeImage";
 import { useRecords } from "../context/RecordsContext";
 import { assetUrl, badgeUrl } from "../data/hikes";
@@ -19,11 +19,7 @@ export function AdventuresPage() {
   const { hikes, goal } = edition;
   const settings = useRouteSettings();
   const collectionUrl = allTrailsUrl(edition.allTrailsCollectionUrl ?? settings?.collectionUrl);
-  const { phase, daysUntil, daysRemaining, master, stats, remainingMiles } = seasonStatus(
-    edition,
-    records,
-    today,
-  );
+  const { phase, master, stats, remainingMiles } = seasonStatus(edition, records, today);
   const encouragement =
     stats.adventures === 0
       ? "Pick any trail to start your passport."
@@ -46,7 +42,7 @@ export function AdventuresPage() {
           <h1 id="adventures-title" className="visually-hidden">
             {edition.title}
           </h1>
-          <span className="eyebrow">{edition.year} Adventure Passport</span>
+          <span className="eyebrow">Adventure Passport</span>
           <h2>{seasonalHeadings[phase]}</h2>
           {master ? (
             <div className="home-award">
@@ -62,11 +58,6 @@ export function AdventuresPage() {
                 {phase === "after"
                   ? "Keep exploring and adding badges to your collection."
                   : encouragement}
-              </p>
-              <p className="season-dates">
-                {phase === "before"
-                  ? `${daysUntil} ${daysUntil === 1 ? "day" : "days"} until ${edition.startLabel ?? formatDate(edition.startDate)}`
-                  : `${formatDate(edition.startDate)} – ${formatDate(edition.endDate)}`}
               </p>
             </>
           )}
@@ -100,12 +91,6 @@ export function AdventuresPage() {
             <dt>Passport stamps</dt>
             <dd>{stats.stamps}</dd>
           </div>
-          {!master && (
-            <div>
-              <dt>Days remaining</dt>
-              <dd>{phase === "before" ? "—" : daysRemaining}</dd>
-            </div>
-          )}
         </dl>
         {stats.adventures > 0 && (
           <p className="mileage-breakdown">
@@ -119,7 +104,8 @@ export function AdventuresPage() {
         <div>
           <h2>Choose an adventure</h2>
           <p>
-            {hikes.length} trails · {edition.targetMiles.toFixed(2)} planned miles · Any order
+            {hikes.length} trails · {edition.targetMiles.toFixed(2)} planned miles · Listed by hike
+            number
           </p>
         </div>
         <a className="button button--secondary" href="#missions">
@@ -147,6 +133,7 @@ export function AdventuresPage() {
             >
               <BadgeImage hike={hike} earned={earned} priority={index < 3} showStatus={false} />
               <div className="adventure-card__copy">
+                <span className="eyebrow">Hike {hike.scheduleNumber ?? hike.id}</span>
                 <span className={`status-chip ${earned ? "status-chip--earned" : ""}`}>
                   {earned ? (
                     <>
@@ -160,16 +147,11 @@ export function AdventuresPage() {
                 <p>{hike.park}</p>
                 <div className="trail-meta">
                   <span>
-                    {hike.distanceEstimated ? "≈" : ""}
-                    {hike.distanceMiles.toFixed(2)} mi
+                    {hike.distanceLabel ??
+                      `${hike.distanceEstimated ? "≈" : ""}${hike.distanceMiles.toFixed(2)} mi`}
                   </span>
                   <span>{hike.difficulty}</span>
                 </div>
-                {record?.plannedDate && !earned && (
-                  <div className="planned-date">
-                    <CalendarDays size={15} /> Planned {formatDate(record.plannedDate)}
-                  </div>
-                )}
               </div>
             </a>
           );

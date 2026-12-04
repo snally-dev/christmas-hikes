@@ -1,20 +1,12 @@
-import {
-  ArrowLeft,
-  CalendarDays,
-  Check,
-  ExternalLink,
-  MapPin,
-  Pencil,
-  Route,
-  Stamp,
-} from "lucide-react";
-import { lazy, Suspense, useState } from "react";
+import { ArrowLeft, Check, ExternalLink, MapPin, Pencil, Route, Stamp } from "lucide-react";
+import { lazy, Suspense } from "react";
 import { AllTrailsMap } from "../components/AllTrailsMap";
 import { BadgeImage } from "../components/BadgeImage";
 import { useRecords } from "../context/RecordsContext";
 import { directionsUrl } from "../data/hikes";
 import { allTrailsUrl, useRouteSettings, useTrailRoute } from "../data/privateRoutes";
 import { formatDate } from "../lib/storage";
+import { missionChecksFor } from "../lib/missions";
 
 const TrailExplorer =
   import.meta.env.MODE === "private"
@@ -24,13 +16,11 @@ const TrailExplorer =
 const routeLabels = { loop: "Loop", out_and_back: "Out and back", combined: "Combined route" };
 
 export function AdventureDetailPage({ slug }: { slug: string }) {
-  const { edition, getRecord, upsertRecord } = useRecords();
+  const { edition, getRecord } = useRecords();
   const hike = edition.hikes.find((item) => item.slug === slug);
   const record = hike ? getRecord(hike.id) : undefined;
-  const [plannedDate, setPlannedDate] = useState(record?.plannedDate ?? "");
-  const [plannerMessage, setPlannerMessage] = useState("");
 
-  const { data: route, failed } = useTrailRoute(hike);
+  const { data: route, failed } = useTrailRoute(hike?.routeGeometryVerified ? hike : undefined);
   const settings = useRouteSettings();
 
   if (!hike) return <NotFound />;
@@ -38,25 +28,8 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
   const directions = route
     ? `https://maps.apple.com/?dirflg=d&daddr=${route.start[1]},${route.start[0]}`
     : directionsUrl(hike);
-
-  const savePlannedDate = () => {
-    const now = new Date().toISOString();
-    const base = record ?? {
-      hikeId: hike.id,
-      completed: false,
-      weather: [],
-      discoveries: [],
-      passportStampCollected: false,
-      completedEntireHike: false,
-      createdAt: now,
-      updatedAt: now,
-    };
-    const saved = upsertRecord({ ...base, plannedDate: plannedDate || undefined, updatedAt: now });
-    if (saved)
-      setPlannerMessage(
-        plannedDate ? "Adventure date saved on this device." : "Planned date removed.",
-      );
-  };
+  const missions = hike.missions ?? [hike.mission, hike.secondMission];
+  const completedMissions = missionChecksFor(hike, record);
 
   return (
     <div className="page detail-page">
@@ -69,7 +42,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
         </div>
         <div className="detail-heading">
           <span className="eyebrow">
-            Adventure {hike.id} of {edition.hikes.length}
+            Hike {hike.scheduleNumber ?? hike.id} of {edition.hikes.length}
           </span>
           <h1>{hike.name}</h1>
           <a className="park-link" href={hike.parkUrl} target="_blank" rel="noreferrer">
@@ -82,8 +55,8 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
               <span>
                 <small>Distance</small>
                 <strong>
-                  {hike.distanceEstimated ? "About " : ""}
-                  {hike.distanceMiles.toFixed(2)} miles
+                  {hike.distanceLabel ??
+                    `${hike.distanceEstimated ? "About " : ""}${hike.distanceMiles.toFixed(2)} miles`}
                 </strong>
               </span>
             </div>
@@ -97,20 +70,41 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             <div>
               <span>
                 <small>Estimated climb</small>
-                <strong>{Math.round(hike.elevationGainFeet)} ft</strong>
+                <strong>
+                  {hike.elevationGainLabel ??
+                    (hike.elevationGainFeet !== undefined
+                      ? `${Math.round(hike.elevationGainFeet)} ft`
+                      : "Not published")}
+                </strong>
               </span>
             </div>
+            {hike.difficultyNote && <p className="fact-note">{hike.difficultyNote}</p>}
+            {hike.statsNote && <p className="fact-note">{hike.statsNote}</p>}
             <div>
               <span>
-                <small>Family hike estimate</small>
-                <strong>{hike.durationMinutes} min</strong>
+                <small>Family walking allowance</small>
+                <strong>{hike.durationLabel ?? `${hike.durationMinutes} min`}</strong>
               </span>
             </div>
+            {hike.allTrailsTimeLabel && (
+              <div>
+                <span>
+                  <small>AllTrails estimate</small>
+                  <strong>{hike.allTrailsTimeLabel}</strong>
+                </span>
+              </div>
+            )}
             <div>
               <span>
                 <small>Route type</small>
                 <strong>
-                  {hike.id === 3 ? "Combined out and back" : routeLabels[hike.routeType]}
+                  {hike.statsSource === "nps"
+                    ? `Official NPS ${routeLabels[hike.routeType].toLowerCase()}`
+                    : hike.routeGeometryVerified === false
+                      ? `Planned ${routeLabels[hike.routeType].toLowerCase()} · unverified`
+                      : hike.id === 3
+                        ? "Combined out and back"
+                        : routeLabels[hike.routeType]}
                 </strong>
               </span>
             </div>
@@ -141,54 +135,76 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open in AllTrails <ExternalLink size={18} />
+                {hike.allTrails?.label ?? "Open in AllTrails"} <ExternalLink size={18} />
               </a>
             )}
           </div>
         </div>
       </section>
 
-      {import.meta.env.MODE === "private" ? (
-        route ? (
-          <Suspense fallback={<p role="status">Loading trail map…</p>}>
-            <TrailExplorer
-              hike={hike}
-              route={route}
-              download={settings?.allowGpxDownload === true}
-            />
-          </Suspense>
+      {hike.routeGeometryVerified !== false ? (
+        import.meta.env.MODE === "private" ? (
+          route ? (
+            <Suspense fallback={<p role="status">Loading trail map…</p>}>
+              <TrailExplorer
+                hike={hike}
+                route={route}
+                download={settings?.allowGpxDownload === true}
+              />
+            </Suspense>
+          ) : (
+            <p role="status">{failed ? "The trail map is unavailable." : "Loading trail map…"}</p>
+          )
         ) : (
-          <p role="status">{failed ? "The trail map is unavailable." : "Loading trail map…"}</p>
+          <AllTrailsMap hike={hike} />
         )
       ) : (
-        <AllTrailsMap hike={hike} />
+        <section className="paper-card trail-explorer">
+          <h2>
+            {hike.statsSource === "nps"
+              ? "Official NPS route guide"
+              : "Route map needs confirmation"}
+          </h2>
+          <p>
+            {hike.statsSource === "nps"
+              ? "Follow the linked NPS guide for the planned route. The AllTrails link above is an optional alternate."
+              : allTrails
+                ? "The saved AllTrails map could not be reviewed. Follow the planned route notes only after confirming the map and current park conditions."
+                : "A route map has not been supplied for this planned route. Follow the route notes only after confirming the path and current park conditions."}
+          </p>
+          {hike.statsSource === "nps" && (
+            <a className="text-link" href={hike.trailUrl} target="_blank" rel="noreferrer">
+              Open official NPS route guide <ExternalLink size={16} />
+            </a>
+          )}
+          {allTrails && hike.statsSource !== "nps" && (
+            <a className="text-link" href={allTrails} target="_blank" rel="noreferrer">
+              {hike.allTrails?.label ?? "Open the saved route in AllTrails"}{" "}
+              <ExternalLink size={16} />
+            </a>
+          )}
+        </section>
       )}
 
       <section className="paper-card trail-mission">
         <h2>Trail missions</h2>
         <ol>
-          <li>
-            {hike.mission}
-            {record?.missionCompleted && (
-              <>
-                <span className="mission-check" aria-hidden="true">
-                  ✓
-                </span>
-                <span className="visually-hidden"> Completed</span>
-              </>
-            )}
-          </li>
-          <li>
-            {hike.secondMission}
-            {record?.secondMissionCompleted && (
-              <>
-                <span className="mission-check" aria-hidden="true">
-                  ✓
-                </span>
-                <span className="visually-hidden"> Completed</span>
-              </>
-            )}
-          </li>
+          {missions.map((mission, index) => {
+            const complete = completedMissions[index];
+            return (
+              <li key={mission}>
+                {mission}
+                {complete && (
+                  <>
+                    <span className="mission-check" aria-hidden="true">
+                      ✓
+                    </span>
+                    <span className="visually-hidden"> Completed</span>
+                  </>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </section>
 
@@ -208,10 +224,28 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
           <a className="text-link" href={hike.trailUrl} target="_blank" rel="noreferrer">
             Official trail guide <ExternalLink size={16} />
           </a>
+          {hike.resources && (
+            <ul className="resource-links">
+              {hike.resources.map((resource) => (
+                <li key={resource.url}>
+                  <a className="text-link" href={resource.url} target="_blank" rel="noreferrer">
+                    {resource.label} <ExternalLink size={15} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {hike.seasonalNotes && (
+            <ul className="seasonal-notes">
+              {hike.seasonalNotes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          )}
         </section>
         <section className="paper-card">
           <span className="eyebrow">Find your way</span>
-          <h2>Trailhead</h2>
+          <h2>Parking &amp; trailhead</h2>
           <div className="location-block">
             <MapPin />
             <div>
@@ -237,30 +271,6 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             <a className="text-link" href={hike.passportStamp.url} target="_blank" rel="noreferrer">
               Visitor information <ExternalLink size={16} />
             </a>
-          </div>
-        </section>
-        <section className="paper-card planner-card">
-          <CalendarDays aria-hidden="true" />
-          <div>
-            <span className="eyebrow">Local-only planner</span>
-            <h2>Pick an adventure day</h2>
-            <p>This date stays only in this browser.</p>
-            <div className="planner-controls">
-              <input
-                aria-label="Planned adventure date"
-                type="date"
-                value={plannedDate}
-                onChange={(event) => setPlannedDate(event.target.value)}
-              />
-              <button className="button button--secondary" onClick={savePlannedDate}>
-                Save date
-              </button>
-            </div>
-            {plannerMessage && (
-              <p className="field-message" role="status">
-                {plannerMessage}
-              </p>
-            )}
           </div>
         </section>
       </div>

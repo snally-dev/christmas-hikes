@@ -24,7 +24,13 @@ export function AllTrailsMap({ hike }: { hike: AdventureDefinition }) {
 
   return (
     <section className="paper-card trail-explorer">
-      <h2>{source ? "Trail map" : "Trail elevations"}</h2>
+      <h2>
+        {source
+          ? "Trail map"
+          : hike.minElevationFeet !== undefined || hike.maxElevationFeet !== undefined
+            ? "Trail elevations"
+            : "Route"}
+      </h2>
       {source && (
         <button
           className="button button--secondary"
@@ -47,18 +53,26 @@ export function AllTrailsMap({ hike }: { hike: AdventureDefinition }) {
       <p>
         {source
           ? "If the map is unavailable, open the route in AllTrails."
-          : "Open in AllTrails to explore the route map."}
+          : hike.allTrails?.label
+            ? "This optional alternate route opens in AllTrails; follow the official route guide for the planned hike."
+            : "Open in AllTrails to explore the route map."}
       </p>
-      <dl className="trail-profile-facts">
-        <div>
-          <dt>Highest point</dt>
-          <dd>{Math.round(hike.maxElevationFeet)} ft</dd>
-        </div>
-        <div>
-          <dt>Lowest point</dt>
-          <dd>{Math.round(hike.minElevationFeet)} ft</dd>
-        </div>
-      </dl>
+      {(hike.maxElevationFeet !== undefined || hike.minElevationFeet !== undefined) && (
+        <dl className="trail-profile-facts">
+          {hike.maxElevationFeet !== undefined && (
+            <div>
+              <dt>Highest point</dt>
+              <dd>{Math.round(hike.maxElevationFeet)} ft</dd>
+            </div>
+          )}
+          {hike.minElevationFeet !== undefined && (
+            <div>
+              <dt>Lowest point</dt>
+              <dd>{Math.round(hike.minElevationFeet)} ft</dd>
+            </div>
+          )}
+        </dl>
+      )}
     </section>
   );
 }

@@ -234,6 +234,11 @@
   gap: 11px;
   align-items: center;
 }
+.detail-facts .fact-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted-ink);
+}
 .detail-facts svg,
 .fact-symbol {
   color: #9d332d;
@@ -244,7 +249,7 @@
 }
 .detail-facts small {
   color: var(--muted-ink);
-  font-size: 0.69rem;
+  font-size: 0.875rem;
   font-weight: 800;
   text-transform: uppercase;
 }

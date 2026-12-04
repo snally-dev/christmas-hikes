@@ -5,6 +5,7 @@ import { AllTrailsMap } from "./components/AllTrailsMap";
 import { RecordsProvider } from "./context/RecordsContext";
 import { hikes } from "./data/hikes";
 import { loadRecords, saveRecords } from "./lib/storage";
+import { legacyMissionChecksFor, missionChecksFor, MISSION_PROGRESS_VERSION } from "./lib/missions";
 
 let scrollToSpy: ReturnType<typeof vi.spyOn>;
 
@@ -28,6 +29,7 @@ afterEach(() => {
 
 describe("challenge flow", () => {
   it("renders every supplied adventure in dataset order", () => {
+    expect(hikes.map((hike) => hike.id)).toEqual([3, 2, 5, 6, 4, 1]);
     renderApp();
     const headings = screen
       .getAllByRole("heading", { level: 3 })
@@ -36,11 +38,110 @@ describe("challenge flow", () => {
     expect(screen.getByLabelText("0 of 6 hikes completed")).toBeInTheDocument();
   });
 
+  it("keeps calendar schedule dates and times off the public hike detail", async () => {
+    const harpers = hikes.find((hike) => hike.id === 6)!;
+    expect(harpers.allTrails?.url).toBe(
+      "https://www.alltrails.com/explore/custom-routes/harpers-ferry-byron-bridge-locks-33-34-aa53583",
+    );
+    expect(harpers.trailUrl).toBe("https://www.nps.gov/choh/planyourvisit/byron-bridge.htm");
+    window.location.hash = `#adventure/${harpers.slug}`;
+    renderApp();
+
+    expect(
+      await screen.findByRole("heading", { name: "Harpers Ferry – Byron Bridge & Locks 33–34" }),
+    ).toBeVisible();
+    expect(screen.queryByText("Wednesday, December 23, 2026")).toBeNull();
+    expect(screen.queryByText("9:00 AM–noon")).toBeNull();
+    expect(screen.getByRole("link", { name: "Open in AllTrails" })).toHaveAttribute(
+      "href",
+      harpers.allTrails!.url,
+    );
+  });
+
+  it("keeps each calendar hike paired with its route link and location", () => {
+    const byId = (id: number) => hikes.find((hike) => hike.id === id)!;
+    expect(byId(3).allTrails?.url).toBe(
+      "https://www.alltrails.com/explore/custom-routes/custom-route-blue-blazes-whiskey-still-trail-773c54a",
+    );
+    expect(byId(2).allTrails?.url).toBe(
+      "https://www.alltrails.com/explore/trail/us/maryland/brooks-hill-loop-trail",
+    );
+    expect(byId(5).allTrails?.url).toBe(
+      "https://www.alltrails.com/explore/custom-routes/cushwa-basin-aqueduct-lockhouse-44-fbd3ab1",
+    );
+    expect(byId(4).allTrails?.url).toBe(
+      "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
+    );
+    expect(byId(1).allTrails?.url).toBe(
+      "https://www.alltrails.com/explore/trail/us/maryland/weverton-cliffs--3",
+    );
+    expect(byId(6)).toMatchObject({
+      trailUrl: "https://www.nps.gov/choh/planyourvisit/byron-bridge.htm",
+      trailhead: { coordinates: { latitude: 39.316667, longitude: -77.756389 } },
+      distanceLabel: "2.63 miles",
+      elevationGainLabel: "62 ft",
+      allTrailsTimeLabel: "30–60 min",
+      durationLabel: "1½–2 hr walking",
+    });
+    expect(byId(3)).toMatchObject({
+      distanceMiles: 2.43,
+      elevationGainFeet: 310,
+      statsNote: expect.stringContaining("AllTrails stats were not rechecked"),
+    });
+    expect(byId(2)).toMatchObject({ difficulty: "easy", allTrailsTimeLabel: "30–60 min" });
+    expect(byId(5)).toMatchObject({
+      distanceMiles: 1.5,
+      distanceLabel: "1.5 miles (NPS walking tour)",
+      elevationGainLabel: "Not published by NPS",
+      statsSource: "nps",
+    });
+    expect(byId(4)).toMatchObject({
+      distanceMiles: 1.8,
+      elevationGainLabel: "Not published by NPS",
+      routeType: "loop",
+      durationLabel: "2 hr 5 min",
+      statsSource: "nps",
+    });
+    expect(byId(5).trailUrl).toBe(
+      "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
+    );
+    expect(byId(4).trailUrl).toBe("https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm");
+    expect(byId(1)).toMatchObject({ distanceMiles: 1.8, elevationGainFeet: 564 });
+  });
+
+  it("maps saved mission checks to matching objectives while keeping records on their original hikes", () => {
+    const harpers = hikes.find((hike) => hike.id === 6)!;
+    const oldChecks = [true, true, false, true, false];
+    const saved = {
+      hikeId: 6,
+      completed: true,
+      completedDate: "2026-12-23",
+      actualDistanceMiles: 2.6,
+      weather: [],
+      discoveries: [],
+      passportStampCollected: false,
+      completedEntireHike: true,
+      missionsCompleted: oldChecks,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    expect(missionChecksFor(harpers, saved)).toEqual([true, false, true, true, false]);
+    expect(legacyMissionChecksFor(saved)).toEqual({ version: 1, completed: oldChecks });
+    expect(
+      missionChecksFor(harpers, { ...saved, missionProgressVersion: MISSION_PROGRESS_VERSION }),
+    ).toEqual(oldChecks);
+    const weverton = hikes.find((hike) => hike.id === 1)!;
+    expect(
+      missionChecksFor(weverton, { ...saved, hikeId: 1, missionsCompleted: [true, true] }),
+    ).toEqual([true, false, false, true, false]);
+  });
+
   it("earns the correct badge and preserves it across a remount", async () => {
     window.location.hash = "#record/weverton-cliffs";
     const first = renderApp();
+    const weverton = hikes.find((hike) => hike.id === 1)!;
     const mission = screen.getByRole("checkbox", {
-      name: "Trail mission · Spot a white trail blaze.",
+      name: `Trail mission · ${weverton.missions![0]}`,
     });
     expect(screen.queryByText(/junior ranger/i)).not.toBeInTheDocument();
     expect(
@@ -48,13 +149,11 @@ describe("challenge flow", () => {
     ).not.toBeChecked();
     fireEvent.click(mission);
     const secondMission = screen.getByRole("checkbox", {
-      name: "Trail mission · Spot a bend in the Potomac.",
+      name: `Trail mission · ${weverton.missions![1]}`,
     });
     expect(secondMission).not.toBeChecked();
     fireEvent.click(secondMission);
-    const squirrels = screen.getByRole("checkbox", { name: "Spot four squirrels" });
-    expect(squirrels).not.toBeChecked();
-    fireEvent.click(squirrels);
+    expect(screen.queryByRole("checkbox", { name: /squirrel/i })).toBeNull();
     fireEvent.change(screen.getByRole("spinbutton", { name: /actual distance/i }), {
       target: { value: "2" },
     });
@@ -77,7 +176,7 @@ describe("challenge flow", () => {
       actualDistanceMiles: 2,
       missionCompleted: true,
       secondMissionCompleted: true,
-      spottedFourSquirrels: true,
+      spottedFourSquirrels: false,
       passportStampCollected: false,
     });
 
@@ -137,15 +236,18 @@ describe("challenge flow", () => {
   });
 });
 
-it("refreshes the countdown when reopened after the Eastern calendar date changes", () => {
-  vi.setSystemTime(new Date("2026-11-26T04:59:59Z"));
+it("refreshes the season heading without displaying the season dates", () => {
+  vi.setSystemTime(new Date("2026-11-29T04:59:59Z"));
   try {
     renderApp();
-    expect(screen.getByText("1 day until Thanksgiving")).toBeVisible();
-    vi.setSystemTime(new Date("2026-11-26T05:00:00Z"));
+    expect(
+      screen.getByRole("heading", { name: "Your winter adventure begins soon!" }),
+    ).toBeVisible();
+    expect(screen.queryByText(/until Thanksgiving/)).toBeNull();
+    vi.setSystemTime(new Date("2026-11-29T05:00:00Z"));
     fireEvent(window, new Event("pageshow"));
     expect(screen.getByRole("heading", { name: "Your winter adventure awaits!" })).toBeVisible();
-    expect(screen.getByText("36")).toBeVisible();
+    expect(screen.queryByText("2026-11-29")).toBeNull();
   } finally {
     vi.useRealTimers();
   }
@@ -217,7 +319,7 @@ it("validates a journal file and waits for confirmation before restoring", async
   expect(loadRecords().records).toEqual(journal);
 });
 
-it.each(hikes)("links $name to directions and its public AllTrails route", (hike) => {
+it.each(hikes)("links $name to directions and its planned trail guide", (hike) => {
   window.location.hash = `#adventure/${hike.slug}`;
   renderApp();
 
@@ -230,11 +332,36 @@ it.each(hikes)("links $name to directions and its public AllTrails route", (hike
   expect(destination.searchParams.get("daddr")).toBe(`${latitude},${longitude}`);
   expect(destination.searchParams.get("dirflg")).toBe("d");
 
-  const link = screen.getByRole("link", { name: "Open in AllTrails" });
-  expect(link).toHaveAttribute("href", hike.allTrails?.url);
-  expect(link).toHaveAttribute("target", "_blank");
-  expect(link).toHaveAttribute("rel", "noopener noreferrer");
-  expect(screen.getByText("Open in AllTrails to explore the route map.")).toBeVisible();
+  if (hike.allTrails) {
+    const link = screen.getByRole("link", {
+      name: hike.allTrails?.label ?? "Open in AllTrails",
+    });
+    expect(link).toHaveAttribute("href", hike.allTrails.url);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  } else {
+    expect(screen.queryByRole("link", { name: "Open in AllTrails" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Official trail guide" })).toHaveAttribute(
+      "href",
+      hike.trailUrl,
+    );
+  }
+  if (hike.routeGeometryVerified === false) {
+    expect(
+      screen.getByRole("heading", {
+        name:
+          hike.statsSource === "nps" ? "Official NPS route guide" : "Route map needs confirmation",
+      }),
+    ).toBeVisible();
+    if (hike.statsSource === "nps") {
+      expect(screen.getByRole("link", { name: "Open official NPS route guide" })).toHaveAttribute(
+        "href",
+        hike.trailUrl,
+      );
+    }
+  } else {
+    expect(screen.getByText("Open in AllTrails to explore the route map.")).toBeVisible();
+  }
 });
 
 it("loads an official AllTrails widget only on request", () => {
@@ -258,16 +385,50 @@ it("keeps an ordinary route URL out of the embed frame", () => {
   expect(screen.getByText("Open in AllTrails to explore the route map.")).toBeVisible();
 });
 
-it("opens a field guide with both missions for every hike without recording progress", async () => {
+it("lists five missions for each hike while keeping legacy checks aligned", async () => {
   renderApp();
   fireEvent.click(screen.getByRole("link", { name: "Trail missions" }));
 
   expect(await screen.findByRole("heading", { name: "Trail missions" })).toBeVisible();
-  expect(screen.getByText(/spot four squirrels/i)).toBeVisible();
+  expect(screen.queryByText(/squirrel/i)).toBeNull();
   for (const hike of hikes) {
     expect(screen.getByRole("heading", { name: hike.name })).toBeVisible();
-    expect(screen.getByText(hike.mission)).toBeVisible();
-    expect(screen.getByText(hike.secondMission)).toBeVisible();
+    expect(hike.missions).toHaveLength(5);
+    for (const mission of hike.missions!) expect(screen.getByText(mission)).toBeVisible();
   }
   expect(loadRecords().records).toEqual([]);
+});
+
+it("loads a previously saved Blue Blazes entry and its two mission checks", () => {
+  const now = new Date().toISOString();
+  saveRecords([
+    {
+      hikeId: 3,
+      completed: true,
+      completedDate: "2026-12-01",
+      actualDistanceMiles: 2.4,
+      weather: [],
+      discoveries: [],
+      passportStampCollected: false,
+      missionCompleted: true,
+      secondMissionCompleted: true,
+      completedEntireHike: true,
+      favoritePart: "We found the still together.",
+      createdAt: now,
+      updatedAt: now,
+    },
+  ]);
+  window.location.hash = "#record/blue-blazes";
+  renderApp();
+
+  expect(
+    screen.getByRole("heading", { name: "Blue Blazes Whiskey Still & Park Headquarters" }),
+  ).toBeVisible();
+  expect(
+    screen.getByRole("checkbox", { name: "Trail mission · Find the old still." }),
+  ).toBeChecked();
+  expect(
+    screen.getByRole("checkbox", { name: "Trail mission · Spot the creek beside the trail." }),
+  ).toBeChecked();
+  expect(screen.getByDisplayValue("We found the still together.")).toBeVisible();
 });

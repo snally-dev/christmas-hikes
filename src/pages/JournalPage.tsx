@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { BadgeImage } from "../components/BadgeImage";
 import { ShareHike } from "../components/ShareHike";
+import { missionChecksFor } from "../lib/missions";
 import { useRecords } from "../context/RecordsContext";
 import { discoveryOptions, feelingOptions, labelFor, weatherOptions } from "../lib/labels";
 import { formatDate, formatDuration } from "../lib/storage";
@@ -48,6 +49,8 @@ export function JournalPage() {
           {completed.map((record, index) => {
             const hike = edition.hikes.find((item) => item.id === record.hikeId);
             if (!hike) return null;
+            const missions = hike.missions ?? [hike.mission, hike.secondMission];
+            const completedMissions = missionChecksFor(hike, record);
             const feeling = feelingOptions.find((option) => option.value === record.feeling);
             return (
               <article className="timeline-entry" key={record.hikeId}>
@@ -136,7 +139,7 @@ export function JournalPage() {
                   {(record.passportStampCollected ||
                     record.missionCompleted ||
                     record.secondMissionCompleted ||
-                    record.spottedFourSquirrels ||
+                    completedMissions.some(Boolean) ||
                     record.completedEntireHike) && (
                     <footer>
                       {record.passportStampCollected && (
@@ -144,9 +147,10 @@ export function JournalPage() {
                           <Stamp /> Passport stamp
                         </span>
                       )}
-                      {record.missionCompleted && <span>✓ {hike.mission}</span>}
-                      {record.secondMissionCompleted && <span>✓ {hike.secondMission}</span>}
-                      {record.spottedFourSquirrels && <span>✓ Spotted four squirrels</span>}
+                      {missions.map(
+                        (mission, missionIndex) =>
+                          completedMissions[missionIndex] && <span key={mission}>✓ {mission}</span>,
+                      )}
                       {record.completedEntireHike && <span>✓ Entire hike</span>}
                     </footer>
                   )}

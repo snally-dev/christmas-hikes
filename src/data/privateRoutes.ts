@@ -25,7 +25,7 @@ interface RouteSettings {
 export function usePrivateRouteData<T>(filename: string) {
   const [result, setResult] = useState<{ data?: T; failed?: boolean }>({});
   useEffect(() => {
-    if (!privateMode) return;
+    if (!privateMode || !filename) return;
     const controller = new AbortController();
     fetch(routeAsset(filename), { signal: controller.signal })
       .then((response) => {
@@ -43,11 +43,13 @@ export function usePrivateRouteData<T>(filename: string) {
 
 export const useRouteSettings = () => usePrivateRouteData<RouteSettings>("settings.json").data;
 export const useTrailRoute = (hike: AdventureDefinition | undefined) =>
-  usePrivateRouteData<TrailRoute>(`${String(hike?.id).padStart(2, "0")}-${hike?.slug}.json`);
+  usePrivateRouteData<TrailRoute>(
+    hike ? `${String(hike.id).padStart(2, "0")}-${hike.slug}.json` : "",
+  );
 
 export function allTrailsUrl(value?: string) {
   return value &&
-    /^https:\/\/www\.alltrails\.com\/explore\/(trail|custom-routes|list)\//.test(value)
+    /^https:\/\/www\.alltrails\.com\/(?:explore\/(?:trail|custom-routes|list)|trail)\//.test(value)
     ? value
     : undefined;
 }

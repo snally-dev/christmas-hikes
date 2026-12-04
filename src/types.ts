@@ -14,6 +14,7 @@ export type Discovery =
 
 export interface AdventureDefinition {
   id: number;
+  scheduleNumber?: number;
   slug: string;
   name: string;
   park: string;
@@ -28,21 +29,32 @@ export interface AdventureDefinition {
   description: string;
   distanceMiles: number;
   distanceEstimated: boolean;
-  elevationGainFeet: number;
-  elevationLossFeet: number;
-  minElevationFeet: number;
-  maxElevationFeet: number;
+  distanceLabel?: string;
+  elevationGainFeet?: number;
+  elevationGainLabel?: string;
+  elevationLossFeet?: number;
+  minElevationFeet?: number;
+  maxElevationFeet?: number;
   durationMinutes: number;
+  durationLabel?: string;
+  allTrailsTimeLabel?: string;
   allTrailsRouteType: "verified" | "custom";
+  statsSource?: "alltrails" | "savedRouteProfile" | "calendar" | "nps";
   difficulty: Difficulty;
   routeType: RouteType;
   returnsToStart: boolean;
   mission: string;
   secondMission: string;
+  missions?: string[];
+  resources?: { label: string; url: string }[];
+  routeGeometryVerified?: boolean;
+  difficultyNote?: string;
+  statsNote?: string;
+  seasonalNotes?: string[];
   highlights: string[];
   routeNotes: string;
   trailUrl: string;
-  allTrails?: { url: string; embedUrl?: string };
+  allTrails?: { url: string; embedUrl?: string; label?: string };
   passportStamp: { name: string; address: string; url: string };
   badge: { name: string; unlockedImage: string; lockedImage: string };
 }
@@ -65,6 +77,9 @@ export interface AdventureRecord {
   juniorRangerBadgeEarned?: boolean;
   missionCompleted?: boolean;
   secondMissionCompleted?: boolean;
+  missionsCompleted?: boolean[];
+  missionProgressVersion?: number;
+  legacyMissionCompletions?: { version: number; completed: boolean[] };
   spottedFourSquirrels?: boolean;
   completedEntireHike: boolean;
   favoritePart?: string;

@@ -7,110 +7,6 @@
   "routeTypeEnum": ["loop", "out_and_back", "combined"],
   "hikes": [
     {
-      "id": 1,
-      "slug": "weverton-cliffs",
-      "name": "Weverton Cliffs",
-      "park": "Appalachian National Scenic Trail",
-      "parkCode": "appa",
-      "parkUrl": "https://www.nps.gov/appa/index.htm",
-      "address": "Weverton Cliff Road, Knoxville, MD 21758, USA",
-      "trailhead": {
-        "name": "Weverton Cliffs AT parking lot",
-        "coordinates": {
-          "latitude": 39.333196,
-          "longitude": -77.683306
-        },
-        "coordinateAccuracy": "approximate"
-      },
-      "description": "Climb the Appalachian Trail to a rocky overlook high above the Potomac River and the Blue Ridge Mountains.",
-      "distanceMiles": 1.7201732615418857,
-      "distanceEstimated": false,
-      "difficulty": "moderate",
-      "routeType": "out_and_back",
-      "returnsToStart": true,
-      "highlights": ["Potomac River overlook", "Rocky cliffs", "Appalachian Trail white blazes"],
-      "routeNotes": "Follow the northbound AT from the parking lot, take the side trail to the cliffs, then retrace your steps.",
-      "trailUrl": "https://appalachiantrail.org/hikes/weverton-cliffs/",
-      "passportStamp": {
-        "name": "Appalachian Trail Conservancy Visitor Center",
-        "address": "799 Washington Street, Harpers Ferry, WV 25425, USA",
-        "url": "https://appalachiantrail.org/experience/visit-us/harpers-ferry-visitor-center/"
-      },
-      "sources": [
-        "https://appalachiantrail.org/hikes/weverton-cliffs/",
-        "https://appalachiantrail.org/experience/visit-us/harpers-ferry-visitor-center/",
-        "https://sites.google.com/site/tuesdayvigoroushikers/past-hikes"
-      ],
-      "mission": "Spot a white trail blaze.",
-      "secondMission": "Spot a bend in the Potomac.",
-      "allTrailsRouteType": "verified",
-      "allTrails": {
-        "url": "https://www.alltrails.com/explore/trail/us/maryland/weverton-cliffs--3"
-      },
-      "elevationGainFeet": 630.1181102362206,
-      "elevationLossFeet": 626.2467191601052,
-      "minElevationFeet": 363.7795275590551,
-      "maxElevationFeet": 858.038057742782,
-      "durationMinutes": 95,
-      "badge": {
-        "name": "Appalachian Adventurer",
-        "unlockedImage": "badges/01-weverton-cliffs.webp",
-        "lockedImage": "badges/01-weverton-cliffs-locked.webp"
-      }
-    },
-    {
-      "id": 2,
-      "slug": "brooks-hill",
-      "name": "Brooks Hill Loop",
-      "park": "Monocacy National Battlefield",
-      "parkCode": "mono",
-      "parkUrl": "https://www.nps.gov/mono/index.htm",
-      "address": "Approximately 4280 Baker Valley Road, Frederick, MD 21704, USA",
-      "trailhead": {
-        "name": "Worthington Farm parking near the historic house",
-        "coordinates": {
-          "latitude": 39.361905,
-          "longitude": -77.400532
-        },
-        "coordinateAccuracy": "approximate"
-      },
-      "description": "Explore the historic Worthington Farm and climb through the woods to the highest point on the Monocacy battlefield.",
-      "distanceMiles": 1.9728291909426465,
-      "distanceEstimated": false,
-      "difficulty": "moderate",
-      "routeType": "loop",
-      "returnsToStart": true,
-      "highlights": ["Worthington House", "Brooks Hill", "Historic farmland"],
-      "routeNotes": "Follow the blue-blazed Brooks Hill loop from Worthington Farm.",
-      "trailUrl": "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm",
-      "passportStamp": {
-        "name": "Monocacy Visitor Center",
-        "address": "5201 Urbana Pike, Frederick, MD 21704, USA",
-        "url": "https://www.nps.gov/mono/planyourvisit/hours.htm"
-      },
-      "sources": [
-        "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm",
-        "https://www.nps.gov/mono/planyourvisit/hours.htm",
-        "https://birdersguidemddc.org/site/monocacy-national-battlefield/"
-      ],
-      "mission": "Find Worthington House.",
-      "secondMission": "Spot where field meets forest.",
-      "allTrailsRouteType": "verified",
-      "allTrails": {
-        "url": "https://www.alltrails.com/explore/trail/us/maryland/brooks-hill-loop-trail"
-      },
-      "elevationGainFeet": 255.15091863517063,
-      "elevationLossFeet": 255.28215223097118,
-      "minElevationFeet": 238.15616797900262,
-      "maxElevationFeet": 437.007874015748,
-      "durationMinutes": 95,
-      "badge": {
-        "name": "Monocacy Defender",
-        "unlockedImage": "badges/02-brooks-hill.webp",
-        "lockedImage": "badges/02-brooks-hill-locked.webp"
-      }
-    },
-    {
       "id": 3,
       "slug": "blue-blazes",
       "name": "Blue Blazes Whiskey Still & Park Headquarters",
@@ -127,7 +23,7 @@
         "coordinateAccuracy": "approximate"
       },
       "description": "Follow a mountain creek to a reconstructed Prohibition-era whiskey still and extend the adventure along the trail to park headquarters.",
-      "distanceMiles": 2.42869621696308,
+      "distanceMiles": 2.43,
       "distanceEstimated": false,
       "difficulty": "moderate",
       "routeType": "combined",
@@ -138,12 +34,17 @@
         "Prohibition history",
         "Park headquarters"
       ],
-      "routeNotes": "From the visitor center area, follow the planned out-and-back legs to the whiskey still and park headquarters.",
+      "routeNotes": "Start and finish: the gravel lot across from the Catoctin Visitor Center. Follow the planned mapped legs to the reconstructed Blue Blazes Whiskey Still and Park Headquarters, then return to the visitor-center area. The custom map was not available to verify both connections; confirm the mapped route before setting out. Creek water may be low or absent in winter.",
       "trailUrl": "https://www.nps.gov/cato/planyourvisit/east-hiking-trails.htm",
       "passportStamp": {
-        "name": "Catoctin Mountain Park Visitor Center",
-        "address": "14707 Park Central Road, Thurmont, MD 21788, USA",
+        "name": "Catoctin Mountain Park Visitor Center \u2014 ask about stamp availability",
+        "address": "14707 Park Central Road, Thurmont, MD 21788",
         "url": "https://www.nps.gov/cato/planyourvisit/visitorcenter.htm"
+      },
+      "badge": {
+        "name": "Moonshine Detective",
+        "unlockedImage": "badges/03-blue-blazes.webp",
+        "lockedImage": "badges/03-blue-blazes-locked.webp"
       },
       "sources": [
         "https://www.nps.gov/cato/planyourvisit/east-hiking-trails.htm",
@@ -153,77 +54,156 @@
       "mission": "Find the old still.",
       "secondMission": "Spot the creek beside the trail.",
       "allTrailsRouteType": "custom",
-      "elevationGainFeet": 310.43307086614175,
-      "elevationLossFeet": 309.44881889763775,
-      "minElevationFeet": 823.2939632545931,
-      "maxElevationFeet": 981.5616797900262,
+      "elevationGainFeet": 310,
+      "elevationLossFeet": 309,
+      "minElevationFeet": 823,
+      "maxElevationFeet": 982,
       "durationMinutes": 115,
+      "statsNote": "Distance, elevation, and difficulty are calendar figures; AllTrails stats were not rechecked.",
+      "durationLabel": "1 hr 55 min",
       "allTrails": {
         "url": "https://www.alltrails.com/explore/custom-routes/custom-route-blue-blazes-whiskey-still-trail-773c54a"
       },
-      "badge": {
-        "name": "Moonshine Detective",
-        "unlockedImage": "badges/03-blue-blazes.webp",
-        "lockedImage": "badges/03-blue-blazes-locked.webp"
-      }
+      "scheduleNumber": 1,
+      "resources": [
+        {
+          "label": "Catoctin East Hiking Trails (NPS)",
+          "url": "https://www.nps.gov/cato/planyourvisit/east-hiking-trails.htm"
+        },
+        {
+          "label": "Catoctin directions and parking (NPS)",
+          "url": "https://www.nps.gov/cato/planyourvisit/directions.htm"
+        },
+        {
+          "label": "Catoctin fees (NPS)",
+          "url": "https://www.nps.gov/cato/planyourvisit/fees.htm"
+        },
+        {
+          "label": "Catoctin Visitor Center hours (NPS)",
+          "url": "https://www.nps.gov/cato/planyourvisit/visitorcenter.htm"
+        },
+        {
+          "label": "Catoctin conditions (NPS)",
+          "url": "https://www.nps.gov/cato/planyourvisit/conditions.htm"
+        },
+        {
+          "label": "Blue Blazes custom route in AllTrails",
+          "url": "https://www.alltrails.com/explore/custom-routes/custom-route-blue-blazes-whiskey-still-trail-773c54a"
+        }
+      ],
+      "routeGeometryVerified": false,
+      "difficultyNote": "Family planning rating: moderate for the combined outing. NPS rates the still spur easy and the rocky Visitor Center\u2013Headquarters trail easy/moderate.",
+      "seasonalNotes": [
+        "Catoctin has no entrance fee. Trails and parking are generally open year-round from sunrise to sunset, weather and closures permitting. Visitor Center hours vary seasonally and around holidays; check before relying on indoor facilities."
+      ],
+      "statsSource": "calendar",
+      "missions": [
+        "Find the old still.",
+        "Spot the creek beside the trail.",
+        "Read an interpretive sign about whiskey-making history.",
+        "Find the wooden footbridge by the trailhead.",
+        "Follow the orange blazes on the Park Headquarters leg, then retrace your route."
+      ],
+      "distanceLabel": "2.43 miles"
     },
     {
-      "id": 4,
-      "slug": "burnside-bridge",
-      "name": "Burnside Bridge & Snavely Ford",
-      "park": "Antietam National Battlefield",
-      "parkCode": "anti",
-      "parkUrl": "https://www.nps.gov/anti/index.htm",
-      "address": "Burnside Bridge parking, Auto Tour Stop 8, Sharpsburg, MD 21782, USA",
+      "id": 2,
+      "slug": "brooks-hill",
+      "name": "Monocacy \u2013 Brooks Hill Loop",
+      "park": "Monocacy National Battlefield",
+      "parkCode": "mono",
+      "parkUrl": "https://www.nps.gov/mono/index.htm",
+      "address": "Approximately 4280 Baker Valley Road, Frederick, MD 21704, USA",
       "trailhead": {
-        "name": "Burnside Bridge parking area (Auto Tour Stop 8)",
+        "name": "Worthington Farm parking near the historic house",
         "coordinates": {
-          "latitude": 39.449723,
-          "longitude": -77.732468
+          "latitude": 39.361905,
+          "longitude": -77.400532
         },
         "coordinateAccuracy": "approximate"
       },
-      "description": "Cross the famous stone Burnside Bridge, see its witness sycamore, and explore the peaceful banks of Antietam Creek.",
-      "distanceMiles": 2.6659104552806934,
+      "description": "Follow the blue-blazed Brooks Hill loop through woodland and farm edges to a high point overlooking Thomas Farm.",
+      "distanceMiles": 2.0,
       "distanceEstimated": false,
-      "difficulty": "moderate",
-      "routeType": "combined",
+      "difficulty": "easy",
+      "routeType": "loop",
       "returnsToStart": true,
-      "highlights": ["Burnside Bridge", "Witness sycamore", "Antietam Creek"],
-      "routeNotes": "Walk the Snavely Ford loop and take the side trip to cross Burnside Bridge.",
-      "trailUrl": "https://www.nps.gov/anti/planyourvisit/hiking.htm",
+      "highlights": ["Worthington House", "Brooks Hill", "Historic farmland"],
+      "routeNotes": "Start and finish: Worthington Farm parking near Worthington House. Follow the blue-blazed Brooks Hill Loop through fields and woods, then return to the same lot. AllTrails lists 2.0 miles and 242 feet of gain; NPS lists 1.9 miles. The Visitor Center, where the passport stamp is listed, is a separate stop. NPS describes Brooks Hill as its most challenging trail, with grass and firm dirt, wooden bridges, and a climb to the high point overlooking Thomas Farm.",
+      "trailUrl": "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm",
       "passportStamp": {
-        "name": "Antietam Visitor Center",
-        "address": "5831 Dunker Church Road, Sharpsburg, MD 21782, USA",
-        "url": "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm"
-      },
-      "sources": [
-        "https://www.nps.gov/anti/planyourvisit/hiking.htm",
-        "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm",
-        "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
-        "https://www.nps.gov/planyourvisit/event-details.htm?id=9BB51DAC-DDD2-D586-DE9DC61A1CD7411E"
-      ],
-      "mission": "Spot the big sycamore by the bridge.",
-      "secondMission": "Count the bridge arches.",
-      "allTrailsRouteType": "custom",
-      "elevationGainFeet": 205.31496062992125,
-      "elevationLossFeet": 205.6430446194226,
-      "minElevationFeet": 310.03937007874015,
-      "maxElevationFeet": 442.257217847769,
-      "durationMinutes": 125,
-      "allTrails": {
-        "url": "https://www.alltrails.com/explore/custom-routes/burnside-bridge-snavely-ford-7904d84"
+        "name": "Monocacy National Battlefield Visitor Center \u2014 ask about stamp availability",
+        "address": "5201 Urbana Pike, Frederick, MD 21704",
+        "url": "https://www.nps.gov/mono/planyourvisit/visitorcenters.htm"
       },
       "badge": {
-        "name": "Antietam Explorer",
-        "unlockedImage": "badges/04-burnside-bridge.webp",
-        "lockedImage": "badges/04-burnside-bridge-locked.webp"
-      }
+        "name": "Monocacy Defender",
+        "unlockedImage": "badges/02-brooks-hill.webp",
+        "lockedImage": "badges/02-brooks-hill-locked.webp"
+      },
+      "sources": [
+        "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm",
+        "https://www.nps.gov/mono/planyourvisit/hours.htm",
+        "https://birdersguidemddc.org/site/monocacy-national-battlefield/"
+      ],
+      "mission": "Find Worthington House.",
+      "secondMission": "Spot where field meets forest.",
+      "allTrailsRouteType": "verified",
+      "allTrails": {
+        "url": "https://www.alltrails.com/explore/trail/us/maryland/brooks-hill-loop-trail"
+      },
+      "elevationGainFeet": 242,
+      "elevationLossFeet": 255,
+      "minElevationFeet": 238,
+      "maxElevationFeet": 437,
+      "durationMinutes": 95,
+      "allTrailsTimeLabel": "30\u201360 min",
+      "durationLabel": "1 hr 35 min",
+      "scheduleNumber": 2,
+      "missions": [
+        "Find Worthington House.",
+        "Spot where field meets forest.",
+        "Find a painted trail blaze and identify its color.",
+        "Find a tree with exposed roots or interesting bark.",
+        "Find a battlefield sign and learn one fact."
+      ],
+      "resources": [
+        {
+          "label": "Brooks Hill Trail (NPS)",
+          "url": "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm"
+        },
+        {
+          "label": "Worthington Farm hikes (NPS)",
+          "url": "https://www.nps.gov/thingstodo/hikes-at-the-worthington-farm.htm"
+        },
+        {
+          "label": "Monocacy maps (NPS)",
+          "url": "https://www.nps.gov/mono/planyourvisit/maps.htm"
+        },
+        {
+          "label": "Monocacy hours and holiday closures (NPS)",
+          "url": "https://www.nps.gov/mono/planyourvisit/hours.htm"
+        },
+        {
+          "label": "Monocacy fees (NPS)",
+          "url": "https://www.nps.gov/mono/planyourvisit/fees.htm"
+        },
+        {
+          "label": "Brooks Hill Loop in AllTrails",
+          "url": "https://www.alltrails.com/explore/trail/us/maryland/brooks-hill-loop-trail"
+        }
+      ],
+      "difficultyNote": "AllTrails rates this route Easy. NPS describes Brooks Hill as its most challenging trail, with a maximum 15% grade; use a family pace and watch for winter ice.",
+      "seasonalNotes": [
+        "Monocacy is fee-free. Confirm current grounds and visitor center hours before departure; do not rely on the seasonal visitor center for trail access. Watch for uneven or slippery ground."
+      ],
+      "statsSource": "calendar",
+      "distanceLabel": "2.0 miles (AllTrails)"
     },
     {
       "id": 5,
       "slug": "williamsport-lock-44",
-      "name": "Cushwa Basin, Aqueduct & Lockhouse 44",
+      "name": "C&O Canal \u2013 Williamsport & Lock 44",
       "park": "Chesapeake & Ohio Canal National Historical Park",
       "parkCode": "choh",
       "parkUrl": "https://www.nps.gov/choh/index.htm",
@@ -236,8 +216,8 @@
         },
         "coordinateAccuracy": "approximate"
       },
-      "description": "Explore the historic canal basin, aqueduct, railroad lift bridge and Lockhouse 44 on a walk along the C&O Canal.",
-      "distanceMiles": 2.136119778433573,
+      "description": "Follow the NPS Williamsport Canal Walking Tour from Cushwa Basin to Lock 44 and back, with the town’s canal landmarks along the way.",
+      "distanceMiles": 1.5,
       "distanceEstimated": false,
       "difficulty": "easy",
       "routeType": "out_and_back",
@@ -249,12 +229,17 @@
         "Cushwa Warehouse",
         "C&O Canal towpath"
       ],
-      "routeNotes": "Explore the aqueduct and railroad lift bridge near Cushwa Basin, then continue past Lockhouse 44 along the towpath before turning back.",
-      "trailUrl": "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm",
+      "routeNotes": "NPS describes a 1.5-mile walk from Cushwa Basin to Lock 44 and back. The tour includes the Cushwa Warehouse, Conococheague Aqueduct, Railroad Lift Bridge, and Lock 44. NPS lists steep stairs at the lift bridge for towpath access and a gravel rail-trail alternative about half a mile downstream at Lock 44; using that alternative may change the total distance. Check the official map and current conditions, especially if using a stroller.",
+      "trailUrl": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
       "passportStamp": {
-        "name": "Williamsport Visitor Center (Cushwa Basin)",
-        "address": "205 W Potomac Street, Williamsport, MD 21795, USA",
-        "url": "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm"
+        "name": "Cushwa Basin Visitor Center \u2014 Passport stamp",
+        "address": "205 W Potomac Street, Williamsport, MD 21795",
+        "url": "https://home.nps.gov/choh/planyourvisit/passport-stamps.htm"
+      },
+      "badge": {
+        "name": "Christmas Canawler",
+        "unlockedImage": "badges/05-williamsport-lock-44.webp",
+        "lockedImage": "badges/05-williamsport-lock-44-locked.webp"
       },
       "sources": [
         "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm",
@@ -263,80 +248,348 @@
       "mission": "Find Lock 44.",
       "secondMission": "Spot the aqueduct arches.",
       "allTrailsRouteType": "custom",
-      "elevationGainFeet": 21.620734908136495,
-      "elevationLossFeet": 19.422572178477694,
-      "minElevationFeet": 338.28740157480314,
-      "maxElevationFeet": 364.33727034120733,
       "durationMinutes": 100,
+      "durationLabel": "1 hr 40 min",
+      "distanceLabel": "1.5 miles (NPS walking tour)",
+      "elevationGainLabel": "Not published by NPS",
       "allTrails": {
-        "url": "https://www.alltrails.com/explore/custom-routes/cushwa-basin-aqueduct-lockhouse-44-fbd3ab1"
+        "url": "https://www.alltrails.com/explore/custom-routes/cushwa-basin-aqueduct-lockhouse-44-fbd3ab1",
+        "label": "Optional longer custom map in AllTrails"
       },
-      "badge": {
-        "name": "Christmas Canawler",
-        "unlockedImage": "badges/05-williamsport-lock-44.webp",
-        "lockedImage": "badges/05-williamsport-lock-44-locked.webp"
-      }
+      "scheduleNumber": 3,
+      "missions": [
+        "Find Lock 44.",
+        "Spot the aqueduct arches.",
+        "Find the lift bridge and look for its rails.",
+        "Find the old Cushwa Warehouse.",
+        "Find a canal mile marker or interpretive sign and read a number or fact."
+      ],
+      "resources": [
+        {
+          "label": "Williamsport Visitor Center, parking and access (NPS)",
+          "url": "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm"
+        },
+        {
+          "label": "Williamsport Canal Walking Tour (NPS)",
+          "url": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm"
+        },
+        {
+          "label": "C&O Canal passport stamps (NPS)",
+          "url": "https://home.nps.gov/choh/planyourvisit/passport-stamps.htm"
+        },
+        {
+          "label": "C&O Canal current conditions (NPS)",
+          "url": "https://www.nps.gov/choh/planyourvisit/conditions.htm"
+        },
+        {
+          "label": "C&O Canal hours (NPS)",
+          "url": "https://www.nps.gov/choh/planyourvisit/hours.htm"
+        },
+        {
+          "label": "C&O Canal fees (NPS)",
+          "url": "https://www.nps.gov/choh/planyourvisit/fees.htm"
+        },
+        {
+          "label": "Optional longer custom route in AllTrails",
+          "url": "https://www.alltrails.com/explore/custom-routes/cushwa-basin-aqueduct-lockhouse-44-fbd3ab1"
+        }
+      ],
+      "routeGeometryVerified": false,
+      "difficultyNote": "Family planning rating: easy; NPS does not publish a difficulty rating for this 1.5-mile walk. The towpath is flat, but the basin stairs are steep; NPS lists a gravel rail-trail alternative.",
+      "seasonalNotes": [
+        "The Williamsport Visitor Center has a seasonal winter schedule; verify its current status before relying on indoor facilities. Cushwa Basin access includes a steep staircase that is not stroller or ADA accessible; NPS describes an alternate gravel rail-trail crossing near Lock 44. The canal section near the aqueduct may be dewatered; check current C&O conditions."
+      ],
+      "statsSource": "nps",
+      "statsNote": "Distance is from the NPS walking tour. NPS does not publish elevation gain or an AllTrails time estimate for this route."
     },
     {
       "id": 6,
       "slug": "murphy-chambers-farm",
-      "name": "Murphy-Chambers Farm Loop",
+      "name": "Harpers Ferry \u2013 Byron Bridge & Locks 33\u201334",
       "park": "Harpers Ferry National Historical Park",
       "parkCode": "hafe",
       "parkUrl": "https://www.nps.gov/hafe/index.htm",
       "address": "171 Shoreline Drive, Harpers Ferry, WV 25425, USA",
       "trailhead": {
-        "name": "Harpers Ferry NHP main visitor center",
+        "name": "Harpers Ferry NHP Visitor Center main parking (shuttle to Lower Town)",
         "coordinates": {
           "latitude": 39.316667,
           "longitude": -77.756389
         },
         "coordinateAccuracy": "approximate"
       },
-      "description": "Discover Civil War earthworks, the former site of John Brown’s Fort and a sweeping overlook of the Shenandoah River.",
-      "distanceMiles": 2.786630536603623,
+      "description": "Walk from Harpers Ferry Lower Town across the Goodloe Byron Memorial Footbridge to the C&O Canal towpath, then visit Locks 33 and 34.",
+      "distanceMiles": 2.63,
       "distanceEstimated": false,
-      "difficulty": "moderate",
-      "routeType": "loop",
+      "difficulty": "easy",
+      "routeType": "out_and_back",
       "returnsToStart": true,
       "highlights": [
-        "Shenandoah River overlook",
-        "Historic cannons and earthworks",
-        "Former John Brown Fort site"
+        "Potomac\u2013Shenandoah confluence",
+        "Appalachian Trail river crossing",
+        "C&O Canal Locks 33 and 34"
       ],
-      "routeNotes": "Follow the planned loop from the visitor center through the farm and past the Shenandoah River overlook.",
-      "trailUrl": "https://www.nps.gov/hafe/planyourvisit/murphy-chambers-farm-trail.htm",
+      "routeNotes": "Start and finish: Lower Town near the Bookshop. Walk to John Brown\u2019s Fort and The Point, cross the Potomac on the Goodloe Byron Memorial Footbridge (part of the Appalachian Trail), descend the stairs to the C&O towpath, and continue upstream past Lock 33 to Lock 34. Return to Lower Town the same way. Stay on the towpath at the Maryland Heights junction. Walking mileage excludes the shuttle. The saved map geometry still needs confirmation; Lower Town alone is the fallback if the bridge stairs or towpath are unsuitable.",
+      "trailUrl": "https://www.nps.gov/choh/planyourvisit/byron-bridge.htm",
       "passportStamp": {
-        "name": "Lower Town Park Bookshop",
+        "name": "Lower Town Bookshop \u2014 ask which passport cancellations are available",
         "address": "Lower Town, Harpers Ferry, WV 25425, USA",
         "url": "https://www.nps.gov/hafe/planyourvisit/passportstamps.htm"
       },
-      "sources": [
-        "https://www.nps.gov/hafe/planyourvisit/murphy-chambers-farm-trail.htm",
-        "https://www.nps.gov/hafe/planyourvisit/passportstamps.htm",
-        "https://www.nps.gov/hafe/planyourvisit/directions.htm?ms=modal"
-      ],
-      "mission": "Find John Brown’s fort site.",
-      "secondMission": "Spot the Shenandoah below.",
-      "allTrailsRouteType": "verified",
-      "allTrails": {
-        "url": "https://www.alltrails.com/explore/trail/us/west-virginia/murphy-chambers-farm-loop-trail"
-      },
-      "elevationGainFeet": 297.0472440944884,
-      "elevationLossFeet": 296.5223097112863,
-      "minElevationFeet": 386.3845144356955,
-      "maxElevationFeet": 511.7454068241469,
-      "durationMinutes": 130,
       "badge": {
         "name": "Harpers Ferry Scout",
         "unlockedImage": "badges/06-murphy-chambers-farm.webp",
         "lockedImage": "badges/06-murphy-chambers-farm-locked.webp"
-      }
+      },
+      "sources": [
+        "https://www.nps.gov/choh/planyourvisit/byron-bridge.htm",
+        "https://www.nps.gov/hafe/planyourvisit/passportstamps.htm",
+        "https://www.nps.gov/hafe/planyourvisit/maps.htm",
+        "https://www.nps.gov/hafe/planyourvisit/gettingaround.htm",
+        "https://www.nps.gov/choh/planyourvisit/conditions.htm"
+      ],
+      "mission": "Find John Brown\u2019s Fort.",
+      "secondMission": "Spot where the Potomac and Shenandoah meet.",
+      "missions": [
+        "Find John Brown\u2019s Fort.",
+        "Spot where the Potomac and Shenandoah meet.",
+        "Cross the Potomac on the Appalachian Trail.",
+        "Find a white A.T. blaze.",
+        "Find Locks 33 and 34 and compare them."
+      ],
+      "resources": [
+        {
+          "label": "Byron Bridge and stairway (NPS)",
+          "url": "https://www.nps.gov/choh/planyourvisit/byron-bridge.htm"
+        },
+        {
+          "label": "Harpers Ferry passport stamps (NPS)",
+          "url": "https://www.nps.gov/hafe/planyourvisit/passportstamps.htm"
+        },
+        {
+          "label": "Harpers Ferry maps (NPS)",
+          "url": "https://www.nps.gov/hafe/planyourvisit/maps.htm"
+        },
+        {
+          "label": "Harpers Ferry parking and shuttle (NPS)",
+          "url": "https://www.nps.gov/hafe/planyourvisit/gettingaround.htm"
+        },
+        {
+          "label": "C&O Canal current conditions (NPS)",
+          "url": "https://www.nps.gov/choh/planyourvisit/conditions.htm"
+        }
+      ],
+      "routeGeometryVerified": false,
+      "allTrails": {
+        "url": "https://www.alltrails.com/explore/custom-routes/harpers-ferry-byron-bridge-locks-33-34-aa53583"
+      },
+      "allTrailsRouteType": "custom",
+      "elevationGainFeet": 62,
+      "elevationLossFeet": 62,
+      "minElevationFeet": 0,
+      "maxElevationFeet": 62,
+      "durationMinutes": 105,
+      "allTrailsTimeLabel": "30\u201360 min",
+      "scheduleNumber": 4,
+      "seasonalNotes": [
+        "Park at the Harpers Ferry Visitor Center and take the shuttle to Lower Town; shuttle time is separate from walking distance and the AllTrails estimate. NPS currently reports the Byron Bridge stairway and towpath open, but flooding or weather can change access. Check current shuttle operation and trail conditions before departure. Lower Town alone is the fallback if stairs or towpath conditions are unsuitable."
+      ],
+      "statsSource": "calendar",
+      "difficultyNote": "Easy overall, with bridge stairs; the towpath is mostly flat after the stairs. AllTrails time covers walking only; shuttle time is separate.",
+      "distanceLabel": "2.63 miles",
+      "elevationGainLabel": "62 ft",
+      "durationLabel": "1\u00bd\u20132 hr walking"
+    },
+    {
+      "id": 4,
+      "slug": "burnside-bridge",
+      "name": "Antietam \u2013 Snavely Ford Trail & Burnside Bridge",
+      "park": "Antietam National Battlefield",
+      "parkCode": "anti",
+      "parkUrl": "https://www.nps.gov/anti/index.htm",
+      "address": "Burnside Bridge parking, Auto Tour Stop 8, Sharpsburg, MD 21782, USA",
+      "trailhead": {
+        "name": "Burnside Bridge parking area (Auto Tour Stop 8)",
+        "coordinates": {
+          "latitude": 39.449723,
+          "longitude": -77.732468
+        },
+        "coordinateAccuracy": "approximate"
+      },
+      "description": "Walk the official Snavely Ford loop, then visit Burnside Bridge and the Witness Sycamore from nearby Auto Tour Stop 8.",
+      "distanceMiles": 1.8,
+      "distanceEstimated": false,
+      "difficulty": "moderate",
+      "routeType": "loop",
+      "returnsToStart": true,
+      "highlights": ["Burnside Bridge", "Witness sycamore", "Antietam Creek"],
+      "routeNotes": "The official NPS Snavely Ford Trail is a 1.8-mile loop that starts and ends at Auto Tour Stop 8 and follows Antietam Creek. Burnside Bridge and the Witness Sycamore are separate nearby stops from the same parking area; that extra walking is not included in the loop distance. The historic ford itself is on private property; use the public marker and stay on public trails.",
+      "trailUrl": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
+      "passportStamp": {
+        "name": "Antietam National Battlefield Visitor Center \u2014 separate stop from trailhead",
+        "address": "5831 Dunker Church Road, Sharpsburg, MD 21782",
+        "url": "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm"
+      },
+      "badge": {
+        "name": "Antietam Explorer",
+        "unlockedImage": "badges/04-burnside-bridge.webp",
+        "lockedImage": "badges/04-burnside-bridge-locked.webp"
+      },
+      "sources": [
+        "https://www.nps.gov/anti/planyourvisit/hiking.htm",
+        "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm",
+        "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
+        "https://www.nps.gov/planyourvisit/event-details.htm?id=9BB51DAC-DDD2-D586-DE9DC61A1CD7411E"
+      ],
+      "mission": "Spot the witness sycamore.",
+      "secondMission": "Count the bridge arches.",
+      "allTrailsRouteType": "verified",
+      "durationMinutes": 125,
+      "durationLabel": "2 hr 5 min",
+      "distanceLabel": "1.8 miles (NPS loop)",
+      "elevationGainLabel": "Not published by NPS",
+      "allTrails": {
+        "url": "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
+        "label": "Optional public AllTrails alternative"
+      },
+      "scheduleNumber": 5,
+      "missions": [
+        "Spot the witness sycamore.",
+        "Count the bridge arches.",
+        "Find a monument or battlefield sign.",
+        "Look at Antietam Creek and notice the shape of its banks.",
+        "Find a trail marker along the loop."
+      ],
+      "resources": [
+        {
+          "label": "Antietam hiking trails (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/hiking.htm"
+        },
+        {
+          "label": "Snavely Ford Trail and map (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm"
+        },
+        {
+          "label": "Burnside Bridge (NPS)",
+          "url": "https://www.nps.gov/places/antietam-battlefield-burnside-bridge.htm"
+        },
+        {
+          "label": "Union Advance Trail to Burnside Bridge (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/union-advance-trail-guide.htm"
+        },
+        {
+          "label": "Burnside Sycamore / witness tree (NPS)",
+          "url": "https://www.nps.gov/anti/learn/nature/trees-and-shrubs.htm"
+        },
+        {
+          "label": "Antietam hours and holiday closures (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/hours.htm"
+        },
+        {
+          "label": "Antietam fees (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/fees.htm"
+        },
+        {
+          "label": "Antietam current conditions (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/conditions.htm"
+        },
+        {
+          "label": "Optional public Snavely\u2019s Ford and Burnside Bridge route in AllTrails",
+          "url": "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop"
+        }
+      ],
+      "routeGeometryVerified": false,
+      "difficultyNote": "Family planning rating: moderate. NPS describes the loop as mostly flat with one uphill climb at the end; winter footing can change the effort.",
+      "seasonalNotes": [
+        "Antietam charges a $20 vehicle pass valid for three days; the park is cashless and visitors age 15 and under are free. Check current battlefield conditions and watch for uneven or slippery ground. Stay on marked public trails."
+      ],
+      "statsSource": "nps",
+      "statsNote": "NPS publishes the loop distance but not elevation gain or a time estimate."
+    },
+    {
+      "id": 1,
+      "slug": "weverton-cliffs",
+      "name": "Weverton Cliffs \u2014 Appalachian Trail",
+      "park": "Appalachian National Scenic Trail",
+      "parkCode": "appa",
+      "parkUrl": "https://www.nps.gov/appa/index.htm",
+      "address": "Weverton Cliff Road, Knoxville, MD 21758, USA",
+      "trailhead": {
+        "name": "Weverton Cliffs AT parking lot",
+        "coordinates": {
+          "latitude": 39.333196,
+          "longitude": -77.683306
+        },
+        "coordinateAccuracy": "approximate"
+      },
+      "description": "Take a self-guided First Day Hike north on the Appalachian Trail through steep switchbacks to the Weverton Cliffs overlook, then return by the same route.",
+      "distanceMiles": 1.8,
+      "distanceEstimated": false,
+      "difficulty": "moderate",
+      "routeType": "out_and_back",
+      "returnsToStart": true,
+      "highlights": ["Potomac River overlook", "Rocky cliffs", "Appalachian Trail white blazes"],
+      "routeNotes": "Start and finish: the Weverton Cliffs A.T. parking lot on Weverton Cliff Road. Follow the northbound Appalachian Trail uphill through the switchbacks, take the short side trail to the cliffs overlook, then retrace your route to the lot. Stay on the marked path and well back from cliff edges; use a safe viewpoint for the overlook missions. ATC lists 2.0 miles; the linked AllTrails route lists 1.8 miles and 564 feet of gain.",
+      "trailUrl": "https://appalachiantrail.org/hikes/weverton-cliffs/",
+      "passportStamp": {
+        "name": "Optional repeat visit \u2014 Appalachian Trail Conservancy Visitor Center (stamp already collected)",
+        "address": "799 Washington Street, Harpers Ferry, WV 25425",
+        "url": "https://appalachiantrail.org/experience/visit-us/harpers-ferry-visitor-center/"
+      },
+      "badge": {
+        "name": "Appalachian Adventurer",
+        "unlockedImage": "badges/01-weverton-cliffs.webp",
+        "lockedImage": "badges/01-weverton-cliffs-locked.webp"
+      },
+      "sources": [
+        "https://appalachiantrail.org/hikes/weverton-cliffs/",
+        "https://appalachiantrail.org/experience/visit-us/harpers-ferry-visitor-center/",
+        "https://sites.google.com/site/tuesdayvigoroushikers/past-hikes"
+      ],
+      "mission": "Spot a white A.T. blaze.",
+      "secondMission": "Spot a bend in the Potomac.",
+      "allTrailsRouteType": "verified",
+      "allTrails": {
+        "url": "https://www.alltrails.com/explore/trail/us/maryland/weverton-cliffs--3"
+      },
+      "elevationGainFeet": 564,
+      "elevationLossFeet": 564,
+      "minElevationFeet": 364,
+      "maxElevationFeet": 858,
+      "durationMinutes": 95,
+      "allTrailsTimeLabel": "1\u20131\u00bd hr",
+      "durationLabel": "1 hr 35 min",
+      "distanceLabel": "1.8 miles",
+      "scheduleNumber": 6,
+      "missions": [
+        "Spot a white A.T. blaze.",
+        "Spot a bend in the Potomac.",
+        "Find a switchback and explain why trails zigzag uphill.",
+        "Find an interesting rock formation without climbing on it.",
+        "From a safe viewpoint, pick out a distant ridge or town and describe what you see."
+      ],
+      "resources": [
+        {
+          "label": "Weverton Cliffs hike guide (ATC)",
+          "url": "https://appalachiantrail.org/hikes/weverton-cliffs/"
+        },
+        {
+          "label": "A.T. Visitor Center, passport stamp and hours (ATC)",
+          "url": "https://appalachiantrail.org/experience/visit-us/harpers-ferry-visitor-center/"
+        },
+        {
+          "label": "Weverton Cliffs in AllTrails",
+          "url": "https://www.alltrails.com/explore/trail/us/maryland/weverton-cliffs--3"
+        }
+      ],
+      "difficultyNote": "AllTrails and ATC rate this hike moderate; the approach has steep switchbacks and rocky footing.",
+      "seasonalNotes": [
+        "The A.T. is open year-round, but the rocky, steep climb can be slippery in winter. Check ATC trail updates and use sturdy footwear. The ATC passport stamp has already been collected; another visitor center stop is optional."
+      ],
+      "statsSource": "calendar"
     }
   ],
-  "startLabel": "Thanksgiving",
-  "startDate": "2026-11-26",
-  "endDate": "2026-12-31",
+  "startLabel": "First hike",
   "goal": 6,
-  "targetMiles": 13.7103594397655
+  "targetMiles": 12.16
 }

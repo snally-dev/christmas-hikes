@@ -11,17 +11,16 @@ export function MissionsPage() {
       </a>
       <header className="page-heading">
         <h1>Trail missions</h1>
-        <p>
-          <span aria-hidden="true">🐿️ </span>Every hike has a squirrel game. Spot four squirrels!
-        </p>
       </header>
       <div className="mission-grid">
         {edition.hikes.map((hike) => (
           <section className="paper-card trail-mission" key={hike.id}>
+            <span className="eyebrow">Hike {hike.scheduleNumber ?? hike.id}</span>
             <h2>{hike.name}</h2>
             <ol>
-              <li>{hike.mission}</li>
-              <li>{hike.secondMission}</li>
+              {(hike.missions ?? [hike.mission, hike.secondMission]).map((mission) => (
+                <li key={mission}>{mission}</li>
+              ))}
             </ol>
           </section>
         ))}

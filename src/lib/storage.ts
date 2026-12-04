@@ -50,6 +50,19 @@ export function validateRecord(value: unknown, edition = challenge): value is Ad
     (value.spottedFourSquirrels === undefined || typeof value.spottedFourSquirrels === "boolean") &&
     (value.secondMissionCompleted === undefined ||
       typeof value.secondMissionCompleted === "boolean") &&
+    (value.missionsCompleted === undefined ||
+      (Array.isArray(value.missionsCompleted) &&
+        value.missionsCompleted.every((item) => typeof item === "boolean"))) &&
+    (value.missionProgressVersion === undefined ||
+      (typeof value.missionProgressVersion === "number" &&
+        Number.isInteger(value.missionProgressVersion) &&
+        value.missionProgressVersion >= 1)) &&
+    (value.legacyMissionCompletions === undefined ||
+      (isObject(value.legacyMissionCompletions) &&
+        typeof value.legacyMissionCompletions.version === "number" &&
+        Number.isInteger(value.legacyMissionCompletions.version) &&
+        Array.isArray(value.legacyMissionCompletions.completed) &&
+        value.legacyMissionCompletions.completed.every((item) => typeof item === "boolean"))) &&
     (value.missionCompleted === undefined || typeof value.missionCompleted === "boolean") &&
     (value.plannedDate === undefined || isCalendarDate(value.plannedDate)) &&
     (value.completedDate === undefined || isCalendarDate(value.completedDate)) &&

@@ -4,12 +4,10 @@ import { SaxesParser } from "saxes";
 import edition from "../src/data/2026.json";
 
 const sources = [
-  ["weverton-cliffs", "Weverton_Cliffs", 1.72, 39.33292, -77.68326],
-  ["brooks-hill", "Brooks_Hill_Loop_Trail", 1.97, 39.36188, -77.40068],
-  ["blue-blazes", "Blue_Blazes_Whiskey_Still__Park_Headquarters", 2.43, 39.63419, -77.45083],
-  ["burnside-bridge", "Burnside_Bridge__Snavely_Ford", 2.67, 39.45164, -77.73315],
-  ["williamsport-lock-44", "Cushwa_Basin_Aqueduct__Lockhouse_44", 2.14, 39.59984, -77.82654],
-  ["murphy-chambers-farm", "MurphyChambers_Farm_Loop_Trail", 2.79, 39.31618, -77.75658],
+  [1, "weverton-cliffs", "Weverton_Cliffs", 1.72, 39.33292, -77.68326],
+  [2, "brooks-hill", "Brooks_Hill_Loop_Trail", 1.97, 39.36188, -77.40068],
+  [3, "blue-blazes", "Blue_Blazes_Whiskey_Still__Park_Headquarters", 2.43, 39.63419, -77.45083],
+  [5, "williamsport-lock-44", "Cushwa_Basin_Aqueduct__Lockhouse_44", 2.14, 39.59984, -77.82654],
 ] as const;
 const namespace = "http://www.topografix.com/GPX/1/1";
 type Position = [longitude: number, latitude: number, elevation: number];
@@ -96,9 +94,7 @@ function parse(xml: string) {
 const sourceDir = process.argv[2];
 const outputDir = ".routes.local";
 const files = [];
-let total = 0;
-for (const [index, [slug, source, expectedMiles, latitude, longitude]] of sources.entries()) {
-  const id = index + 1;
+for (const [id, slug, source, expectedMiles, latitude, longitude] of sources) {
   const hike = edition.hikes.find((item) => item.id === id && item.slug === slug);
   if (!hike) throw new Error(`Missing hike ${id} (${slug})`);
   const stem = `${String(id).padStart(2, "0")}-${slug}`;
@@ -157,7 +153,7 @@ for (const [index, [slug, source, expectedMiles, latitude, longitude]] of source
       console.warn(`${slug}: distance differs from reference`);
     if (gain > meters * 0.3) console.warn(`${slug}: unusual elevation gain`);
     const elevationGainFeet = feet(gain);
-    const stats = {
+    const calculatedStats = {
       distanceMiles,
       distanceEstimated: false,
       returnsToStart: true,
@@ -167,8 +163,20 @@ for (const [index, [slug, source, expectedMiles, latitude, longitude]] of source
       maxElevationFeet: feet(maxElevation),
       durationMinutes: Math.ceil((distanceMiles * 40 + elevationGainFeet / 50 + 10) / 5) * 5,
     };
+    const stats =
+      hike.statsSource === "alltrails" || hike.statsSource === "calendar"
+        ? {
+            distanceMiles: hike.distanceMiles,
+            distanceEstimated: hike.distanceEstimated,
+            returnsToStart: hike.returnsToStart,
+            elevationGainFeet: hike.elevationGainFeet,
+            elevationLossFeet: hike.elevationLossFeet,
+            minElevationFeet: hike.minElevationFeet,
+            maxElevationFeet: hike.maxElevationFeet,
+            durationMinutes: hike.durationMinutes,
+          }
+        : calculatedStats;
     Object.assign(hike, stats);
-    total += distanceMiles;
     const geoJson = `${stem}.geojson`;
     const gpx = `${stem}.gpx`;
     const route = {
@@ -210,11 +218,12 @@ for (const [index, [slug, source, expectedMiles, latitude, longitude]] of source
     });
   }
 }
+const total = edition.hikes.reduce((sum, hike) => sum + hike.distanceMiles, 0);
 edition.targetMiles = total;
-if (Math.abs(total - 13.71) > 0.06) console.warn("Challenge mileage differs from reference");
+if (Math.abs(total - 12.16) > 0.06) console.warn("Challenge mileage differs from reference");
 await mkdir(outputDir, { recursive: true });
 for (const [file, content] of files) await writeFile(join(outputDir, file), content);
-const { completionBadge: _, ...summary } = edition;
+const { completionBadge: _, startDate: _startDate, endDate: _endDate, ...summary } = edition;
 await writeFile("src/data/2026.json", JSON.stringify(edition, null, 2) + "\n");
 await writeFile(
   "public/data/hikes.json",

@@ -6,7 +6,7 @@ import { challengeDate, seasonStatus } from "./season";
 const records = challenge.hikes.map<AdventureRecord>((hike, index) => ({
   hikeId: hike.id,
   completed: true,
-  completedDate: index === 0 ? "2026-11-26" : "2026-12-31",
+  completedDate: index === 0 ? "2026-11-29" : "2027-01-01",
   actualDistanceMiles: 2,
   weather: [],
   discoveries: [],
@@ -19,11 +19,12 @@ const records = challenge.hikes.map<AdventureRecord>((hike, index) => ({
 
 describe("winter challenge calendar", () => {
   it.each([
-    ["2026-11-25", "before", 1, 0],
-    ["2026-11-26", "open", 0, 36],
-    ["2026-12-01", "open", 0, 31],
-    ["2026-12-31", "final", 0, 1],
-    ["2027-01-01", "after", 0, 0],
+    ["2026-11-28", "before", 1, 0],
+    ["2026-11-29", "open", 0, 34],
+    ["2026-12-01", "open", 0, 32],
+    ["2026-12-31", "open", 0, 2],
+    ["2027-01-01", "final", 0, 1],
+    ["2027-01-02", "after", 0, 0],
   ])("reports %s as %s", (day, phase, daysUntil, daysRemaining) => {
     expect(seasonStatus(challenge, [], day)).toMatchObject({ phase, daysUntil, daysRemaining });
   });
@@ -52,7 +53,7 @@ describe("winter challenge calendar", () => {
   it("awards retrospective on-time hikes using the most recent hike date", () => {
     expect(seasonStatus(challenge, records, "2027-01-08")).toMatchObject({
       phase: "master",
-      master: { date: "2026-12-31", stats: { adventures: 6, miles: 12, stamps: 1 } },
+      master: { date: "2027-01-01", stats: { adventures: 6, miles: 12, stamps: 1 } },
     });
   });
 
@@ -68,7 +69,7 @@ describe("winter challenge calendar", () => {
     );
   });
 
-  it.each(["2026-11-25", "2027-01-01", "2026-11-31", undefined])(
+  it.each(["2026-11-28", "2027-01-02", "2026-11-31", undefined])(
     "keeps the individual patches when one date is %s and withholds the master",
     (date) => {
       const changed = [{ ...records[0], completedDate: date }, ...records.slice(1)];
