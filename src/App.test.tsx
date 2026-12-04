@@ -68,9 +68,10 @@ describe("challenge flow", () => {
     ).toBeVisible();
     expect(screen.queryByText("Wednesday, December 23, 2026")).toBeNull();
     expect(screen.queryByText("9:00 AM–noon")).toBeNull();
-    expect(
-      screen.getByRole("link", { name: "Longer option · 4.2-mile loop on AllTrails" }),
-    ).toHaveAttribute("href", harpers.allTrails!.url);
+    expect(screen.getByRole("link", { name: "AllTrails Optional 4.2-mile loop" })).toHaveAttribute(
+      "href",
+      harpers.allTrails!.url,
+    );
     const missionSection = screen
       .getByRole("heading", { name: "Trail missions" })
       .closest("section")!;
@@ -90,14 +91,45 @@ describe("challenge flow", () => {
 
   it("keeps each calendar hike paired with its route link and location", () => {
     const byId = (id: number) => hikes.find((hike) => hike.id === id)!;
+    expect(
+      hikes.map(({ id, routeSources }) => [id, routeSources?.nps.url, routeSources?.allTrails.url]),
+    ).toEqual([
+      [
+        3,
+        "https://www.nps.gov/cato/planyourvisit/east-hiking-trails.htm",
+        "https://www.alltrails.com/trail/us/maryland/blue-blazes-whiskey-still-trail",
+      ],
+      [
+        2,
+        "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm",
+        "https://www.alltrails.com/trail/us/maryland/brooks-hill-loop-trail",
+      ],
+      [
+        5,
+        "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
+        "https://www.alltrails.com/trail/us/maryland/c-o-canal-towpath-trail-williamsport-to-shepherdstown",
+      ],
+      [
+        6,
+        "https://www.nps.gov/hafe/planyourvisit/visitor-center-to-lower-town-trail.htm",
+        "https://www.alltrails.com/trail/us/west-virginia/harpers-ferry-lower-town-trail-loop",
+      ],
+      [
+        4,
+        "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
+        "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
+      ],
+      [
+        1,
+        "https://www.nps.gov/appa/planyourvisit/maps.htm",
+        "https://www.alltrails.com/trail/us/maryland/weverton-cliffs--3",
+      ],
+    ]);
     expect(byId(3).allTrails).toBeUndefined();
     expect(byId(2).allTrails?.url).toBe(
       "https://www.alltrails.com/trail/us/maryland/brooks-hill-loop-trail",
     );
-    expect(byId(5).allTrails).toMatchObject({
-      url: "https://www.alltrails.com/explore/custom-routes/cushwa-basin-aqueduct-lockhouse-44-fbd3ab1",
-      label: expect.stringContaining("Optional custom AllTrails map"),
-    });
+    expect(byId(5).allTrails).toBeUndefined();
     expect(byId(4).allTrails?.url).toBe(
       "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
     );
@@ -165,10 +197,11 @@ describe("challenge flow", () => {
       const story = screen.getByRole("complementary", { name: "Look for" });
       expect(story).toHaveTextContent(hike.lookFor!.text.replaceAll("*", ""));
       for (const source of hike.lookFor!.sources) {
-        expect(within(story).getByRole("link", { name: source.label })).toHaveAttribute(
-          "href",
-          source.url,
-        );
+        const sourceLink =
+          hike.routeSources?.nps.url === source.url
+            ? screen.getByRole("link", { name: /^NPS/ })
+            : within(story).getByRole("link", { name: source.label });
+        expect(sourceLink).toHaveAttribute("href", source.url);
       }
       const missionList = screen
         .getByRole("heading", { name: "Trail missions" })
@@ -416,42 +449,75 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
   renderApp();
 
   const directions = screen.getByRole<HTMLAnchorElement>("link", {
-    name: "Get Directions",
+    name: "Drive to parking in Apple Maps",
   });
   const destination = new URL(directions.href);
   const { latitude, longitude } = hike.trailhead.coordinates;
   expect(destination.origin).toBe("https://maps.apple.com");
   expect(destination.searchParams.get("daddr")).toBe(`${latitude},${longitude}`);
   expect(destination.searchParams.get("dirflg")).toBe("d");
+  expect(screen.getByText(hike.arrivalNote!)).toBeVisible();
+  expect(
+    screen.getByText(
+      (_, element) => element?.tagName === "P" && !!element.textContent?.includes(hike.feeNote!),
+    ),
+  ).toBeVisible();
+  expect(screen.getByText(/GPS/)).toHaveTextContent(
+    `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`,
+  );
+  expect(screen.getByRole("link", { name: "Current fee details" })).toHaveAttribute(
+    "href",
+    hike.feeUrl,
+  );
+  expect(screen.getByRole("navigation", { name: "Trail navigation links" })).toBeVisible();
+  expect(screen.getByText(hike.difficulty, { selector: ".difficulty-badge" })).toHaveClass(
+    `difficulty-badge--${hike.difficulty}`,
+  );
   expect(
     screen.getByText(hike.distanceLabel ?? `${hike.distanceMiles.toFixed(2)} miles`),
   ).toBeVisible();
+  const npsSource = screen.getByRole("link", { name: /^NPS/ });
+  expect(npsSource).toHaveAttribute("href", hike.routeSources!.nps.url);
+  expect(npsSource).toHaveTextContent(hike.routeSources!.nps.description);
+  const allTrailsSources = screen.getAllByRole("link", { name: /^AllTrails/ });
+  expect(allTrailsSources).toHaveLength(1);
+  expect(allTrailsSources[0]).toHaveAttribute("href", hike.routeSources!.allTrails.url);
+  expect(allTrailsSources[0]).toHaveTextContent(hike.routeSources!.allTrails.description);
+  for (const url of [hike.routeSources!.nps.url, hike.routeSources!.allTrails.url]) {
+    const matches = screen.getAllByRole("link").filter((link) => link.getAttribute("href") === url);
+    expect(matches, `${hike.name} should render one link for ${url}`).toHaveLength(1);
+  }
   for (const resource of hike.resources ?? []) {
     expect(
-      screen
-        .getAllByRole("link", { name: resource.label })
-        .some((link) => link.getAttribute("href") === resource.url),
+      screen.getAllByRole("link").some((link) => link.getAttribute("href") === resource.url),
     ).toBe(true);
   }
 
-  expect(screen.getByRole("link", { name: "Official route guide or map" })).toHaveAttribute(
-    "href",
-    hike.trailUrl,
-  );
-  if (hike.allTrails) {
+  const routeGuide = screen.queryByRole("link", { name: "Official route guide or map" });
+  if (hike.trailUrl === hike.routeSources?.nps.url) {
+    expect(routeGuide).toBeNull();
+  } else {
+    expect(routeGuide).toHaveAttribute("href", hike.trailUrl);
+  }
+  if (hike.allTrails && hike.allTrails.url !== hike.routeSources?.allTrails.url) {
     const link = screen.getByRole("link", { name: hike.allTrails.label ?? "Open in AllTrails" });
     expect(link).toHaveAttribute("href", hike.allTrails.url);
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
-  } else {
+  } else if (!hike.allTrails) {
     expect(screen.queryByRole("link", { name: "Open in AllTrails" })).toBeNull();
   }
   if (hike.routeGeometryVerified === false) {
     expect(screen.getByRole("heading", { name: "Official route guide and map" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Open official route guide or map" })).toHaveAttribute(
-      "href",
-      hike.trailUrl,
-    );
+    if (hike.trailUrl === hike.routeSources?.nps.url) {
+      expect(
+        screen.getAllByRole("link").some((link) => link.getAttribute("href") === hike.trailUrl),
+      ).toBe(true);
+    } else {
+      expect(
+        screen.getByRole("link", { name: "Open official route guide or map" }),
+      ).toHaveAttribute("href", hike.trailUrl);
+    }
   } else if (hike.allTrails) {
     expect(
       screen.getByText(
