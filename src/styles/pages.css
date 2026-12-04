@@ -99,6 +99,63 @@
 .section-heading p {
   color: var(--muted-ink);
 }
+.route-source-links {
+  display: grid;
+  margin: 18px 0;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.route-source-link {
+  display: flex;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 14px;
+  gap: 10px;
+  align-items: baseline;
+  color: #24342d;
+  text-decoration: none;
+  background: rgba(255, 250, 240, 0.78);
+  border: 1px solid rgba(52, 66, 57, 0.2);
+  border-radius: 10px;
+}
+.route-source-link strong {
+  flex: 0 0 auto;
+  color: #174939;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.route-source-link span {
+  min-width: 0;
+  color: var(--muted-ink);
+  overflow-wrap: anywhere;
+}
+.difficulty-badge {
+  display: inline-flex !important;
+  width: fit-content;
+  padding: 4px 9px;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-transform: capitalize;
+}
+.difficulty-badge--easy {
+  color: #175d3e;
+  background: #dcefe1;
+  border-color: #9fc9aa;
+}
+.difficulty-badge--moderate {
+  color: #714800;
+  background: #f8e9c6;
+  border-color: #dfc178;
+}
+.difficulty-badge--hard {
+  color: #842d26;
+  background: #f3d8d4;
+  border-color: #d7a09a;
+}
 .mission-grid {
   display: grid;
   gap: 14px;
@@ -310,6 +367,20 @@
 .passport-card p,
 .planner-card p {
   color: var(--muted-ink);
+}
+.gps-coordinates {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.wayfinding-note {
+  margin: 13px 0;
+  color: var(--muted-ink);
+  line-height: 1.5;
+}
+.wayfinding-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 .look-for-story {
   margin: 22px 0;
