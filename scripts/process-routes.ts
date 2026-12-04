@@ -164,7 +164,9 @@ for (const [id, slug, source, expectedMiles, latitude, longitude] of sources) {
       durationMinutes: Math.ceil((distanceMiles * 40 + elevationGainFeet / 50 + 10) / 5) * 5,
     };
     const stats =
-      hike.statsSource === "alltrails" || hike.statsSource === "calendar"
+      hike.statsSource === "alltrails" ||
+      hike.statsSource === "calendar" ||
+      hike.statsSource === "atc"
         ? {
             distanceMiles: hike.distanceMiles,
             distanceEstimated: hike.distanceEstimated,
@@ -220,7 +222,7 @@ for (const [id, slug, source, expectedMiles, latitude, longitude] of sources) {
 }
 const total = edition.hikes.reduce((sum, hike) => sum + hike.distanceMiles, 0);
 edition.targetMiles = total;
-if (Math.abs(total - 12.16) > 0.06) console.warn("Challenge mileage differs from reference");
+if (Math.abs(total - 11.23) > 0.06) console.warn("Challenge mileage differs from reference");
 await mkdir(outputDir, { recursive: true });
 for (const [file, content] of files) await writeFile(join(outputDir, file), content);
 const { completionBadge: _, startDate: _startDate, endDate: _endDate, ...summary } = edition;
