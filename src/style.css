@@ -487,9 +487,10 @@ a {
 .trail-mission ol {
   margin: 0;
   padding-inline-start: 1.5em;
+  line-height: 1.55;
 }
 .trail-mission li + li {
-  margin-top: 6px;
+  margin-top: 10px;
 }
 .mission-check {
   margin-inline-start: 8px;
