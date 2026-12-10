@@ -10,6 +10,8 @@ export interface Challenge {
   endDate: string;
   goal: number;
   targetMiles: number;
+  targetElevationGainFeet?: number;
+  targetElevationGainKnownHikes?: number;
   allTrailsCollectionUrl?: string;
   completionBadge: AdventureDefinition["badge"];
   hikes: AdventureDefinition[];

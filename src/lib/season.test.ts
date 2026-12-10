@@ -57,11 +57,11 @@ describe("winter challenge calendar", () => {
     });
   });
 
-  it("uses planned miles for completed hikes with no journal distance", () => {
+  it("preserves Blue Blazes' completed route miles when no actual distance was journaled", () => {
     const first = { ...records[0], actualDistanceMiles: undefined };
     const second = { ...records[1], actualDistanceMiles: 0 };
     const { stats, remainingMiles } = seasonStatus(challenge, [first, second], "2026-12-31");
-    expect(stats.miles).toBe(challenge.hikes[0].distanceMiles);
+    expect(stats.miles).toBe(challenge.hikes[0].completedDistanceMiles);
     expect(stats.plannedMiles).toBe(stats.miles);
     expect(stats.actualMiles).toBe(0);
     expect(remainingMiles).toBe(

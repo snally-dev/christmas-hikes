@@ -7,7 +7,6 @@ type MissionIndexMap = Record<number, PreviousIndex[]>;
 
 // Maps version 1 five-mission lists to the version 2 lists.
 const legacyMissionIndexes: Record<number, (number | null)[]> = {
-  1: [0, 2, null, 1, 4],
   2: [0, 1, 2, null, null],
   4: [0, 1, null, 2, 3],
   5: [4, 2, 3, 0, null],
@@ -17,7 +16,6 @@ const legacyMissionIndexes: Record<number, (number | null)[]> = {
 // Maps each version 4 mission to its matching version 3 mission. A list means
 // the new mission combines more than one previous objective.
 const version3MissionIndexes: MissionIndexMap = {
-  1: [0, 2, null, 1, 4],
   2: [0, null, [1, 2], null, 4],
   3: [0, 1, 2, 3, 4],
   4: [1, 0, 3, 4, null],
@@ -27,7 +25,6 @@ const version3MissionIndexes: MissionIndexMap = {
 
 // Maps each version 3 mission to its matching mission from version 2.
 const version2MissionIndexes: Record<number, (number | null)[]> = {
-  1: [0, 1, 2, 3, 4],
   2: [0, 1, 2, 3, null],
   4: [null, 3, null, 1, 0],
   5: [3, null, 1, 2, 0],
@@ -36,13 +33,11 @@ const version2MissionIndexes: Record<number, (number | null)[]> = {
 
 // Destinations for records that stored only the original two checkbox fields.
 const legacyFieldIndexes: Record<number, [number, number]> = {
-  1: [0, 3],
   4: [4, 3],
   5: [4, 2],
   6: [1, 2],
 };
 const version2FieldIndexes: Record<number, [number, number]> = {
-  1: [0, 1],
   2: [0, 1],
   4: [4, 3],
   5: [4, 2],
@@ -56,7 +51,7 @@ function indexList(index: PreviousIndex | undefined): number[] {
 
 function composeIndexes(
   currentToIntermediate: PreviousIndex[],
-  intermediateToPrevious?: (number | null)[],
+  intermediateToPrevious?: PreviousIndex[],
 ): PreviousIndex[] {
   if (!intermediateToPrevious) return currentToIntermediate;
   return currentToIntermediate.map((entry) => {

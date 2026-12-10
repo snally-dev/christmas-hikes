@@ -49,16 +49,32 @@ describe("local adventure storage", () => {
   });
 
   it("drops the retired sixth hike while preserving other saved progress", () => {
-    const preserved = { ...record, hikeId: 2 };
+    const preserved = [2, 3, 4, 5, 6].map((hikeId) => ({ ...record, hikeId }));
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
         schemaVersion: 1,
         challengeYear: 2026,
-        records: [record, preserved, { ...record, hikeId: 1 }],
+        records: [...preserved, { ...record, hikeId: 1 }],
       }),
     );
-    expect(loadRecords().records).toEqual([record, preserved]);
+    expect(loadRecords().records).toEqual(preserved);
+  });
+
+  it("preserves completed Blue Blazes and Monocacy journals, including unmodeled photo fields", () => {
+    const preserved = [2, 3].map((hikeId) => ({
+      ...record,
+      hikeId,
+      completedDate: hikeId === 2 ? "2026-12-06" : "2026-11-29",
+      actualDistanceMiles: hikeId === 2 ? 2.4 : 2.7,
+      photos: [`${hikeId}-trail-photo.webp`],
+      earnedBadge: true,
+    }));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ schemaVersion: 1, challengeYear: 2026, records: preserved }),
+    );
+    expect(loadRecords().records).toEqual(preserved);
   });
 });
 

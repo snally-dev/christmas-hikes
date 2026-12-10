@@ -28,7 +28,12 @@ function summarize(records: readonly AdventureRecord[], hikes: Challenge["hikes"
     (sum, record) =>
       sum +
       (record.actualDistanceMiles === undefined
-        ? (hikes.find((hike) => hike.id === record.hikeId)?.distanceMiles ?? 0)
+        ? (() => {
+            const hike = hikes.find((item) => item.id === record.hikeId);
+            return record.completed
+              ? (hike?.completedDistanceMiles ?? hike?.distanceMiles ?? 0)
+              : (hike?.distanceMiles ?? 0);
+          })()
         : 0),
     0,
   );

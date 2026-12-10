@@ -9,13 +9,19 @@
     {
       "id": 3,
       "slug": "blue-blazes",
-      "name": "Blue Blazes Whiskey Still & Park Headquarters",
+      "name": "Blue Blazes Whiskey Still",
+      "trailMap": {
+        "image": "maps/blue-blazes-map.svg",
+        "fallbackImage": "maps/blue-blazes-map.webp",
+        "alt": "Schematic map of the unblazed Blue Blazes Whiskey Still spur, from gravel parking across from the visitor center over a footbridge beside Blue Blazes Creek to the reconstructed still. Not for navigation.",
+        "note": "The illustrated rust route covers the published 0.6-mile still spur. The Park Headquarters extension from the completed challenge outing is separate."
+      },
       "park": "Catoctin Mountain Park",
       "parkCode": "cato",
       "parkUrl": "https://www.nps.gov/cato/index.htm",
       "address": "14707 Park Central Road, Thurmont, MD 21788, USA",
       "drivingDestination": "14707 Park Central Road, Thurmont, MD 21788",
-      "arrivalNote": "Park in the gravel lot across Park Central Road from the Visitor Center. Begin the Blue Blazes trail from this lot, then continue on the planned headquarters leg.",
+      "arrivalNote": "Park in the gravel lot across Park Central Road from the Catoctin Mountain Park Visitor Center. The AllTrails route begins just before the wooden footbridge at the lot’s northwest corner.",
       "feeNote": "No entrance fee is required at Catoctin Mountain Park.",
       "feeUrl": "https://www.nps.gov/cato/planyourvisit/fees.htm",
       "secondaryWayfindingLink": {
@@ -31,19 +37,20 @@
         },
         "coordinateAccuracy": "approximate"
       },
-      "description": "Follow a mountain creek to a reconstructed Prohibition-era whiskey still and extend the adventure along the trail to park headquarters.",
-      "distanceMiles": 2.43,
-      "distanceEstimated": true,
-      "difficulty": "moderate",
-      "routeType": "combined",
+      "description": "Follow Blue Blazes Creek along the published still spur to a reconstructed whiskey still and interpretive signs about Prohibition-era distilling.",
+      "distanceMiles": 0.6,
+      "distanceEstimated": false,
+      "difficulty": "easy",
+      "routeType": "out_and_back",
       "returnsToStart": true,
       "highlights": [
-        "Blue Blazes Whiskey Still",
+        "Reconstructed whiskey still",
         "Blue Blazes Creek",
         "Prohibition history",
-        "Park headquarters"
+        "Interpretive signs",
+        "Wooden footbridge"
       ],
-      "routeNotes": "Start and finish at the gravel lot across from the Catoctin Visitor Center. Visit the Blue Blazes Whiskey Still, then follow the planned Visitor Center to Park Headquarters route and return to the lot. The combined route is planned at about 2.43 miles, but its saved custom route has not been verified against the trail map. Use the official East Side trail guides and blaze map to confirm the legs before setting out. The creek may be low or absent in winter.",
+      "routeNotes": "The published AllTrails route covers the 0.6-mile whiskey still spur only. The completed challenge outing also included the Visitor Center to Park Headquarters extension. Any actual distance saved in the journal remains unchanged; when no actual distance was recorded, the historic completed route remains represented as 2.43 miles. For a future visit, use the AllTrails still-spur route and the official NPS guide. Creek levels may be low in winter.",
       "trailUrl": "https://www.nps.gov/cato/planyourvisit/east-hiking-trails.htm",
       "passportStamp": {
         "name": "Catoctin Mountain Park Visitor Center — ask about stamp availability",
@@ -52,8 +59,8 @@
       },
       "badge": {
         "name": "Moonshine Detective",
-        "unlockedImage": "03-blue-blazes.webp",
-        "lockedImage": "03-blue-blazes-locked.webp"
+        "unlockedImage": "blue-blazes.webp",
+        "lockedImage": "blue-blazes-locked.webp"
       },
       "sources": [
         "https://www.nps.gov/cato/planyourvisit/east-hiking-trails.htm",
@@ -62,14 +69,11 @@
       ],
       "mission": "Find the old still.",
       "secondMission": "Spot the creek beside the trail.",
-      "allTrailsRouteType": "custom",
-      "elevationGainFeet": 310,
-      "elevationLossFeet": 309,
-      "minElevationFeet": 823,
-      "maxElevationFeet": 982,
+      "allTrailsRouteType": "verified",
+      "elevationGainFeet": 55,
       "durationMinutes": 115,
-      "statsNote": "Distance, elevation, and difficulty are calendar figures; AllTrails stats were not rechecked.",
-      "durationLabel": "1 hr 55 min",
+      "statsNote": "Published AllTrails statistics describe the 0.6-mile still spur only. The completed challenge outing included the Visitor Center–Headquarters extension. Actual saved journal mileage and completion data are preserved. NPS estimates 30 minutes for the same spur; its time estimate uses a different source and method.",
+      "durationLabel": "1 hr 55 min (completed outing with Headquarters extension)",
       "scheduleNumber": 1,
       "resources": [
         {
@@ -98,11 +102,11 @@
         }
       ],
       "routeGeometryVerified": false,
-      "difficultyNote": "Family planning rating: moderate for the combined outing. NPS rates the still spur easy and the rocky Visitor Center–Headquarters trail easy/moderate.",
+      "difficultyNote": "AllTrails rates the still spur Easy. NPS also rates the spur Easy; the separate Park Headquarters trail is longer, rocky and uneven.",
       "seasonalNotes": [
         "Catoctin has no entrance fee. Trails and parking are generally open year-round from sunrise to sunset, weather and closures permitting. Visitor Center hours vary seasonally and around holidays; check before relying on indoor facilities."
       ],
-      "statsSource": "calendar",
+      "statsSource": "alltrails",
       "missions": [
         "Find the old still.",
         "Spot the creek beside the trail.",
@@ -110,24 +114,26 @@
         "Find the wooden footbridge by the trailhead.",
         "Follow the orange blazes on the Park Headquarters leg, then retrace your route."
       ],
-      "distanceLabel": "≈2.43 miles (planned combined route)",
+      "distanceLabel": "0.6 mi (AllTrails)",
       "routeSources": {
         "nps": {
           "url": "https://www.nps.gov/cato/planyourvisit/east-hiking-trails.htm",
-          "description": "Catoctin East Hiking Trails"
+          "description": "Blue Blazes Whiskey Still Trail · 0.6 mile round trip (NPS)",
+          "label": "NPS"
         },
         "allTrails": {
           "url": "https://www.alltrails.com/trail/us/maryland/blue-blazes-whiskey-still-trail",
-          "description": "Blue Blazes Whiskey Still Trail · 0.6-mile still spur"
+          "description": "Blue Blazes Whiskey Still Trail",
+          "label": "AllTrails"
         }
       },
-      "trailName": "Blue Blazes Whiskey Still Trail, followed by our local Visitor Center to Park Headquarters leg.",
-      "trailTags": ["Blue Blazes Whiskey Still Trail · Park Headquarters leg"],
+      "trailName": "Blue Blazes Whiskey Still Trail",
+      "trailTags": ["Blue Blazes Whiskey Still Trail"],
       "story": {
         "title": "A locomotive boiler in the woods",
-        "text": "The still beside the creek gives you an idea of what a small mountain operation looked like. When officers raided Blue Blazes on July 31, 1929, they found something on a different scale: 13 vats holding more than 25,000 gallons of mash, the grain mixture used before distilling. The operation was so large it used a boiler from a steam locomotive. Deputy Sheriff Clyde Hauver was fatally wounded during the raid, and accounts of what happened conflicted.",
+        "text": "Whiskey-making here grew from a practical problem: before good roads and railways, mountain farmers struggled to haul bulky corn and rye to distant markets. The National Park Service notes that a horse could carry about four bushels of corn, but the same crop converted to whiskey represented about 24 bushels in a smaller, more valuable load. Distilling in Frederick County may date to about 1734. A federal whiskey excise tax began in 1791; Prohibition later made producing alcoholic drinks illegal. On July 31, 1929, officers raided the large commercial Blue Blazes still. They found 13 vats, each with a 2,000-gallon capacity, containing more than 25,000 gallons of mash, plus a boiler from a steam locomotive. Deputy Sheriff Clyde Hauver was fatally wounded. Two moonshiners were convicted after conflicting testimony, but rumors spread and the exact events remain uncertain. The small still displayed today is a family-scale example, unlike the large operation raided here.",
         "findIt": "At the creek-side exhibit, look at the size of the still on display and imagine the space 13 vats would have needed. Explain that the exhibit shows a smaller kind of still than the one officers found.",
-        "oneMoreThing": "Turning grain into whiskey also made it easier to carry to market over rough mountain roads.",
+        "oneMoreThing": "The exhibit sits beside Distillery Run, along the route where NPS interpretive signs discuss both whiskey production and stream ecology. Look at the small still and ask why a liquid cargo could be more practical than sacks of grain on rough roads.",
         "sources": [
           {
             "label": "Blue Blazes Whiskey Still exhibit and historic images (NPS)",
@@ -140,12 +146,28 @@
             "url": "https://www.nps.gov/cato/learn/historyculture/blue-blazes-whiskey-still-exhibit.htm"
           }
         ]
+      },
+      "completedDistanceMiles": 2.43,
+      "routeProvider": "alltrails",
+      "elevationGainLabel": "55 ft gain (AllTrails)",
+      "allTrailsTimeLabel": "14 min avg",
+      "allTrails": {
+        "url": "https://www.alltrails.com/trail/us/maryland/blue-blazes-whiskey-still-trail",
+        "label": "Blue Blazes Whiskey Still Trail · 0.6 mi · 4.6/5",
+        "id": 10831659,
+        "rating": 4.6
       }
     },
     {
       "id": 2,
       "slug": "brooks-hill",
       "name": "Monocacy · Brooks Hill Loop",
+      "trailMap": {
+        "image": "maps/monocacy-map.svg",
+        "fallbackImage": "maps/monocacy-map.webp",
+        "alt": "Schematic Brooks Hill Loop map from Worthington Farm parking past Worthington House, open fields, wooden bridges and Brooks Hill, with a distant view toward Thomas Farm. Not for navigation.",
+        "note": "The map shows the 2.0-mile AllTrails route; NPS lists it at 1.9 miles and calls it the park’s most challenging trail. Thomas Farm is a distant view, and bridge placement is schematic."
+      },
       "park": "Monocacy National Battlefield",
       "parkCode": "mono",
       "parkUrl": "https://www.nps.gov/mono/index.htm",
@@ -167,15 +189,21 @@
         },
         "coordinateAccuracy": "approximate"
       },
-      "description": "Walk the 1.9-mile blue-blazed NPS loop from Worthington Farm, climbing to a high point overlooking Thomas Farm.",
-      "distanceMiles": 1.9,
+      "description": "Walk the 2-mile blue-blazed Brooks Hill Loop from Worthington Farm, climbing to a high point overlooking Thomas Farm.",
+      "distanceMiles": 2,
       "distanceEstimated": false,
-      "difficulty": "moderate",
+      "difficulty": "easy",
       "routeType": "loop",
       "returnsToStart": true,
-      "highlights": ["Worthington House", "Brooks Hill", "Historic farmland"],
-      "routeNotes": "Start and finish at Worthington Farm parking near Worthington House. Follow the blue-blazed NPS Brooks Hill loop back to the same lot. This is a separate destination from the Visitor Center at 5201 Urbana Pike, where the passport stamp is available.",
-      "trailUrl": "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm",
+      "highlights": [
+        "Worthington House",
+        "Civil War battlefield history",
+        "Woodland trails",
+        "Wooden footbridges",
+        "Views toward Thomas Farm"
+      ],
+      "routeNotes": "Start at Worthington Farm Tour Stop 2 near Worthington House and follow the blue-blazed Brooks Hill Loop back to the same lot. AllTrails measures this loop at 2.0 miles; NPS lists it at 1.9 miles. These are two published measurements of the same route. The Monocacy Visitor Center and passport stamp are a separate stop at 5201 Urbana Pike.",
+      "trailUrl": "https://www.nps.gov/thingstodo/hikes-at-the-worthington-farm.htm",
       "passportStamp": {
         "name": "Monocacy National Battlefield Visitor Center — ask about stamp availability",
         "address": "5201 Urbana Pike, Frederick, MD 21704",
@@ -183,8 +211,8 @@
       },
       "badge": {
         "name": "Monocacy Defender",
-        "unlockedImage": "02-brooks-hill.webp",
-        "lockedImage": "02-brooks-hill-locked.webp"
+        "unlockedImage": "brooks-hill.webp",
+        "lockedImage": "brooks-hill-locked.webp"
       },
       "sources": [
         "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm",
@@ -197,12 +225,15 @@
       "allTrailsRouteType": "verified",
       "allTrails": {
         "url": "https://www.alltrails.com/trail/us/maryland/brooks-hill-loop-trail",
-        "label": "Same route · 2-mile loop on AllTrails"
+        "label": "Brooks Hill Loop Trail · 2.0 mi · 4.5/5",
+        "id": 10289029,
+        "rating": 4.5
       },
-      "elevationGainLabel": "Not published by NPS",
+      "elevationGainFeet": 242,
+      "elevationGainLabel": "242 ft gain (AllTrails)",
       "durationMinutes": 95,
-      "allTrailsTimeLabel": "30–60 min",
-      "durationLabel": "1 hr 35 min",
+      "allTrailsTimeLabel": "49 min avg",
+      "durationLabel": "1 hr 35 min family outing estimate",
       "scheduleNumber": 2,
       "missions": [
         "Find Worthington House. Which window level would Glenn have watched from?",
@@ -241,31 +272,33 @@
           "url": "https://www.nps.gov/mono/planyourvisit/conditions.htm"
         }
       ],
-      "difficultyNote": "Family planning rating: moderate. NPS calls Brooks Hill the park’s most challenging trail and lists a maximum 15% grade; AllTrails rates its matching loop Easy.",
+      "difficultyNote": "AllTrails rates the loop Easy. NPS describes Brooks Hill as the most difficult hike at Monocacy; expect elevation changes, exposed roots and uneven dirt paths.",
       "seasonalNotes": [
         "Monocacy is fee-free. Confirm current grounds and visitor center hours before departure; do not rely on the seasonal visitor center for trail access. Watch for uneven or slippery ground."
       ],
-      "statsSource": "nps",
-      "distanceLabel": "1.9 miles (NPS)",
-      "statsNote": "The NPS route is 1.9 miles; NPS does not publish elevation gain. The matching AllTrails listing is 2.0 miles, 249 ft gain, Easy (AllTrails).",
+      "statsSource": "alltrails",
+      "distanceLabel": "2.0 miles (AllTrails; NPS lists 1.9)",
+      "statsNote": "AllTrails: 2.0 miles, 242 ft gain, Easy, 49 min average, 4.5/5. NPS: 1.9 miles and calls Brooks Hill the park’s most challenging hike. Both figures refer to the blue-blazed loop; cumulative route mileage uses AllTrails.",
       "routeGeometryVerified": false,
       "routeSources": {
         "nps": {
-          "url": "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm",
-          "description": "Brooks Hill Trail · 1.9 miles (NPS)"
+          "url": "https://www.nps.gov/thingstodo/hikes-at-the-worthington-farm.htm",
+          "description": "Brooks Hill Loop · 1.9 miles; most difficult hike at Monocacy (NPS)",
+          "label": "NPS"
         },
         "allTrails": {
           "url": "https://www.alltrails.com/trail/us/maryland/brooks-hill-loop-trail",
-          "description": "Brooks Hill Loop Trail · 2.0 miles (AllTrails)"
+          "description": "Brooks Hill Loop Trail",
+          "label": "AllTrails"
         }
       },
-      "trailName": "Blue-blazed Brooks Hill Loop at Worthington Farm.",
+      "trailName": "Blue-blazed Brooks Hill Loop from Worthington Farm Tour Stop 2.",
       "trailTags": ["Brooks Hill Loop"],
       "story": {
         "title": "The rooster that answered the cannon",
-        "text": "On July 9, 1864, six-year-old Glenn Worthington sheltered in the farmhouse cellar with his family, neighbors, and enslaved workers. Through gaps in the boards covering a window, he watched Confederate troops advance toward Thomas Farm. Years later he remembered a detail a battlefield map could never show: every time a cannon in the yard fired, a rooster crowed. Glenn grew up to write Fighting for Time. After the battle, the house served as a field hospital for wounded soldiers from both armies.",
-        "findIt": "Start at the outside of Worthington House, then look toward Thomas Farm from higher ground. Tell Glenn’s story before the climb so Hazel knows whose view she’s looking for.",
-        "oneMoreThing": "The Osage orange hedge south of the house was likely planted as a living fence for the garden and orchard. Look for a line of trunks where you’d expect fence posts.",
+        "text": "Worthington House began as a typical farmhouse built in two stages around 1850 by Griffin Taylor on a 300-acre farm. John Worthington bought the farm in 1862 and renamed it Riverside. On July 9, 1864, during the Battle of Monocacy, six-year-old Glenn Worthington hid in the cellar below the parlor with his family, neighbors and enslaved workers. Through boards covering a window, he watched Confederate troops cross the Monocacy River and advance toward Union soldiers around Thomas Farm. He recalled that a rooster crowed whenever a cannon in the yard fired. The Confederates were repelled in one assault, regrouped behind the house, then charged again. After the battle, the house became a field hospital for wounded soldiers from both armies. NPS does not open the house to visitors; view it from the public trail. Glenn later recounted his memories in Fighting for Time.",
+        "findIt": "From the public trail, view Worthington House and the fields toward Thomas Farm. Imagine the cellar below the parlor and the boarded window Glenn described; don’t enter the house.",
+        "oneMoreThing": "Look for the Osage orange hedgerow south of the house. NPS estimates it was planted between 1850 and 1890 as a living fence around the kitchen garden and orchard, keeping grazing livestock out. The Worthington farm produced wheat, corn, hay and butter and kept livestock. The house later sheltered seasonal farmworkers; in June 1961, about 60 workers and 28 children were on the farm. NPS purchased the house and farm in 1982.",
         "sources": [
           {
             "label": "Worthington House and Glenn Worthington story (NPS)",
@@ -276,20 +309,31 @@
           {
             "label": "See the Osage orange hedge photo and story (NPS)",
             "url": "https://www.nps.gov/articles/000/mono-osage-orange-plant-story.htm"
+          },
+          {
+            "label": "Worthington House timeline and farm history (NPS)",
+            "url": "https://www.nps.gov/places/000/worthington-house.htm"
           }
         ]
-      }
+      },
+      "routeProvider": "alltrails"
     },
     {
       "id": 5,
       "slug": "williamsport-lock-44",
       "name": "Williamsport · Cushwa Basin to Lock 44",
+      "trailMap": {
+        "image": "maps/williamsport-map.svg",
+        "fallbackImage": "maps/williamsport-map.webp",
+        "alt": "Schematic Williamsport walking tour from Cushwa Basin along the C&O Canal towpath to Railroad Lift Bridge, Lock 44 and Lockhouse 44. The Conococheague Aqueduct is shown upstream as context. Not for navigation.",
+        "note": "The aqueduct is shown for context and is not part of the 1.5-mile route. Elevation gain is not published."
+      },
       "park": "Chesapeake & Ohio Canal National Historical Park",
       "parkCode": "choh",
       "parkUrl": "https://www.nps.gov/choh/index.htm",
       "address": "205 W Potomac Street, Williamsport, MD 21795, USA",
       "drivingDestination": "Cushwa Basin, 205 W Potomac Street, Williamsport, MD 21795",
-      "arrivalNote": "Start at Cushwa Basin beside Cushwa Warehouse. The lift-bridge stairs are steep. Alternate approach: take the gravel rail trail about half a mile downstream to the Lock 44 crossing.",
+      "arrivalNote": "Park at Cushwa Basin, 205 W Potomac Street, beside Cushwa Warehouse. The Railroad Lift Bridge stairs are steep; the official visitor center page describes a gravel rail-trail alternative about half a mile downstream.",
       "feeNote": "Cushwa Basin is in the C&O Canal area that is free to visit; the fee area is Great Falls in Potomac.",
       "feeUrl": "https://www.nps.gov/choh/planyourvisit/fees.htm",
       "secondaryWayfindingLink": {
@@ -311,21 +355,22 @@
         },
         "coordinateAccuracy": "approximate"
       },
-      "description": "Walk the NPS Williamsport Canal Walking Tour 1.5 miles round trip from Cushwa Basin to Lock 44 and back.",
+      "description": "Walk the official Williamsport Canal Walking Tour from Cushwa Basin to Lock 44 and back, passing the canal town’s historic structures.",
       "distanceMiles": 1.5,
       "distanceEstimated": false,
       "difficulty": "easy",
       "routeType": "out_and_back",
       "returnsToStart": true,
       "highlights": [
-        "Lockhouse 44",
-        "Conococheague Aqueduct",
-        "Railroad lift bridge",
         "Cushwa Warehouse",
-        "C&O Canal towpath"
+        "Canal turning basin",
+        "Conococheague Aqueduct",
+        "Railroad Lift Bridge",
+        "Lock 44",
+        "Lockhouse 44"
       ],
-      "routeNotes": "Start at Cushwa Basin, 205 W Potomac Street, and follow the NPS walking tour to Lock 44 and back: 1.5 miles round trip. The lift-bridge stairs are steep. Alternate approach: use the gravel rail trail from the basin to the crossing at Lock 44 about half a mile downstream; the total walk varies with the landmarks you add. This alternate is separate from the published 1.5-mile route. Use the NPS tour map for route guidance.",
-      "trailUrl": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
+      "routeNotes": "Follow the NPS Williamsport Canal Walking Tour from Cushwa Basin to Lock 44 and return along the towpath for 1.5 miles total. The published 90–120 minute allowance includes family walking and time to explore. The Lift Bridge has steep stairs; NPS describes a gravel rail-trail approach to the Lock 44 crossing about half a mile downstream. Elevation gain is not published. No matching AllTrails route under three miles was identified, so this adventure links to the official NPS route only.",
+      "trailUrl": "https://home.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
       "passportStamp": {
         "name": "Passport stamps in the Trolley Barn beside Cushwa Warehouse",
         "address": "205 W Potomac Street, Williamsport, MD 21795",
@@ -334,8 +379,8 @@
       },
       "badge": {
         "name": "Christmas Canawler",
-        "unlockedImage": "05-williamsport-lock-44.webp",
-        "lockedImage": "05-williamsport-lock-44-locked.webp"
+        "unlockedImage": "williamsport-lock-44.webp",
+        "lockedImage": "williamsport-lock-44-locked.webp"
       },
       "sources": [
         "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
@@ -344,10 +389,10 @@
       ],
       "mission": "Find the old Cushwa Warehouse.",
       "secondMission": "Find the wide basin where canal boats could turn around.",
-      "durationMinutes": 100,
-      "durationLabel": "1 hr 40 min",
-      "distanceLabel": "1.5 miles (NPS walking tour)",
-      "elevationGainLabel": "Not published by NPS",
+      "durationMinutes": 105,
+      "durationLabel": "90–120 min walking and exploring",
+      "distanceLabel": "1.5 mi round trip (NPS)",
+      "elevationGainLabel": "Not published",
       "scheduleNumber": 3,
       "missions": [
         "Find the old Cushwa Warehouse.",
@@ -387,29 +432,26 @@
         }
       ],
       "routeGeometryVerified": false,
-      "difficultyNote": "Family planning rating: easy; NPS does not publish a difficulty rating for this 1.5-mile walk. The towpath is flat, but the basin stairs are steep; NPS lists a gravel rail-trail alternative.",
+      "difficultyNote": "Easy family planning assessment for a mostly flat towpath walk; NPS does not assign a difficulty rating. The Lift Bridge stairs are steep, with a gravel rail-trail alternative.",
       "seasonalNotes": [
         "The Williamsport Visitor Center has a seasonal winter schedule; verify its current status before relying on indoor facilities. Cushwa Basin access includes a steep staircase; NPS describes an alternate gravel rail-trail crossing near Lock 44. The canal section near the aqueduct may be dewatered; check current C&O conditions."
       ],
       "statsSource": "nps",
-      "statsNote": "Distance is from the NPS walking tour. NPS does not publish elevation gain or an AllTrails time estimate for this route.",
+      "statsNote": "NPS publishes a 1.5-mile round trip from Cushwa Basin to Lock 44. Elevation gain is not published. The 90–120 minute figure is a family exploration allowance, not a measured trail average.",
       "routeSources": {
         "nps": {
-          "url": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
-          "description": "Williamsport Canal Walking Tour · 1.5-mile round trip"
-        },
-        "allTrails": {
-          "url": "https://www.alltrails.com/trail/us/maryland/c-o-canal-towpath-trail-williamsport-to-shepherdstown",
-          "description": "Longer towpath map · Williamsport to Shepherdstown"
+          "url": "https://home.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
+          "description": "Williamsport Canal Walking Tour · 1.5 miles round trip (NPS)",
+          "label": "Official NPS Route"
         }
       },
-      "trailName": "C&O Canal towpath from Cushwa Basin to Lock 44 and back. The gravel rail trail is an alternate approach to the crossing at Lock 44.",
-      "trailTags": ["C&O Canal towpath"],
+      "trailName": "Williamsport Canal Walking Tour: Cushwa Basin to Lock 44 and back.",
+      "trailTags": ["Williamsport Canal Walking Tour"],
       "story": {
         "title": "The day a canal boat fell out of the canal",
-        "text": "On April 20, 1920, Captain Myers unloaded a cargo of Cumberland coal at Cushwa Basin and headed back for another load. As his boat and mule team entered the Conococheague Aqueduct, the wall gave way. The boat landed in the creek below. Myers, his crew, and the mules survived. Water poured through the breach for a day, stranding boats upstream. The National Park Service has photographs of the wreck.",
-        "findIt": "Count the three arches and look at how the aqueduct carries the canal above the creek. Open the historic photo and find the spot where the wall failed.",
-        "oneMoreThing": "The Western Maryland Railway’s 1923 lift bridge raised the railroad tracks to let canal boats pass underneath. At Lock 44, look at the two ends of the chamber and work out how a boat could change levels without leaving the water.",
+        "text": "Williamsport grew where the Potomac River and Conococheague Creek meet. General Otho Holland Williams founded the town in 1787 and promoted it as a place for commerce. The Chesapeake and Ohio Canal reached Williamsport in 1834, connecting Cumberland and Georgetown and making the town an important coal-transfer point. The Conococheague Aqueduct, completed in 1835, is one of eleven canal aqueducts; its three equal arches carry the canal over the creek. On April 20, 1920, Captain Myers’s boat and mule team entered the aqueduct just after he unloaded coal at Cushwa Basin. The upstream wall failed and the boat fell into the creek. Myers, his crew and the mules survived. Canal water poured out for 24 hours, stranding boats upstream for weeks and closing the canal for more than four months. The canal closed permanently in 1924. NPS restored water to the aqueduct in 2019; it is now the only operable aqueduct on the canal.",
+        "findIt": "Count the aqueduct’s three arches and notice how they carry the canal above the creek. Compare the structure with the NPS photograph of Captain Myers’s boat below the breach.",
+        "oneMoreThing": "The Cushwa Warehouse handled coal, brick, flour, iron, cement and plaster. In 1923, the Western Maryland Railway built a lift bridge that raised its tracks so canal boats could pass underneath. Lock 44 used gates and a water-filled chamber to move boats between different water levels. The nearby Trolley Barn briefly housed a steam-powered electric generating station after the first Hagerstown-to-Williamsport trolley line opened in 1896; the trolley company soon needed a larger power plant in Hagerstown.",
         "sources": [
           {
             "label": "View historic photos of the Conococheague Aqueduct breach and wreck (NPS gallery)",
@@ -426,20 +468,28 @@
             "url": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm"
           }
         ]
-      }
+      },
+      "routeProvider": "nps",
+      "allTrailsTimeLabel": null
     },
     {
       "id": 6,
-      "slug": "murphy-chambers-farm",
-      "name": "Harpers Ferry · Visitor Center to Lower Town",
+      "slug": "harpers-ferry",
+      "name": "Harpers Ferry · Virginius Island & Lower Town",
+      "trailMap": {
+        "image": "maps/harpers-ferry-map.svg",
+        "fallbackImage": "maps/harpers-ferry-map.webp",
+        "alt": "Schematic map of the Virginius Island loop, marking the closed Hamilton Street bridge, alternate Shenandoah Street bridge, industrial ruins, and dotted separate access and Lower Town sightseeing toward the shuttle stop and landmarks. Not for navigation.",
+        "note": "The AllTrails mile covers the island loop only; dotted Lower Town access and sightseeing are extra. The map rounds elevation gain to about 20 ft; the selected AllTrails listing reports 19 ft. The Hamilton Street bridge is closed—check current park alerts for permitted alternate access."
+      },
       "park": "Harpers Ferry National Historical Park",
       "parkCode": "hafe",
       "parkUrl": "https://www.nps.gov/hafe/index.htm",
       "address": "171 Shoreline Drive, Harpers Ferry, WV 25425",
       "drivingDestination": "171 Shoreline Drive, Harpers Ferry, WV 25425",
-      "arrivalNote": "Use the main Visitor Center lot beside the shuttle stop; start at the tree line behind it, south of the Visitor Center. From Lower Town, take the park shuttle back to this lot.",
-      "feeNote": "Park admission is $20 per private vehicle, $15 per motorcycle, or $10 per person arriving on foot or bicycle. The pass is valid for three days and includes the shuttle.",
-      "feeUrl": "https://www.nps.gov/hafe/planyourvisit/parking.htm",
+      "arrivalNote": "Park at Harpers Ferry Visitor Center, 171 Shoreline Drive, and take the park shuttle to Lower Town. The pedestrian bridge closest to the Lower Town shuttle stop, connecting Hamilton Street to Virginius Island, is currently closed due to storm damage. Use the permitted entrance near Shenandoah Street or access via Hall’s Island. Return to the Visitor Center by shuttle.",
+      "feeNote": "$20 per private vehicle unless covered by an accepted park pass. The park shuttle is included.",
+      "feeUrl": "https://www.nps.gov/hafe/planyourvisit/fees.htm",
       "trailhead": {
         "name": "Harpers Ferry National Historical Park Visitor Center main parking lot",
         "coordinates": {
@@ -448,106 +498,108 @@
         },
         "coordinateAccuracy": "exact"
       },
-      "description": "Follow the official NPS Visitor Center to Lower Town Trail one way from the tree line south of the Visitor Center to historic Lower Town. Explore town, then take the park shuttle back to the Visitor Center lot.",
-      "distanceMiles": 1.6,
+      "description": "Ride the park shuttle from the Visitor Center to Lower Town, walk the Virginius Island loop among historic mill ruins, then explore Lower Town and return by shuttle.",
+      "distanceMiles": 1.0,
       "distanceEstimated": false,
       "difficulty": "easy",
-      "routeType": "combined",
-      "returnsToStart": false,
+      "routeType": "loop",
+      "returnsToStart": true,
       "highlights": [
-        "A descent through the ravine on 97 stone steps",
-        "Wetlands, the Shenandoah Pulp Mill ruins, and the old canal",
-        "Historic Lower Town and three passport stamps"
+        "Historic mill ruins",
+        "Shenandoah River",
+        "Industrial waterways",
+        "Railroad history",
+        "John Brown’s Fort",
+        "The Point",
+        "Lower Town Bookshop"
       ],
-      "routeNotes": "Start at the tree line behind the main parking lot, south of the Visitor Center. The route descends about 150 feet overall, including one steep ravine descent on 97 stone steps, and crosses Shoreline Drive before passing wetlands. Continue by the Shenandoah Pulp Mill ruins and remnants of the old Shenandoah Canal to historic Lower Town. The NPS trail is 1.6 miles one way. Allow 30–60 minutes of hiking, plus time to explore Lower Town. Catch the park shuttle in Lower Town to return to the Visitor Center lot. Optional add-on: from The Point, walk across the Goodloe Byron Footbridge over the Potomac and back to Lower Town. The crossing reaches the C&O Canal towpath on the Maryland side; walking the towpath is not part of this optional crossing or the 1.6-mile base hike.",
-      "trailUrl": "https://www.nps.gov/hafe/planyourvisit/upload/Visitor-Center-to-Lower-Town-trail-map.pdf",
+      "routeNotes": "The published AllTrails route is the 1.0-mile Virginius Island loop (19 ft gain, Easy, 18-minute average). Park at the Visitor Center and take the included shuttle to Lower Town; the AllTrails mileage does not include the shuttle or additional Lower Town exploration. Walk the loop, explore the historic district, then return by shuttle. NPS currently reports storm damage and closure of the pedestrian bridge closest to the Lower Town shuttle stop that connects Hamilton Street to the island. Use the permitted bridge near Shenandoah Street or Hall’s Island entrance instead. Check NPS conditions before departure. The Appalachian Trail bridge crossing is an optional sightseeing detour, not part of the primary route or missions.",
+      "trailUrl": "https://www.nps.gov/hafe/planyourvisit/virginius-island-trail.htm",
       "passportStamp": {
-        "name": "Lower Town Bookshop — Harpers Ferry, Appalachian Trail, and C&O Canal stamps",
+        "name": "Lower Town Bookshop · Harpers Ferry passport stamps",
         "address": "Lower Town, Harpers Ferry, WV 25425",
-        "url": "https://www.nps.gov/hafe/planyourvisit/passportstamps.htm"
+        "url": "https://www.nps.gov/hafe/planyourvisit/passportstamps.htm",
+        "detail": "The park lists its Passport stamps at the Bookshop in Lower Town. Confirm hours before visiting."
       },
       "badge": {
-        "name": "Harpers Ferry Scout",
-        "unlockedImage": "06-murphy-chambers-farm.webp",
-        "lockedImage": "06-murphy-chambers-farm-locked.webp"
+        "name": "Harpers Ferry Scout · Lower Town",
+        "unlockedImage": "harpers-ferry-color.webp",
+        "lockedImage": "harpers-ferry-grayscale.webp"
       },
       "sources": [
-        "https://www.nps.gov/hafe/planyourvisit/visitor-center-to-lower-town-trail.htm",
-        "https://www.nps.gov/hafe/planyourvisit/upload/Visitor-Center-to-Lower-Town-trail-map.pdf",
-        "https://www.nps.gov/hafe/planyourvisit/gettingaround.htm",
-        "https://www.nps.gov/hafe/planyourvisit/passportstamps.htm",
+        "https://www.nps.gov/hafe/planyourvisit/virginius-island-trail.htm",
+        "https://www.nps.gov/hafe/planyourvisit/hikes.htm",
         "https://www.nps.gov/hafe/planyourvisit/conditions.htm",
-        "https://www.alltrails.com/trail/us/west-virginia/harpers-ferry-lower-town-trail-loop"
+        "https://www.nps.gov/places/000/virginius-and-halls-islands.htm",
+        "https://www.nps.gov/hafe/planyourvisit/passportstamps.htm"
       ],
-      "mission": "Find the stone staircase down the ravine.",
-      "secondMission": "Spot the pulp mill ruins and look for what remains of the old canal.",
+      "mission": "Find the ruins of a historic mill and imagine what it looked like when operating.",
+      "secondMission": "Find a historic water channel or millrace and explain how flowing water could power machinery.",
       "missions": [
-        "Find the stone staircase down the ravine.",
-        "Spot the pulp mill ruins and look for what remains of the old canal.",
-        "Find John Brown’s Fort and the stone marker where it originally stood.",
-        "At The Point, spot where the Shenandoah meets the Potomac.",
-        "Find the Lower Town Bookshop and stamp your passport."
+        "Find the ruins of a historic mill and imagine what it looked like when operating.",
+        "Find a historic water channel or millrace and explain how flowing water could power machinery.",
+        "Locate John Brown’s Fort and the marker identifying its original location.",
+        "At The Point, find where the Potomac and Shenandoah rivers come together.",
+        "Visit the Lower Town Bookshop and collect a passport stamp."
       ],
       "resources": [
         {
-          "label": "Visitor Center to Lower Town official trail map (NPS PDF)",
-          "url": "https://www.nps.gov/hafe/planyourvisit/upload/Visitor-Center-to-Lower-Town-trail-map.pdf"
+          "label": "Virginius Island and Hall’s Island trail (NPS)",
+          "url": "https://www.nps.gov/hafe/planyourvisit/virginius-island-trail.htm"
         },
         {
-          "label": "Visitor Center to Lower Town trail guide (NPS)",
-          "url": "https://www.nps.gov/hafe/planyourvisit/visitor-center-to-lower-town-trail.htm"
+          "label": "Current trail conditions and bridge closure (NPS)",
+          "url": "https://www.nps.gov/hafe/planyourvisit/hikes.htm"
         },
         {
-          "label": "Shuttle and parking (NPS)",
-          "url": "https://www.nps.gov/hafe/planyourvisit/gettingaround.htm"
-        },
-        {
-          "label": "Passport stamps (NPS)",
-          "url": "https://www.nps.gov/hafe/planyourvisit/passportstamps.htm"
-        },
-        {
-          "label": "Goodloe Byron Footbridge — optional walk information (NPS)",
-          "url": "https://www.nps.gov/choh/planyourvisit/byron-bridge.htm"
-        },
-        {
-          "label": "Current conditions and trail closures (NPS)",
+          "label": "Harpers Ferry current park conditions (NPS)",
           "url": "https://www.nps.gov/hafe/planyourvisit/conditions.htm"
+        },
+        {
+          "label": "Virginius and Hall’s Islands history (NPS)",
+          "url": "https://www.nps.gov/places/000/virginius-and-halls-islands.htm"
+        },
+        {
+          "label": "Passport stamps at the Lower Town Bookshop (NPS)",
+          "url": "https://www.nps.gov/hafe/planyourvisit/passportstamps.htm"
         }
       ],
       "routeGeometryVerified": false,
       "allTrails": {
-        "url": "https://www.alltrails.com/trail/us/west-virginia/harpers-ferry-lower-town-trail-loop",
-        "label": "Longer option · 4.2-mile loop on AllTrails"
+        "url": "https://www.alltrails.com/trail/us/west-virginia/virginius-island-trail",
+        "label": "Virginius Island Trail · 1.0 mi · 4.6/5",
+        "id": 10260814,
+        "rating": 4.6
       },
       "allTrailsRouteType": "verified",
       "durationMinutes": 60,
       "scheduleNumber": 4,
       "seasonalNotes": [],
-      "statsSource": "nps",
-      "difficultyNote": "About 150 feet downhill overall, with one steep ravine descent down 97 stone steps.",
-      "distanceLabel": "1.6 miles one way (NPS)",
-      "elevationGainLabel": "About 150 ft downhill",
+      "statsSource": "alltrails",
+      "difficultyNote": "AllTrails rates the Virginius Island loop Easy. The NPS trail system is mostly level, but bridge access and river conditions can change; follow posted closures and use only the permitted island entrances.",
+      "distanceLabel": "1.0 mi loop (AllTrails)",
+      "elevationGainLabel": "19 ft gain (AllTrails)",
       "durationLabel": "30–60 min hiking, plus time to explore Lower Town",
-      "statsNote": "Distance is the NPS mileage for the 1.6-mile one-way trail. The 4.2-mile AllTrails loop is a separate longer option.",
+      "statsNote": "AllTrails route: 1.0 mile loop, 19 ft gain, Easy, 18-minute average, 4.6/5. NPS describes the larger Virginius and Hall’s Islands trail system as up to 2 miles, 45 ft gain, Easy, and 15–60 minutes; this challenge uses the shorter AllTrails loop. Lower Town exploration is additional walking.",
       "routeSources": {
         "nps": {
-          "url": "https://www.nps.gov/hafe/planyourvisit/visitor-center-to-lower-town-trail.htm",
-          "description": "Visitor Center to Lower Town Trail · 1.6 miles one way"
+          "url": "https://www.nps.gov/hafe/planyourvisit/virginius-island-trail.htm",
+          "description": "Virginius Island and Hall’s Island Trail · up to 2 miles, 45 ft (NPS)",
+          "label": "NPS"
         },
         "allTrails": {
-          "url": "https://www.alltrails.com/trail/us/west-virginia/harpers-ferry-lower-town-trail-loop",
-          "description": "Optional 4.2-mile loop"
+          "url": "https://www.alltrails.com/trail/us/west-virginia/virginius-island-trail",
+          "description": "Virginius Island Trail",
+          "label": "AllTrails"
         }
       },
-      "trailName": "NPS Visitor Center to Lower Town Trail, connecting to the Appalachian Trail near Lower Town. Optional: the Byron Footbridge crossing follows the Appalachian Trail over the Potomac and connects to the C&O Canal towpath in Maryland.",
-      "trailTags": [
-        "Visitor Center to Lower Town Trail · Appalachian Trail (optional bridge crossing)"
-      ],
+      "trailName": "Virginius Island Trail loop from Lower Town, followed by additional Lower Town exploration.",
+      "trailTags": ["Virginius Island Trail", "Lower Town"],
       "story": {
         "title": "A brick building that went to Chicago",
-        "text": "The little brick building in Lower Town began as the U.S. Armory’s fire-engine house. It became known as John Brown’s Fort after Brown and several followers barricaded themselves inside in 1859. Decades later it was dismantled and shipped to Chicago, where it went on display near the World’s Columbian Exposition. NPS says only 11 people visited in its first ten days. It eventually came back to Harpers Ferry, but a railroad embankment covered its original foundation. Today you can see both the building and the stone marker that shows where it once stood.",
-        "findIt": "Look for the brick engine house and the obelisk marking its original site. Have Hazel point from one to the other.",
-        "oneMoreThing": "On the walk into town, look for the Shenandoah Pulp Mill ruins. The mill was built in 1887–88 over the site of the old canal’s lower locks, using water power to turn wood into pulp for paper. Keep the optional Byron Footbridge crossing separate and note that it follows the Appalachian Trail over the Potomac.",
+        "text": "John Brown’s Fort began as the U.S. Armory’s brick fire-engine and guard house, built in 1848. Brown’s antislavery raid began on October 16, 1859, when his 21-person group seized the Armory and other strategic sites while trying to obtain weapons and spark a broader campaign against slavery. About 36 hours later, U.S. Marines stormed the engine house and captured Brown; most of his group had been killed or wounded. The building later served as a prison and powder magazine during the Civil War. Its story then became a series of moves: sold and dismantled in 1891, it went to Chicago for display near the World’s Columbian Exposition, where only 11 people visited in ten days. It was rebuilt on Murphy Farm in 1895, moved to Storer College in 1909, and returned to Lower Town in 1968. A railroad embankment covered its original foundation, so the building now stands about 150 feet east of its first site.",
+        "findIt": "Find the brick engine house and the stone marker for its original site. The building stands about 150 feet from the marker because the railroad embankment covers the original foundation.",
+        "oneMoreThing": "On the walk into town, look for the Shenandoah Pulp Factory ruins. Built in 1887–88 over the canal’s former lower locks, the mill used ten water-powered turbines to run wood grinders and other machinery. By the 1920s it could make 15 tons of ground wood pulp each day. It closed in 1935 and the 1936 flood destroyed the building. The optional Byron Footbridge crossing reaches Maryland and carries the Appalachian Trail across the Potomac; it is separate from the base hike.",
         "sources": [
           {
             "label": "John Brown’s Fort history and historic photos (NPS)",
@@ -569,12 +621,28 @@
           }
         ]
       },
-      "missionNote": "Lower Town stops can be visited in any order. None of these missions requires the optional footbridge crossing."
+      "missionNote": "The objectives include Lower Town exploration outside the measured AllTrails loop. Complete them from public paths and viewing areas, follow posted closures, and stay clear of active railroad tracks.",
+      "routeProvider": "alltrails",
+      "elevationGainFeet": 19,
+      "allTrailsTimeLabel": "18 min avg",
+      "missionTitles": [
+        "Industrial Detective",
+        "Water Power",
+        "Find the Fort",
+        "Two Rivers Meet",
+        "Passport Explorer"
+      ]
     },
     {
       "id": 4,
       "slug": "burnside-bridge",
       "name": "Antietam · Snavely Ford and Burnside Bridge",
+      "trailMap": {
+        "image": "maps/antietam-map.svg",
+        "fallbackImage": "maps/antietam-map.webp",
+        "alt": "Schematic map showing Burnside Bridge parking, the Snavely Ford loop beside Antietam Creek, Burnside Bridge, Witness Sycamore and the historic ford marker. The ford is private land. Not for navigation.",
+        "note": "For visual clarity, the bridge visit is drawn as separate access; the selected 2.0-mile AllTrails route includes Burnside Bridge. NPS’s 1.8-mile measurement is the core loop. The historic ford is private land; view its public marker only."
+      },
       "park": "Antietam National Battlefield",
       "parkCode": "anti",
       "parkUrl": "https://www.nps.gov/anti/index.htm",
@@ -589,7 +657,7 @@
         "detail": "5831 Dunker Church Road, Sharpsburg, MD 21782. Pay the park entrance fee here before driving to Auto Tour Stop 8."
       },
       "trailhead": {
-        "name": "Burnside Bridge parking area (Auto Tour Stop 8)",
+        "name": "Burnside Bridge parking area · Auto Tour Stop 8",
         "coordinates": {
           "latitude": 39.449723,
           "longitude": -77.732468
@@ -597,13 +665,19 @@
         "coordinateAccuracy": "exact"
       },
       "description": "Walk the official Snavely Ford loop, then visit Burnside Bridge and the Witness Sycamore from nearby Auto Tour Stop 8.",
-      "distanceMiles": 1.8,
+      "distanceMiles": 2,
       "distanceEstimated": false,
       "difficulty": "moderate",
       "routeType": "loop",
       "returnsToStart": true,
-      "highlights": ["Burnside Bridge", "Witness sycamore", "Antietam Creek"],
-      "routeNotes": "The official NPS Snavely Ford Trail is a 1.8-mile loop starting and ending at Auto Tour Stop 8, following Antietam Creek. Burnside Bridge and the Witness Sycamore are nearby but separate stops from the same parking area. The linked AllTrails option is a separate 2-mile loop that includes Burnside Bridge; it is longer than the planned NPS loop. The historic ford itself is on private property; use the public marker and stay on public trails.",
+      "highlights": [
+        "Burnside Bridge",
+        "Witness Sycamore",
+        "Antietam Creek",
+        "Historic ford marker",
+        "Civil War history"
+      ],
+      "routeNotes": "Use the AllTrails 2.0-mile loop that includes Snavely Ford and Burnside Bridge as the primary route. NPS lists the Snavely Ford core loop separately at 1.8 miles; it does not include the same bridge addition. Start at Burnside Bridge parking, Auto Tour Stop 8. The historic ford itself is on private property; view its public marker from the trail and remain on public paths.",
       "trailUrl": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
       "passportStamp": {
         "name": "Antietam National Battlefield Visitor Center — separate stop from trailhead",
@@ -612,8 +686,8 @@
       },
       "badge": {
         "name": "Antietam Explorer",
-        "unlockedImage": "04-burnside-bridge.webp",
-        "lockedImage": "04-burnside-bridge-locked.webp"
+        "unlockedImage": "burnside-bridge.webp",
+        "lockedImage": "burnside-bridge-locked.webp"
       },
       "sources": [
         "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
@@ -626,11 +700,15 @@
       "allTrailsRouteType": "verified",
       "durationMinutes": 125,
       "durationLabel": "2 hr 5 min",
-      "distanceLabel": "1.8 miles (NPS loop)",
-      "elevationGainLabel": "Not published by NPS",
+      "distanceLabel": "2.0 miles (AllTrails combined loop)",
+      "elevationGainFeet": 137,
+      "elevationGainLabel": "137 ft gain (AllTrails)",
+      "allTrailsTimeLabel": "43 min avg",
       "allTrails": {
         "url": "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
-        "label": "Longer option · 2-mile loop including Burnside Bridge (AllTrails)"
+        "label": "Snavely Ford and Burnside Bridge · 2.0 mi · 4.7/5 (AllTrails)",
+        "id": 10986842,
+        "rating": 4.7
       },
       "scheduleNumber": 5,
       "missions": [
@@ -683,25 +761,27 @@
       "seasonalNotes": [
         "Antietam charges a $20 vehicle pass valid for three days; the park is cashless and visitors age 15 and under are free. Check current battlefield conditions and watch for uneven or slippery ground. Stay on marked public trails."
       ],
-      "statsSource": "nps",
-      "statsNote": "NPS publishes the loop distance but not elevation gain or a time estimate.",
+      "statsSource": "alltrails",
+      "statsNote": "AllTrails combined route: 2.0 miles, 137 ft gain, Moderate, 43-minute average, 4.7/5. The NPS Snavely Ford core loop is 1.8 miles and does not include the Burnside Bridge portion. Cumulative route mileage uses the AllTrails loop.",
       "routeSources": {
         "nps": {
           "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
-          "description": "Snavely Ford Trail · 1.8-mile NPS loop"
+          "description": "Snavely Ford core loop · 1.8 miles (NPS)",
+          "label": "NPS"
         },
         "allTrails": {
           "url": "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
-          "description": "2.0-mile combined loop"
+          "description": "Snavely’s Ford Trail and Burnside Bridge Loop",
+          "label": "AllTrails"
         }
       },
-      "trailName": "NPS Snavely Ford Trail loop from Auto Tour Stop 8, followed by a separate walk from the same lot to Burnside Bridge.",
+      "trailName": "AllTrails Snavely Ford and Burnside Bridge loop from Auto Tour Stop 8; NPS lists the Snavely Ford core loop separately.",
       "trailTags": ["Snavely Ford Trail · Burnside Bridge walk"],
       "story": {
         "title": "Find the tree in the photograph",
-        "text": "Open Alexander Gardner’s September 1862 photograph before walking down to the bridge. Look for a young sycamore growing right beside the stonework. The tree in the photograph is the same one you can see today. Back then the crossing was known as the Rohrbach or Lower Bridge. It had been built in 1836 to connect two towns. On September 17, 1862, Union troops struggled for hours to cross beneath the steep bank on the far side.",
-        "findIt": "Match the three stone arches and the tree to Gardner’s photograph. Then look up at the bluff from the public path and let Hazel explain why the crossing was hard.",
-        "oneMoreThing": "The Snavely Ford loop tells a different part of the same story. Isaac Rodman’s Union troops crossed downstream while fighting continued at the bridge. Point out the public marker if you encounter it. The historic ford itself is on private property.",
+        "text": "Burnside Bridge was built in 1836 to connect Sharpsburg with Rohrersville. During the Battle of Antietam on September 17, 1862, it was known as the Rohrbach or Lower Bridge. Confederate General Robert Toombs and fewer than 500 Georgia soldiers held the high ground above Antietam Creek against three Union assaults for more than three hours. The creek’s steep banks, open approach and narrow bridge gave the defenders a strong position. Around 1 p.m., Union troops crossed downstream while another attack pressed the bridge; Toombs’s force retreated, and the delay helped Confederate reinforcements under A.P. Hill reach the battlefield from Harpers Ferry. Alexander Gardner photographed the bridge in September 1862. A sycamore beside the stonework appears in the photograph and still stands today. The bridge remained in road use until 1966, when a bypass allowed it to be restored to its 1862 appearance.",
+        "findIt": "Compare Gardner’s 1862 photograph with the bridge and witness sycamore. From the public path, look at the high bank and open ground to understand why the approach was difficult; stay off the creek banks.",
+        "oneMoreThing": "The Snavely Ford loop follows Antietam Creek to a separate crossing site used by Union troops under Isaac Rodman while fighting continued at the bridge. The historic ford is on private property, so use the public marker and remain on the trail. The nearby bridge has three stone arches; count them from the public viewing area.",
         "sources": [
           {
             "label": "Open Alexander Gardner’s September 1862 Burnside Bridge photograph (Library of Congress)",
@@ -726,13 +806,20 @@
             "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm"
           }
         ]
-      }
+      },
+      "routeProvider": "alltrails"
     },
     {
       "id": 7,
       "scheduleNumber": 6,
       "slug": "cunningham-falls",
       "name": "Cunningham Falls",
+      "trailMap": {
+        "image": "maps/cunningham-falls-map.svg",
+        "fallbackImage": "maps/cunningham-falls-map.webp",
+        "alt": "Schematic red-blazed Lower Trail from William Houck Area parking to Cunningham Falls. South Beach is marked separately for the First Day Hike Open House. Not for navigation.",
+        "note": "South Beach and the Open House are separate from the 1.2-mile Lower Trail route. Maryland DNR describes the Lower Trail as about 1 mile round trip."
+      },
       "subtitle": "First Day Hike & Open House",
       "park": "Cunningham Falls State Park",
       "parkCode": "cunn",
@@ -757,14 +844,14 @@
       "elevationGainFeet": 164,
       "elevationGainLabel": "164 ft gain (AllTrails)",
       "durationMinutes": 60,
-      "durationLabel": "30–60 min hiking",
-      "allTrailsTimeLabel": "30–60 min",
+      "durationLabel": "30–60 min family hiking estimate",
+      "allTrailsTimeLabel": "30 min avg",
       "allTrailsRouteType": "verified",
       "statsSource": "alltrails",
       "difficulty": "easy",
       "routeType": "out_and_back",
       "returnsToStart": true,
-      "mission": "Find a red trail blaze and explain how trail markings help hikers find their way.",
+      "mission": "Spot a red trail blaze from the trail and explain how blazes help hikers stay on the route.",
       "secondMission": "Find three signs of winter in the forest, such as bare branches, frost, animal tracks or ice.",
       "missionTitles": [
         "Follow the Red Blazes",
@@ -774,11 +861,11 @@
         "First Day Finisher"
       ],
       "missions": [
-        "Find a red trail blaze and explain how trail markings help hikers find their way.",
+        "Spot a red trail blaze from the trail and explain how blazes help hikers stay on the route.",
         "Find three signs of winter in the forest, such as bare branches, frost, animal tracks or ice.",
-        "Observe Cunningham Falls from the designated viewing area and count the visible levels of cascading water.",
-        "Find a large boulder and look for cracks, layers or other clues showing how nature changes rocks over time.",
-        "Sign in for the First Day Hike, collect the official commemorative sticker and share your favorite adventure from the Six Hikes of Christmas."
+        "From the designated viewing area, count the visible cascades. If winter flow is low, count the rock ledges water flows over.",
+        "Without leaving the trail, spot a boulder or exposed rock and look for cracks, layers or other clues to how it changes over time.",
+        "Sign the First Day Hike binder at the Falls Trailhead, collect the official 2027 sticker and share your favorite Six Hikes of Christmas memory."
       ],
       "missionNote": "Complete every mission from designated trails and viewing areas. Do not climb rocks around the waterfall.",
       "highlights": [
@@ -787,13 +874,15 @@
         "Catoctin Mountains forest and mountain scenery",
         "Maryland State Parks First Day Hike"
       ],
-      "routeNotes": "Follow the red-blazed Lower Trail from the William Houck Area toward Cunningham Falls. Look for interpretive signs, benches, forest features and rocky terrain. Enjoy the waterfall from the designated viewing area, then return along the same trail. Maryland DNR describes the Lower Trail as ½ mile each way (about 1 mile round trip); AllTrails maps a slightly longer 1.2-mile route. The yellow-blazed Cliff Trail is an optional, more strenuous alternative; avoid it if conditions are icy. The Open House is at the South Beach Concessions Building; registration is not required. Meet park staff, warm up by the fireplace and enjoy hot drinks with a suggested donation to Friends of Cunningham Falls and Gambrill State Parks. The official 2027 First Day Hike sticker is the souvenir. The hike is self-guided, not ranger-led.",
+      "routeNotes": "Follow the red-blazed Lower Trail from the William Houck Area toward Cunningham Falls. DNR describes it as ½ mile each way, with interpretive signs and benches; the trail ends at the falls. Return along the same trail from the designated viewing area. The official round trip is about 1 mile; AllTrails maps a slightly longer 1.2-mile route. These are two distinct published measurements. The yellow-blazed Cliff Trail is a strenuous alternative with rough terrain and rocks that may be slippery; skip it in icy conditions. The self-guided hike is separate from the 1–3 PM Open House at the South Beach Concessions Building. Registration is not required. Park staff, a fire and hot drinks are available during the Open House; hot drinks have a suggested donation to Friends of Cunningham Falls and Gambrill State Parks. Sign the binder at the Falls Trailhead for the official 2027 sticker. The hike itself is not ranger-led.",
       "trailName": "Red-blazed Cunningham Falls Lower Trail from the William Houck Area; return the same way.",
       "trailTags": ["Lower Trail · First Day Hike"],
       "trailUrl": "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
       "allTrails": {
         "url": "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
-        "label": "Cunningham Falls via Lower Trail · 1.2 miles"
+        "label": "Cunningham Falls via Lower Trail · 1.2 mi · 4.6/5 (AllTrails)",
+        "id": 11505899,
+        "rating": 4.6
       },
       "routeSources": {
         "nps": {
@@ -803,7 +892,7 @@
         },
         "allTrails": {
           "url": "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
-          "description": "1.2 miles · 164 ft gain · Easy · 4.6/5 (AllTrails)",
+          "description": "Cunningham Falls via Lower Trail",
           "label": "AllTrails"
         }
       },
@@ -831,24 +920,32 @@
       },
       "badge": {
         "name": "Cunningham Falls – First Day Hike",
-        "unlockedImage": "06-cunningham-falls.webp",
-        "lockedImage": "06-cunningham-falls-locked.webp"
+        "unlockedImage": "cunningham-falls-color.webp",
+        "lockedImage": "cunningham-falls-grayscale.webp"
       },
       "story": {
         "title": "Maryland’s tallest cascading waterfall",
-        "text": "Cunningham Falls, historically known as McAfee Falls, is approximately 78 feet tall. Instead of plunging straight down in a single drop, the waterfall tumbles over successive rock ledges. Ask hikers why water might flow differently during winter and how flowing water gradually shapes the landscape.",
-        "findIt": "From the designated viewing area, count the visible levels of cascading water without leaving the trail or climbing on rocks.",
-        "oneMoreThing": "First Day Hikes are part of a nationwide state park tradition encouraging people to begin the new year outdoors. This adventure concludes the Christmas hiking challenge and begins another year of exploration.",
+        "text": "Cunningham Falls is Maryland’s tallest cascading waterfall: the Maryland Geological Survey lists its height as approximately 78 feet and classifies it as cascading rather than a single free-falling drop. Its water steps over successive rock ledges. The falls are also called McAfee Falls by the park. The 78-foot figure is approximate; the Geological Survey notes that few Maryland waterfalls have been accurately measured by survey methods. From the safe viewing area, notice how the ledges divide the flow and how the amount of water changes with weather and season. Ask why winter rain, snowmelt, freezing temperatures and ice can change what the falls look and sound like. First Day Hikes are part of a nationwide America’s State Parks initiative that invites all 50 states to welcome the new year outdoors.",
+        "findIt": "From the designated viewing area, count the visible cascades. If winter flow is low, count the rock ledges water flows over without leaving the trail or climbing on rocks.",
+        "oneMoreThing": "The official hike is self-guided. The separate New Year’s Day Open House brings visitors to the South Beach Concessions Building to meet park staff, warm up by the fire and enjoy hot drinks; donations support Friends of Cunningham Falls and Gambrill State Parks. Sign the trailhead binder for the 2027 First Day Hike sticker. This final Christmas challenge adventure is also the first outdoor exploration of a new year.",
         "sources": [
           {
             "label": "Cunningham Falls trail information (Maryland DNR)",
             "url": "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx"
+          },
+          {
+            "label": "Maryland's highest waterfalls (Maryland Geological Survey)",
+            "url": "https://mgs.md.gov/geology/highest_waterfalls_and_mountains.html"
           }
         ],
         "moreHistorySources": [
           {
             "label": "Cunningham Falls State Park information (Maryland DNR)",
             "url": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx"
+          },
+          {
+            "label": "Maryland's highest waterfalls (Maryland Geological Survey)",
+            "url": "https://mgs.md.gov/geology/highest_waterfalls_and_mountains.html"
           },
           {
             "label": "2027 First Day Hike Open House (Maryland DNR)",
@@ -858,7 +955,8 @@
       },
       "parkType": "Maryland State Park",
       "location": "Thurmont, Maryland",
-      "region": "Catoctin Mountains"
+      "region": "Catoctin Mountains",
+      "routeProvider": "alltrails"
     }
   ],
   "completionBadge": {
@@ -870,5 +968,7 @@
   "startDate": "2026-11-29",
   "endDate": "2027-01-01",
   "goal": 6,
-  "targetMiles": 10.43
+  "targetMiles": 8.3,
+  "targetElevationGainFeet": 617,
+  "targetElevationGainKnownHikes": 5
 }

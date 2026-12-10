@@ -104,8 +104,12 @@ export function AdventuresPage() {
         <div>
           <h2>Choose an adventure</h2>
           <p>
-            {hikes.length} trails · {edition.targetMiles.toFixed(2)} planned miles · Listed by hike
-            number
+            {hikes.length} hikes · {edition.targetMiles.toFixed(2)} route miles ·{" "}
+            {edition.targetElevationGainFeet?.toLocaleString() ?? "—"} ft known climb
+          </p>
+          <p className="route-summary-note">
+            Published route figures; Williamsport elevation is not published. Journal mileage stays
+            tied to each recorded hike.
           </p>
         </div>
         <a className="button button--secondary" href="#missions">
@@ -134,35 +138,16 @@ export function AdventuresPage() {
               <BadgeImage hike={hike} earned={earned} priority={index < 3} showStatus={false} />
               <div className="adventure-card__copy">
                 <span className="eyebrow">Hike {hike.scheduleNumber ?? hike.id}</span>
-                <span className={`status-chip ${earned ? "status-chip--earned" : ""}`}>
-                  {earned ? (
-                    <>
-                      <Check size={14} /> Completed
-                    </>
-                  ) : (
-                    "Ready to explore"
-                  )}
-                </span>
+                {earned && (
+                  <span className="status-chip status-chip--earned">
+                    <Check size={14} /> Completed
+                  </span>
+                )}
                 <h3>{hike.name}</h3>
                 {hike.subtitle && <p>{hike.subtitle}</p>}
                 <p>{hike.park}</p>
-                {hike.trailTags && (
-                  <div className="trail-tags" aria-label="Trail tags">
-                    {hike.trailTags.map((tag) => (
-                      <span className="trail-tag" key={tag}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
                 <div className="trail-meta">
-                  <span>
-                    {hike.distanceLabel ??
-                      `${hike.distanceEstimated ? "≈" : ""}${hike.distanceMiles.toFixed(2)} mi`}
-                  </span>
-                  <span className={`difficulty-badge difficulty-badge--${hike.difficulty}`}>
-                    {hike.difficulty}
-                  </span>
+                  <span>{hike.distanceMiles.toFixed(1)} mi</span>
                 </div>
               </div>
             </a>

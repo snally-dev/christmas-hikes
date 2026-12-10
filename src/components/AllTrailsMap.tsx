@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ExternalLink } from "lucide-react";
 import type { AdventureDefinition } from "../types";
 
 function widgetSource(value?: string) {
@@ -21,15 +22,19 @@ function widgetSource(value?: string) {
 export function AllTrailsMap({ hike }: { hike: AdventureDefinition }) {
   const [showMap, setShowMap] = useState(false);
   const source = widgetSource(hike.allTrails?.embedUrl);
+  const allTrailsRoute = hike.routeSources?.allTrails;
+  const officialRoute = hike.routeSources?.nps;
 
   return (
     <section className="paper-card trail-explorer">
       <h2>
         {source
           ? "Trail map"
-          : hike.minElevationFeet !== undefined || hike.maxElevationFeet !== undefined
-            ? "Trail elevations"
-            : "Route"}
+          : hike.allTrails || officialRoute
+            ? "Route and trail guides"
+            : hike.minElevationFeet !== undefined || hike.maxElevationFeet !== undefined
+              ? "Trail elevations"
+              : "Route"}
       </h2>
       {source && (
         <button
@@ -50,13 +55,41 @@ export function AllTrailsMap({ hike }: { hike: AdventureDefinition }) {
           allow="geolocation 'none'"
         />
       )}
-      <p>
-        {source
-          ? "If the map is unavailable, open the route in AllTrails."
-          : hike.allTrails
-            ? "Open the AllTrails listing above for its route map; use the official route guide for the planned hike."
-            : "Open in AllTrails to explore the route map."}
-      </p>
+      {source && <p>If the map does not load, open the route link below.</p>}
+      {!source && allTrailsRoute && (
+        <p>Open the published AllTrails route for its map and navigation details.</p>
+      )}
+      {!source && !allTrailsRoute && officialRoute && (
+        <p>Use the official park route guide for trail access and navigation.</p>
+      )}
+      {(allTrailsRoute || officialRoute) && (
+        <nav className="route-source-links" aria-label="Route information links">
+          {allTrailsRoute && (
+            <a
+              className="route-source-link"
+              href={allTrailsRoute.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <strong>{allTrailsRoute.label ?? "AllTrails"}</strong>
+              <span>{allTrailsRoute.description}</span>
+              <ExternalLink size={15} aria-hidden="true" />
+            </a>
+          )}
+          {officialRoute && (
+            <a
+              className="route-source-link"
+              href={officialRoute.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <strong>{officialRoute.label ?? "NPS"}</strong>
+              <span>{officialRoute.description}</span>
+              <ExternalLink size={15} aria-hidden="true" />
+            </a>
+          )}
+        </nav>
+      )}
       {(hike.maxElevationFeet !== undefined || hike.minElevationFeet !== undefined) && (
         <dl className="trail-profile-facts">
           {hike.maxElevationFeet !== undefined && (

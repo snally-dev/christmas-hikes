@@ -211,6 +211,12 @@ fieldset small {
   background: #dce8df;
   border-color: #23634c;
 }
+.achievement-toggle.is-selected strong {
+  color: #42574b;
+  text-decoration: line-through;
+  text-decoration-color: #23634c;
+  text-decoration-thickness: 1px;
+}
 .achievement-toggle:focus-within {
   outline: 3px solid #9d332d;
   outline-offset: 3px;

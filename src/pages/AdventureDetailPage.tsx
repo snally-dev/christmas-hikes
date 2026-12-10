@@ -1,7 +1,8 @@
-import { ArrowLeft, Check, ExternalLink, MapPin, Pencil, Route, Stamp } from "lucide-react";
+import { ArrowLeft, Check, ExternalLink, MapPin, Pencil, Route, Stamp, Star } from "lucide-react";
 import { lazy, Suspense } from "react";
 import { AllTrailsMap } from "../components/AllTrailsMap";
 import { BadgeImage } from "../components/BadgeImage";
+import { IllustratedTrailMap } from "../components/IllustratedTrailMap";
 import { useRecords } from "../context/RecordsContext";
 import { directionsUrl } from "../data/hikes";
 import { allTrailsUrl, useRouteSettings, useTrailRoute } from "../data/privateRoutes";
@@ -25,8 +26,9 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
 
   if (!hike) return <NotFound />;
   const allTrails = allTrailsUrl(hike.allTrails?.url);
-  const allTrailsSource = allTrailsUrl(hike.routeSources?.allTrails.url);
-  const routeSourceUrls = new Set([hike.routeSources?.nps.url, allTrailsSource]);
+  const allTrailsSource = allTrailsUrl(hike.routeSources?.allTrails?.url);
+  const officialRoute = hike.routeSources?.nps;
+  const routeSourceUrls = new Set([officialRoute?.url, allTrailsSource]);
   const directions = directionsUrl(hike);
   const missions = hike.missions ?? [hike.mission, hike.secondMission];
   const completedMissions = missionChecksFor(hike, record);
@@ -98,15 +100,26 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             {hike.difficultyNote && <p className="fact-note">{hike.difficultyNote}</p>}
             {hike.statsNote && <p className="fact-note">{hike.statsNote}</p>}
             <div>
+              <Star aria-hidden="true" />
               <span>
-                <small>Family walking allowance</small>
+                <small>AllTrails rating</small>
+                <strong>
+                  {hike.allTrails?.rating
+                    ? `${hike.allTrails.rating.toFixed(1)} / 5`
+                    : "Not listed"}
+                </strong>
+              </span>
+            </div>
+            <div>
+              <span>
+                <small>Family outing</small>
                 <strong>{hike.durationLabel ?? `${hike.durationMinutes} min`}</strong>
               </span>
             </div>
             {hike.allTrailsTimeLabel && (
               <div>
                 <span>
-                  <small>AllTrails estimate</small>
+                  <small>AllTrails average</small>
                   <strong>{hike.allTrailsTimeLabel}</strong>
                 </span>
               </div>
@@ -115,13 +128,9 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
               <span>
                 <small>Route type</small>
                 <strong>
-                  {hike.statsSource === "nps"
+                  {hike.routeProvider === "nps"
                     ? `Official NPS ${routeLabels[hike.routeType].toLowerCase()}`
-                    : hike.routeGeometryVerified === false
-                      ? `Planned ${routeLabels[hike.routeType].toLowerCase()} · unverified`
-                      : hike.id === 3
-                        ? "Combined out and back"
-                        : routeLabels[hike.routeType]}
+                    : routeLabels[hike.routeType]}
                 </strong>
               </span>
             </div>
@@ -177,34 +186,48 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
         )
       ) : (
         <section className="paper-card trail-explorer">
-          <h2>Official route guide and map</h2>
+          <h2>Route maps and official park guide</h2>
           <p>
-            Use the official route page and map for the planned hike. Review the route notes and
-            current park conditions before setting out.
+            Published trail measurements are shown separately from family outing time and any
+            distance saved in your journal. Check current park conditions before setting out.
           </p>
-          <a
-            className="text-link"
-            href={hike.trailUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={
-              hike.trailUrl === hike.routeSources?.nps.url
-                ? "NPS Official route guide and map"
-                : "Official route guide and map"
-            }
-          >
-            {hike.trailUrl === hike.routeSources?.nps.url
-              ? "NPS · Official route guide and map"
-              : "Official route guide and map"}{" "}
-            <ExternalLink size={16} />
-          </a>
+          {(allTrails || officialRoute) && (
+            <nav className="route-source-links" aria-label="Route information links">
+              {allTrails && (
+                <a className="route-source-link" href={allTrails} target="_blank" rel="noreferrer">
+                  <strong>{hike.routeSources?.allTrails?.label ?? "AllTrails"}</strong>
+                  <span>{hike.routeSources?.allTrails?.description ?? hike.allTrails?.label}</span>
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
+              )}
+              {officialRoute && (
+                <a
+                  className="route-source-link"
+                  href={officialRoute.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <strong>{officialRoute.label ?? "NPS"}</strong>
+                  <span>{officialRoute.description}</span>
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
+              )}
+            </nav>
+          )}
         </section>
       )}
 
+      <IllustratedTrailMap hike={hike} />
+
       <section className="paper-card trail-mission">
-        <h2>Trail missions</h2>
+        <div className="mission-heading">
+          <div>
+            <span className="eyebrow">Explore as you go</span>
+            <h2>Trail missions</h2>
+          </div>
+        </div>
         {hike.missionNote && <p className="mission-note">{hike.missionNote}</p>}
-        <ol>
+        <ol className="mission-list">
           {missions.map((mission, index) => {
             const complete = completedMissions[index];
             return (
@@ -387,45 +410,22 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
               )}
             </div>
           )}
-          {hike.routeSources && allTrailsSource && (
-            <nav className="route-source-links" aria-label="Trail navigation links">
-              {!(
-                hike.routeGeometryVerified === false && hike.trailUrl === hike.routeSources.nps.url
-              ) && (
-                <a
-                  className="route-source-link"
-                  href={hike.routeSources.nps.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <strong>{hike.routeSources.nps.label ?? "NPS"}</strong>
-                  <span>{hike.routeSources.nps.description}</span>
-                </a>
-              )}
+          <div className="passport-inline" aria-labelledby={`passport-stamp-${hike.id}`}>
+            <Stamp aria-hidden="true" />
+            <div>
+              <span className="eyebrow">Passport stamp</span>
+              <h3 id={`passport-stamp-${hike.id}`}>{hike.passportStamp.name}</h3>
+              <p>{hike.passportStamp.address}</p>
+              {hike.passportStamp.detail && <p>{hike.passportStamp.detail}</p>}
               <a
-                className="route-source-link"
-                href={allTrailsSource}
+                className="text-link"
+                href={hike.passportStamp.url}
                 target="_blank"
                 rel="noreferrer"
               >
-                <strong>{hike.routeSources.allTrails.label ?? "AllTrails"}</strong>
-                <span>{hike.routeSources.allTrails.description}</span>
+                Visitor information <ExternalLink size={16} />
               </a>
-            </nav>
-          )}
-        </section>
-        <section className="paper-card passport-card">
-          <Stamp aria-hidden="true" />
-          <div>
-            <span className="eyebrow">Passport stamp</span>
-            <h2>{hike.passportStamp.name}</h2>
-            <p>{hike.passportStamp.address}</p>
-            {hike.passportStamp.detail && (
-              <p className="passport-detail">{hike.passportStamp.detail}</p>
-            )}
-            <a className="text-link" href={hike.passportStamp.url} target="_blank" rel="noreferrer">
-              Visitor information <ExternalLink size={16} />
-            </a>
+            </div>
           </div>
         </section>
       </div>

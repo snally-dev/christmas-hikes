@@ -1,5 +1,6 @@
 export type Difficulty = "easy" | "moderate" | "hard";
 export type RouteType = "loop" | "out_and_back" | "combined";
+export type RouteProvider = "alltrails" | "nps";
 export type Feeling = "amazing" | "happy" | "proud" | "tired" | "challenged";
 export type Weather = "sunny" | "cloudy" | "windy" | "rainy" | "snowy" | "cold";
 export type Discovery =
@@ -39,6 +40,8 @@ export interface AdventureDefinition {
   };
   description: string;
   distanceMiles: number;
+  /** Reference mileage for a completed legacy outing when no actual distance was journaled. */
+  completedDistanceMiles?: number;
   distanceEstimated: boolean;
   distanceLabel?: string;
   elevationGainFeet?: number;
@@ -49,7 +52,8 @@ export interface AdventureDefinition {
   durationMinutes: number;
   durationLabel?: string;
   allTrailsTimeLabel?: string;
-  allTrailsRouteType: "verified" | "custom";
+  allTrailsRouteType?: "verified" | "custom";
+  routeProvider?: RouteProvider;
   statsSource?: "alltrails" | "savedRouteProfile" | "calendar" | "nps" | "atc";
   difficulty: Difficulty;
   routeType: RouteType;
@@ -67,11 +71,17 @@ export interface AdventureDefinition {
   routeNotes: string;
   trailName?: string;
   trailTags?: string[];
+  trailMap?: {
+    image: string;
+    fallbackImage: string;
+    alt: string;
+    note?: string;
+  };
   trailUrl: string;
-  allTrails?: { url: string; embedUrl?: string; label?: string };
+  allTrails?: { id?: number; rating?: number; url: string; embedUrl?: string; label?: string };
   routeSources?: {
     nps: { url: string; description: string; label?: string };
-    allTrails: { url: string; description: string; label?: string };
+    allTrails?: { url: string; description: string; label?: string };
   };
   story?: {
     title: string;

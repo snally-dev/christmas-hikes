@@ -91,6 +91,21 @@
     display: block;
     padding: 23px;
   }
+  .detail-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .detail-facts > div {
+    min-height: 62px;
+    padding: 7px;
+    gap: 6px;
+  }
+  .detail-facts strong {
+    font-size: 0.84rem;
+  }
+  .mission-list {
+    grid-template-columns: 1fr;
+  }
   .detail-badge .badge-image {
     width: min(260px, 100%);
     margin: auto;

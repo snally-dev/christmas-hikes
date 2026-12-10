@@ -31,60 +31,125 @@ describe("challenge flow", () => {
   it("renders every supplied adventure in dataset order", () => {
     expect(hikes.map((hike) => hike.id)).toEqual([3, 2, 5, 6, 4, 7]);
     expect(hikes.map((hike) => hike.trailTags)).toEqual([
-      ["Blue Blazes Whiskey Still Trail · Park Headquarters leg"],
+      ["Blue Blazes Whiskey Still Trail"],
       ["Brooks Hill Loop"],
-      ["C&O Canal towpath"],
-      ["Visitor Center to Lower Town Trail · Appalachian Trail (optional bridge crossing)"],
+      ["Williamsport Canal Walking Tour"],
+      ["Virginius Island Trail", "Lower Town"],
       ["Snavely Ford Trail · Burnside Bridge walk"],
       ["Lower Trail · First Day Hike"],
     ]);
     expect(hikes.every((hike) => hike.story?.sources.length)).toBe(true);
+    expect(hikes.map((hike) => hike.trailMap?.image)).toEqual([
+      "maps/blue-blazes-map.svg",
+      "maps/monocacy-map.svg",
+      "maps/williamsport-map.svg",
+      "maps/harpers-ferry-map.svg",
+      "maps/antietam-map.svg",
+      "maps/cunningham-falls-map.svg",
+    ]);
     renderApp();
     const headings = screen
       .getAllByRole("heading", { level: 3 })
       .map((heading) => heading.textContent);
     expect(headings).toEqual(hikes.map((hike) => hike.name));
     expect(screen.getByLabelText("0 of 6 hikes completed")).toBeInTheDocument();
+    expect(screen.queryByText("Ready to explore")).toBeNull();
     for (const hike of hikes) {
       const heading = screen.getByRole("heading", { name: hike.name });
       const card = heading.closest("a");
-      expect(card).toHaveTextContent(hike.distanceLabel ?? `${hike.distanceMiles.toFixed(2)} mi`);
-      for (const tag of hike.trailTags ?? []) {
-        expect(within(card!).getByText(tag)).toBeVisible();
-      }
+      expect(card).toHaveTextContent(`${hike.distanceMiles.toFixed(1)} mi`);
+      expect(card?.querySelector(".trail-tags")).toBeNull();
+      expect(card?.querySelector(".difficulty-badge")).toBeNull();
     }
+  });
+
+  it("opens the schematic trail map accessibly and restores the page on close", async () => {
+    window.location.hash = "#adventure/harpers-ferry";
+    renderApp();
+    const preview = await screen.findByRole("button", {
+      name: "Enlarge illustrated map for Harpers Ferry · Virginius Island & Lower Town",
+    });
+
+    fireEvent.click(preview);
+    const dialog = screen.getByRole("dialog", {
+      name: "Harpers Ferry · Virginius Island & Lower Town",
+    });
+    expect(document.body.style.overflow).toBe("hidden");
+    expect(
+      within(dialog).getByRole("img", {
+        name: /closed Hamilton Street bridge.*Lower Town sightseeing/i,
+      }),
+    ).toBeVisible();
+    expect(within(dialog).getByText(/check current park alerts/)).toBeVisible();
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.body.style.overflow).toBe("");
+    expect(preview).toHaveFocus();
+
+    fireEvent.click(preview);
+    fireEvent.click(screen.getByRole("dialog").parentElement!);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.body.style.overflow).toBe("");
+  });
+
+  it("keeps completed Blue Blazes and Monocacy badges tied to their original ids", () => {
+    const now = new Date().toISOString();
+    saveRecords(
+      [2, 3].map((hikeId) => ({
+        hikeId,
+        completed: true,
+        completedDate: hikeId === 2 ? "2026-12-06" : "2026-11-29",
+        actualDistanceMiles: hikeId === 2 ? 2.4 : 2.7,
+        weather: [],
+        discoveries: [],
+        passportStampCollected: true,
+        completedEntireHike: true,
+        createdAt: now,
+        updatedAt: now,
+      })),
+    );
+    window.location.hash = "#collection";
+    renderApp();
+
+    expect(screen.getByText("Moonshine Detective")).toBeVisible();
+    expect(screen.getByText("Monocacy Defender")).toBeVisible();
+    expect(screen.getByText("Earned November 29, 2026")).toBeVisible();
+    expect(screen.getByText("Earned December 6, 2026")).toBeVisible();
   });
 
   it("keeps calendar schedule dates and times off the public hike detail", async () => {
     const harpers = hikes.find((hike) => hike.id === 6)!;
     expect(harpers.allTrails?.url).toBe(
-      "https://www.alltrails.com/trail/us/west-virginia/harpers-ferry-lower-town-trail-loop",
+      "https://www.alltrails.com/trail/us/west-virginia/virginius-island-trail",
     );
-    expect(harpers.allTrails?.label).toBe("Longer option · 4.2-mile loop on AllTrails");
+    expect(harpers.allTrails?.id).toBe(10260814);
     expect(harpers.trailUrl).toBe(
-      "https://www.nps.gov/hafe/planyourvisit/upload/Visitor-Center-to-Lower-Town-trail-map.pdf",
+      "https://www.nps.gov/hafe/planyourvisit/virginius-island-trail.htm",
     );
-    expect(harpers.distanceMiles).toBe(1.6);
+    expect(harpers.distanceMiles).toBe(1);
     expect(harpers.missions).toEqual([
-      "Find the stone staircase down the ravine.",
-      "Spot the pulp mill ruins and look for what remains of the old canal.",
-      "Find John Brown’s Fort and the stone marker where it originally stood.",
-      "At The Point, spot where the Shenandoah meets the Potomac.",
-      "Find the Lower Town Bookshop and stamp your passport.",
+      "Find the ruins of a historic mill and imagine what it looked like when operating.",
+      "Find a historic water channel or millrace and explain how flowing water could power machinery.",
+      "Locate John Brown’s Fort and the marker identifying its original location.",
+      "At The Point, find where the Potomac and Shenandoah rivers come together.",
+      "Visit the Lower Town Bookshop and collect a passport stamp.",
     ]);
-    expect(harpers.missionNote).toContain("visited in any order");
+    expect(harpers.missionNote).toContain("follow posted closures");
     window.location.hash = `#adventure/${harpers.slug}`;
     renderApp();
 
     expect(
-      await screen.findByRole("heading", { name: "Harpers Ferry · Visitor Center to Lower Town" }),
+      await screen.findByRole("heading", { name: "Harpers Ferry · Virginius Island & Lower Town" }),
     ).toBeVisible();
     expect(screen.queryByText("Wednesday, December 23, 2026")).toBeNull();
     expect(screen.queryByText("9:00 AM–noon")).toBeNull();
-    expect(screen.getByRole("link", { name: "AllTrails Optional 4.2-mile loop" })).toHaveAttribute(
-      "href",
-      harpers.allTrails!.url,
-    );
+    expect(screen.queryByText(/0 of 5 complete/)).toBeNull();
+    expect(
+      screen
+        .getAllByRole("link")
+        .some((link) => link.getAttribute("href") === harpers.allTrails!.url),
+    ).toBe(true);
     const missionSection = screen
       .getByRole("heading", { name: "Trail missions" })
       .closest("section")!;
@@ -92,20 +157,36 @@ describe("challenge flow", () => {
       within(missionSection)
         .getAllByRole("listitem")
         .map((item) => item.textContent),
-    ).toEqual(harpers.missions);
-    expect(
-      screen.getByText(/Optional add-on: from The Point, walk across the Goodloe Byron Footbridge/),
-    ).toBeVisible();
-    expect(screen.getByRole("link", { name: /Official route guide and map/ })).toHaveAttribute(
+    ).toEqual(
+      harpers.missions!.map((mission, index) => `${harpers.missionTitles![index]}: ${mission}`),
+    );
+    expect(screen.getAllByText(/bridge closest to the Lower Town shuttle stop/)).toHaveLength(2);
+    expect(screen.getByRole("link", { name: /NPS.*up to 2 miles/ })).toHaveAttribute(
       "href",
       harpers.trailUrl,
+    );
+  });
+
+  it("labels the Cunningham Falls route guide as Maryland DNR", async () => {
+    window.location.hash = "#adventure/cunningham-falls";
+    renderApp();
+    const routeGuide = await screen.findByRole("link", {
+      name: /^Maryland DNR/,
+    });
+    expect(routeGuide).toHaveAttribute(
+      "href",
+      "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
     );
   });
 
   it("keeps each calendar hike paired with its route link and location", () => {
     const byId = (id: number) => hikes.find((hike) => hike.id === id)!;
     expect(
-      hikes.map(({ id, routeSources }) => [id, routeSources?.nps.url, routeSources?.allTrails.url]),
+      hikes.map(({ id, routeSources }) => [
+        id,
+        routeSources?.nps.url,
+        routeSources?.allTrails?.url,
+      ]),
     ).toEqual([
       [
         3,
@@ -114,18 +195,18 @@ describe("challenge flow", () => {
       ],
       [
         2,
-        "https://www.nps.gov/mono/planyourvisit/brooks-hill-loop-trail.htm",
+        "https://www.nps.gov/thingstodo/hikes-at-the-worthington-farm.htm",
         "https://www.alltrails.com/trail/us/maryland/brooks-hill-loop-trail",
       ],
       [
         5,
-        "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
-        "https://www.alltrails.com/trail/us/maryland/c-o-canal-towpath-trail-williamsport-to-shepherdstown",
+        "https://home.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
+        undefined,
       ],
       [
         6,
-        "https://www.nps.gov/hafe/planyourvisit/visitor-center-to-lower-town-trail.htm",
-        "https://www.alltrails.com/trail/us/west-virginia/harpers-ferry-lower-town-trail-loop",
+        "https://www.nps.gov/hafe/planyourvisit/virginius-island-trail.htm",
+        "https://www.alltrails.com/trail/us/west-virginia/virginius-island-trail",
       ],
       [
         4,
@@ -138,7 +219,7 @@ describe("challenge flow", () => {
         "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
       ],
     ]);
-    expect(byId(3).allTrails).toBeUndefined();
+    expect(byId(3).allTrails).toMatchObject({ id: 10831659, rating: 4.6 });
     expect(byId(2).allTrails?.url).toBe(
       "https://www.alltrails.com/trail/us/maryland/brooks-hill-loop-trail",
     );
@@ -147,7 +228,7 @@ describe("challenge flow", () => {
       "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
     );
     expect(byId(4).allTrails?.label).toBe(
-      "Longer option · 2-mile loop including Burnside Bridge (AllTrails)",
+      "Snavely Ford and Burnside Bridge · 2.0 mi · 4.7/5 (AllTrails)",
     );
     expect(byId(7)).toMatchObject({
       slug: "cunningham-falls",
@@ -159,53 +240,72 @@ describe("challenge flow", () => {
     expect(byId(7).allTrails?.url).toBe(
       "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
     );
+    expect(byId(7).allTrails).toMatchObject({ id: 11505899, rating: 4.6 });
     expect(byId(7)).not.toHaveProperty("eventDate");
     expect(byId(7)).not.toHaveProperty("eventTime");
     expect(byId(7).routeNotes).not.toContain("Planned itinerary");
-    expect(challenge.targetMiles).toBe(10.43);
+    expect(challenge.targetMiles).toBe(8.3);
+    expect(challenge.targetElevationGainFeet).toBe(617);
     expect(byId(6)).toMatchObject({
-      trailUrl:
-        "https://www.nps.gov/hafe/planyourvisit/upload/Visitor-Center-to-Lower-Town-trail-map.pdf",
+      trailUrl: "https://www.nps.gov/hafe/planyourvisit/virginius-island-trail.htm",
       trailhead: { coordinates: { latitude: 39.316667, longitude: -77.756389 } },
-      distanceMiles: 1.6,
-      distanceLabel: "1.6 miles one way (NPS)",
-      elevationGainLabel: "About 150 ft downhill",
+      distanceMiles: 1,
+      distanceLabel: "1.0 mi loop (AllTrails)",
+      elevationGainFeet: 19,
+      routeType: "loop",
+      allTrailsTimeLabel: "18 min avg",
       durationLabel: "30–60 min hiking, plus time to explore Lower Town",
     });
     expect(byId(3)).toMatchObject({
-      distanceMiles: 2.43,
-      elevationGainFeet: 310,
-      statsNote: expect.stringContaining("AllTrails stats were not rechecked"),
+      distanceMiles: 0.6,
+      completedDistanceMiles: 2.43,
+      elevationGainFeet: 55,
+      difficulty: "easy",
+      routeType: "out_and_back",
+      allTrailsTimeLabel: "14 min avg",
+      statsNote: expect.stringContaining("Actual saved journal mileage"),
     });
     expect(byId(2)).toMatchObject({
-      difficulty: "moderate",
-      distanceMiles: 1.9,
-      distanceLabel: "1.9 miles (NPS)",
-      statsSource: "nps",
-      allTrailsTimeLabel: "30–60 min",
+      difficulty: "easy",
+      distanceMiles: 2,
+      distanceLabel: "2.0 miles (AllTrails; NPS lists 1.9)",
+      elevationGainFeet: 242,
+      statsSource: "alltrails",
+      allTrailsTimeLabel: "49 min avg",
     });
     expect(byId(5)).toMatchObject({
       distanceMiles: 1.5,
-      distanceLabel: "1.5 miles (NPS walking tour)",
-      elevationGainLabel: "Not published by NPS",
+      distanceLabel: "1.5 mi round trip (NPS)",
+      elevationGainLabel: "Not published",
       statsSource: "nps",
+      durationLabel: "90–120 min walking and exploring",
     });
     expect(byId(4)).toMatchObject({
-      distanceMiles: 1.8,
-      elevationGainLabel: "Not published by NPS",
+      distanceMiles: 2,
+      elevationGainFeet: 137,
       routeType: "loop",
       durationLabel: "2 hr 5 min",
-      statsSource: "nps",
+      statsSource: "alltrails",
     });
     expect(byId(5).trailUrl).toBe(
-      "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
+      "https://home.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
     );
     expect(byId(4).trailUrl).toBe("https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm");
   });
 
   it("renders trail tags, landmark stories, expandable history, and five ordered missions", async () => {
-    expect(hikes.reduce((sum, hike) => sum + hike.distanceMiles, 0)).toBe(10.43);
+    expect(hikes.reduce((sum, hike) => sum + hike.distanceMiles, 0)).toBeCloseTo(8.3, 5);
+    expect(challenge.targetElevationGainFeet).toBe(617);
     expect(hikes.map((hike) => hike.missions?.length)).toEqual([5, 5, 5, 5, 5, 5]);
+    for (const hike of hikes) {
+      if (hike.id === 6 || hike.id === 7) {
+        expect(hike.badge.unlockedImage).toBe(`${hike.slug}-color.webp`);
+        expect(hike.badge.lockedImage).toBe(`${hike.slug}-grayscale.webp`);
+      } else {
+        expect(hike.badge.unlockedImage).toBe(`${hike.slug}.webp`);
+        expect(hike.badge.lockedImage).toBe(`${hike.slug}-locked.webp`);
+      }
+    }
 
     for (const hike of hikes) {
       window.location.hash = `#adventure/${hike.slug}`;
@@ -223,6 +323,11 @@ describe("challenge flow", () => {
       fireEvent.click(screen.getByText("More history"));
       expect(history).toHaveTextContent(`One more thing: ${hike.story!.oneMoreThing}`);
       for (const source of [...hike.story!.sources, ...hike.story!.moreHistorySources]) {
+        if (
+          source.url === hike.routeSources?.nps.url ||
+          source.url === hike.routeSources?.allTrails?.url
+        )
+          continue;
         const sourceLink = screen
           .getAllByRole("link")
           .find((link) => link.getAttribute("href") === source.url);
@@ -253,6 +358,16 @@ describe("challenge flow", () => {
       updatedAt: new Date().toISOString(),
     };
     expect(missionChecksFor(harpers, saved)).toEqual([false, true, false, false, false]);
+    expect(
+      missionChecksFor(
+        hikes.find((hike) => hike.id === 3)!,
+        {
+          ...saved,
+          hikeId: 3,
+          missionsCompleted: [true, true, false, true, true],
+        },
+      ),
+    ).toEqual([true, true, false, true, true]);
     expect(missionChecksFor(harpers, { ...saved, missionProgressVersion: 2 })).toEqual([
       false,
       true,
@@ -538,7 +653,7 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
   } else {
     expect(screen.queryByRole("link", { name: "Current fee details" })).toBeNull();
   }
-  expect(screen.getByRole("navigation", { name: "Trail navigation links" })).toBeVisible();
+  expect(screen.getByRole("navigation", { name: "Route information links" })).toBeVisible();
   if (hike.secondaryWayfindingLink) {
     expect(screen.getByRole("link", { name: "Visitor center details" })).toHaveAttribute(
       "href",
@@ -561,18 +676,23 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
   expect(
     screen.getByText(hike.distanceLabel ?? `${hike.distanceMiles.toFixed(2)} miles`),
   ).toBeVisible();
-  const npsSource = screen.getByRole("link", { name: /^NPS/ });
-  expect(npsSource).toHaveAttribute("href", hike.routeSources!.nps.url);
-  if (hike.routeGeometryVerified === false && hike.trailUrl === hike.routeSources?.nps.url) {
-    expect(npsSource).toHaveTextContent("Official route guide and map");
+  const officialSourceLabel = hike.routeSources!.nps.label ?? "NPS";
+  const officialSource = screen.queryByRole("link", {
+    name: new RegExp(`^${officialSourceLabel}`),
+  });
+  expect(officialSource).toHaveAttribute("href", hike.routeSources!.nps.url);
+  expect(officialSource).toHaveTextContent(hike.routeSources!.nps.description);
+  const allTrailsSources = screen.queryAllByRole("link", { name: /^AllTrails/ });
+  if (hike.routeSources?.allTrails) {
+    expect(allTrailsSources).toHaveLength(1);
+    expect(allTrailsSources[0]).toHaveAttribute("href", hike.routeSources.allTrails.url);
+    expect(allTrailsSources[0]).toHaveTextContent(hike.routeSources.allTrails.description);
   } else {
-    expect(npsSource).toHaveTextContent(hike.routeSources!.nps.description);
+    expect(allTrailsSources).toHaveLength(0);
   }
-  const allTrailsSources = screen.getAllByRole("link", { name: /^AllTrails/ });
-  expect(allTrailsSources).toHaveLength(1);
-  expect(allTrailsSources[0]).toHaveAttribute("href", hike.routeSources!.allTrails.url);
-  expect(allTrailsSources[0]).toHaveTextContent(hike.routeSources!.allTrails.description);
-  for (const url of [hike.routeSources!.nps.url, hike.routeSources!.allTrails.url]) {
+  for (const url of [hike.routeSources!.nps.url, hike.routeSources?.allTrails?.url].filter(
+    (value): value is string => Boolean(value),
+  )) {
     const matches = screen.getAllByRole("link").filter((link) => link.getAttribute("href") === url);
     expect(matches, `${hike.name} should render one link for ${url}`).toHaveLength(1);
   }
@@ -582,11 +702,11 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
     ).toBe(true);
   }
 
-  const routeGuide = screen.queryByRole("link", { name: /Official route guide and map/ });
-  if (hike.routeGeometryVerified === false) {
-    expect(routeGuide).toHaveAttribute("href", hike.trailUrl);
-  }
-  if (hike.allTrails && hike.allTrails.url !== hike.routeSources?.allTrails.url) {
+  if (
+    hike.allTrails &&
+    hike.routeSources?.allTrails &&
+    hike.allTrails.url !== hike.routeSources.allTrails.url
+  ) {
     const link = screen.getByRole("link", { name: hike.allTrails.label ?? "Open in AllTrails" });
     expect(link).toHaveAttribute("href", hike.allTrails.url);
     expect(link).toHaveAttribute("target", "_blank");
@@ -595,25 +715,17 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
     expect(screen.queryByRole("link", { name: "Open in AllTrails" })).toBeNull();
   }
   if (hike.routeGeometryVerified === false) {
-    expect(screen.getByRole("heading", { name: "Official route guide and map" })).toBeVisible();
-    if (hike.trailUrl === hike.routeSources?.nps.url) {
-      expect(
-        screen.getAllByRole("link").some((link) => link.getAttribute("href") === hike.trailUrl),
-      ).toBe(true);
-    } else {
-      expect(screen.getByRole("link", { name: /Official route guide and map/ })).toHaveAttribute(
-        "href",
-        hike.trailUrl,
-      );
-    }
+    expect(
+      screen.getByRole("heading", { name: "Route maps and official park guide" }),
+    ).toBeVisible();
   } else if (hike.allTrails) {
     expect(
-      screen.getByText(
-        "Open the AllTrails listing above for its route map; use the official route guide for the planned hike.",
-      ),
+      screen.getByText("Open the published AllTrails route for its map and navigation details."),
     ).toBeVisible();
   } else {
-    expect(screen.getByText("Open in AllTrails to explore the route map.")).toBeVisible();
+    expect(
+      screen.getByText("Use the official park route guide for trail access and navigation."),
+    ).toBeVisible();
   }
 });
 
@@ -636,9 +748,7 @@ it("keeps an ordinary route URL out of the embed frame", () => {
   render(<AllTrailsMap hike={{ ...hike, allTrails: { url: routeUrl, embedUrl: routeUrl } }} />);
   expect(screen.queryByRole("button", { name: "Load AllTrails map" })).toBeNull();
   expect(
-    screen.getByText(
-      "Open the AllTrails listing above for its route map; use the official route guide for the planned hike.",
-    ),
+    screen.getByText("Open the published AllTrails route for its map and navigation details."),
   ).toBeVisible();
 });
 
@@ -678,11 +788,11 @@ it("lists five missions for each hike while keeping legacy checks aligned", asyn
     "At Lock 44, point to the higher and lower ends. How would a boat get from one to the other?",
   ]);
   expect(hikes.find((hike) => hike.id === 6)?.missions).toEqual([
-    "Find the stone staircase down the ravine.",
-    "Spot the pulp mill ruins and look for what remains of the old canal.",
-    "Find John Brown’s Fort and the stone marker where it originally stood.",
-    "At The Point, spot where the Shenandoah meets the Potomac.",
-    "Find the Lower Town Bookshop and stamp your passport.",
+    "Find the ruins of a historic mill and imagine what it looked like when operating.",
+    "Find a historic water channel or millrace and explain how flowing water could power machinery.",
+    "Locate John Brown’s Fort and the marker identifying its original location.",
+    "At The Point, find where the Potomac and Shenandoah rivers come together.",
+    "Visit the Lower Town Bookshop and collect a passport stamp.",
   ]);
   expect(hikes.find((hike) => hike.id === 4)?.missions).toEqual([
     "Follow Antietam Creek until you can see it bend.",
@@ -692,11 +802,11 @@ it("lists five missions for each hike while keeping legacy checks aligned", asyn
     "Look up at the steep bank across the creek. What could someone up there see that someone on the bridge couldn’t?",
   ]);
   expect(hikes.find((hike) => hike.id === 7)?.missions).toEqual([
-    "Find a red trail blaze and explain how trail markings help hikers find their way.",
+    "Spot a red trail blaze from the trail and explain how blazes help hikers stay on the route.",
     "Find three signs of winter in the forest, such as bare branches, frost, animal tracks or ice.",
-    "Observe Cunningham Falls from the designated viewing area and count the visible levels of cascading water.",
-    "Find a large boulder and look for cracks, layers or other clues showing how nature changes rocks over time.",
-    "Sign in for the First Day Hike, collect the official commemorative sticker and share your favorite adventure from the Six Hikes of Christmas.",
+    "From the designated viewing area, count the visible cascades. If winter flow is low, count the rock ledges water flows over.",
+    "Without leaving the trail, spot a boulder or exposed rock and look for cracks, layers or other clues to how it changes over time.",
+    "Sign the First Day Hike binder at the Falls Trailhead, collect the official 2027 sticker and share your favorite Six Hikes of Christmas memory.",
   ]);
   expect(loadRecords().records).toEqual([]);
 });
@@ -730,9 +840,7 @@ it("loads a previously saved Blue Blazes entry and its two mission checks", () =
 
   expect(loadRecords().records).toEqual([savedEntry]);
 
-  expect(
-    screen.getByRole("heading", { name: "Blue Blazes Whiskey Still & Park Headquarters" }),
-  ).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Blue Blazes Whiskey Still" })).toBeVisible();
   expect(
     screen.getByRole("checkbox", { name: "Trail mission · Find the old still." }),
   ).toBeChecked();
