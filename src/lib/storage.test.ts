@@ -11,7 +11,7 @@ import {
 import type { AdventureRecord } from "../types";
 
 const record: AdventureRecord = {
-  hikeId: 1,
+  hikeId: 3,
   completed: true,
   completedDate: "2026-12-01",
   actualDistanceMiles: 2.2,
@@ -46,6 +46,19 @@ describe("local adventure storage", () => {
     const result = loadRecords();
     expect(result.records).toEqual([]);
     expect(result.warning).toBeTruthy();
+  });
+
+  it("drops the retired sixth hike while preserving other saved progress", () => {
+    const preserved = { ...record, hikeId: 2 };
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        schemaVersion: 1,
+        challengeYear: 2026,
+        records: [record, preserved, { ...record, hikeId: 1 }],
+      }),
+    );
+    expect(loadRecords().records).toEqual([record, preserved]);
   });
 });
 

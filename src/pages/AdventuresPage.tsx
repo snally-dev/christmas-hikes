@@ -144,6 +144,7 @@ export function AdventuresPage() {
                   )}
                 </span>
                 <h3>{hike.name}</h3>
+                {hike.subtitle && <p>{hike.subtitle}</p>}
                 <p>{hike.park}</p>
                 {hike.trailTags && (
                   <div className="trail-tags" aria-label="Trail tags">

@@ -106,7 +106,12 @@ export function loadRecords(edition = challenge): { records: AdventureRecord[]; 
   try {
     const raw = localStorage.getItem(storageKey(edition.year));
     if (!raw) return { records: [] };
-    return { records: parseBackup(JSON.parse(raw), edition).records };
+    const parsed: unknown = JSON.parse(raw);
+    if (edition.year === 2026 && isObject(parsed) && Array.isArray(parsed.records)) {
+      // Hike ID 1 was the retired sixth adventure; the replacement uses ID 7.
+      parsed.records = parsed.records.filter((record) => !isObject(record) || record.hikeId !== 1);
+    }
+    return { records: parseBackup(parsed, edition).records };
   } catch {
     return {
       records: [],

@@ -14,6 +14,15 @@
       "parkCode": "cato",
       "parkUrl": "https://www.nps.gov/cato/index.htm",
       "address": "14707 Park Central Road, Thurmont, MD 21788, USA",
+      "drivingDestination": "14707 Park Central Road, Thurmont, MD 21788",
+      "arrivalNote": "Park in the gravel lot across Park Central Road from the Visitor Center. Begin the Blue Blazes trail from this lot, then continue on the planned headquarters leg.",
+      "feeNote": "No entrance fee is required at Catoctin Mountain Park.",
+      "feeUrl": "https://www.nps.gov/cato/planyourvisit/fees.htm",
+      "secondaryWayfindingLink": {
+        "label": "Catoctin Visitor Center · stamp stop",
+        "url": "https://www.nps.gov/cato/planyourvisit/visitorcenter.htm",
+        "detail": "Across the road from the parking lot; ask about stamp availability."
+      },
       "trailhead": {
         "name": "Gravel parking lot across from Catoctin Visitor Center",
         "coordinates": {
@@ -107,20 +116,6 @@
           "description": "Blue Blazes Whiskey Still Trail · 0.6-mile still spur"
         }
       },
-      "badge": {
-        "name": "Moonshine Detective",
-        "unlockedImage": "badges/03-blue-blazes.webp",
-        "lockedImage": "badges/03-blue-blazes-locked.webp"
-      },
-      "arrivalNote": "Park in the gravel lot across Park Central Road from the Visitor Center. Begin the Blue Blazes trail from this lot, then continue on the planned headquarters leg.",
-      "feeNote": "No entrance fee is required at Catoctin Mountain Park.",
-      "feeUrl": "https://www.nps.gov/cato/planyourvisit/fees.htm",
-      "drivingDestination": "14707 Park Central Road, Thurmont, MD 21788",
-      "secondaryWayfindingLink": {
-        "label": "Catoctin Visitor Center · stamp stop",
-        "url": "https://www.nps.gov/cato/planyourvisit/visitorcenter.htm",
-        "detail": "Across the road from the parking lot; ask about stamp availability."
-      },
       "trailName": "Blue Blazes Whiskey Still Trail, followed by our local Visitor Center to Park Headquarters leg.",
       "trailTags": ["Blue Blazes Whiskey Still Trail · Park Headquarters leg"],
       "story": {
@@ -140,6 +135,11 @@
             "url": "https://www.nps.gov/cato/learn/historyculture/blue-blazes-whiskey-still-exhibit.htm"
           }
         ]
+      },
+      "badge": {
+        "name": "Moonshine Detective",
+        "unlockedImage": "badges/03-blue-blazes.webp",
+        "lockedImage": "badges/03-blue-blazes-locked.webp"
       }
     },
     {
@@ -150,8 +150,17 @@
       "parkCode": "mono",
       "parkUrl": "https://www.nps.gov/mono/index.htm",
       "address": "Approximately 4280 Baker Valley Road, Frederick, MD 21704, USA",
+      "drivingDestination": "39.361905,-77.400532",
+      "arrivalNote": "From Baker Valley Road, follow the Worthington Farm entrance lane to Worthington House and park in the gravel and dirt lot (Tour Stop 2). This is separate from the Visitor Center at 5201 Urbana Pike, the stamp stop.",
+      "feeNote": "Monocacy National Battlefield has no entrance fee.",
+      "feeUrl": "https://www.nps.gov/mono/planyourvisit/fees.htm",
+      "secondaryWayfindingLink": {
+        "label": "Monocacy Visitor Center · stamp stop",
+        "url": "https://www.nps.gov/mono/planyourvisit/visitorcenters.htm",
+        "detail": "5201 Urbana Pike, Frederick, MD 21704; this is a separate destination from Worthington Farm."
+      },
       "trailhead": {
-        "name": "Worthington Farm parking near the historic house",
+        "name": "Worthington Farm Tour Stop 2 parking near Worthington House",
         "coordinates": {
           "latitude": 39.361905,
           "longitude": -77.400532
@@ -245,20 +254,6 @@
           "description": "Brooks Hill Loop Trail · 2.0 miles (AllTrails)"
         }
       },
-      "badge": {
-        "name": "Monocacy Defender",
-        "unlockedImage": "badges/02-brooks-hill.webp",
-        "lockedImage": "badges/02-brooks-hill-locked.webp"
-      },
-      "arrivalNote": "From Baker Valley Road, follow the Worthington Farm entrance lane to Worthington House and park in the gravel and dirt lot (Tour Stop 2). This is separate from the Visitor Center at 5201 Urbana Pike, the stamp stop.",
-      "feeNote": "Monocacy National Battlefield has no entrance fee.",
-      "feeUrl": "https://www.nps.gov/mono/planyourvisit/fees.htm",
-      "drivingDestination": "39.361905,-77.400532",
-      "secondaryWayfindingLink": {
-        "label": "Monocacy Visitor Center · stamp stop",
-        "url": "https://www.nps.gov/mono/planyourvisit/visitorcenters.htm",
-        "detail": "5201 Urbana Pike, Frederick, MD 21704; this is a separate destination from Worthington Farm."
-      },
       "trailName": "Blue-blazed Brooks Hill Loop at Worthington Farm.",
       "trailTags": ["Brooks Hill Loop"],
       "story": {
@@ -278,6 +273,11 @@
             "url": "https://www.nps.gov/articles/000/mono-osage-orange-plant-story.htm"
           }
         ]
+      },
+      "badge": {
+        "name": "Monocacy Defender",
+        "unlockedImage": "badges/02-brooks-hill.webp",
+        "lockedImage": "badges/02-brooks-hill-locked.webp"
       }
     },
     {
@@ -288,6 +288,21 @@
       "parkCode": "choh",
       "parkUrl": "https://www.nps.gov/choh/index.htm",
       "address": "205 W Potomac Street, Williamsport, MD 21795, USA",
+      "drivingDestination": "Cushwa Basin, 205 W Potomac Street, Williamsport, MD 21795",
+      "arrivalNote": "Start at Cushwa Basin beside Cushwa Warehouse. The lift-bridge stairs are steep. Alternate approach: take the gravel rail trail about half a mile downstream to the Lock 44 crossing.",
+      "feeNote": "Cushwa Basin is in the C&O Canal area that is free to visit; the fee area is Great Falls in Potomac.",
+      "feeUrl": "https://www.nps.gov/choh/planyourvisit/fees.htm",
+      "secondaryWayfindingLink": {
+        "label": "Trolley Barn Visitor Center · passport stamps",
+        "url": "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm",
+        "detail": "Beside Cushwa Warehouse at the basin."
+      },
+      "alternateParking": {
+        "name": "Shorter Lock 44 parking option",
+        "destination": "Lock 44 parking, end of Main Street, Williamsport, MD 21795",
+        "detail": "NPS identifies a public lot at Lock 44. This is a separate start from the planned 1.5-mile Cushwa Basin round trip; lot space is limited.",
+        "sourceUrl": "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm"
+      },
       "trailhead": {
         "name": "Cushwa Basin parking area",
         "coordinates": {
@@ -383,26 +398,6 @@
           "description": "Longer towpath map · Williamsport to Shepherdstown"
         }
       },
-      "badge": {
-        "name": "Christmas Canawler",
-        "unlockedImage": "badges/05-williamsport-lock-44.webp",
-        "lockedImage": "badges/05-williamsport-lock-44-locked.webp"
-      },
-      "arrivalNote": "Start at Cushwa Basin beside Cushwa Warehouse. The lift-bridge stairs are steep. Alternate approach: take the gravel rail trail about half a mile downstream to the Lock 44 crossing.",
-      "feeNote": "Cushwa Basin is in the C&O Canal area that is free to visit; the fee area is Great Falls in Potomac.",
-      "feeUrl": "https://www.nps.gov/choh/planyourvisit/fees.htm",
-      "drivingDestination": "Cushwa Basin, 205 W Potomac Street, Williamsport, MD 21795",
-      "secondaryWayfindingLink": {
-        "label": "Trolley Barn Visitor Center · passport stamps",
-        "url": "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm",
-        "detail": "Beside Cushwa Warehouse at the basin."
-      },
-      "alternateParking": {
-        "name": "Shorter Lock 44 parking option",
-        "destination": "Lock 44 parking, end of Main Street, Williamsport, MD 21795",
-        "detail": "NPS identifies a public lot at Lock 44. This is a separate start from the planned 1.5-mile Cushwa Basin round trip; lot space is limited.",
-        "sourceUrl": "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm"
-      },
       "trailName": "C&O Canal towpath from Cushwa Basin to Lock 44 and back. The gravel rail trail is an alternate approach to the crossing at Lock 44.",
       "trailTags": ["C&O Canal towpath"],
       "story": {
@@ -426,6 +421,11 @@
             "url": "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm"
           }
         ]
+      },
+      "badge": {
+        "name": "Christmas Canawler",
+        "unlockedImage": "badges/05-williamsport-lock-44.webp",
+        "lockedImage": "badges/05-williamsport-lock-44-locked.webp"
       }
     },
     {
@@ -436,6 +436,10 @@
       "parkCode": "hafe",
       "parkUrl": "https://www.nps.gov/hafe/index.htm",
       "address": "171 Shoreline Drive, Harpers Ferry, WV 25425",
+      "drivingDestination": "171 Shoreline Drive, Harpers Ferry, WV 25425",
+      "arrivalNote": "Use the main Visitor Center lot beside the shuttle stop; start at the tree line behind it, south of the Visitor Center. From Lower Town, take the park shuttle back to this lot.",
+      "feeNote": "Park admission is $20 per private vehicle, $15 per motorcycle, or $10 per person arriving on foot or bicycle. The pass is valid for three days and includes the shuttle.",
+      "feeUrl": "https://www.nps.gov/hafe/planyourvisit/parking.htm",
       "trailhead": {
         "name": "Harpers Ferry National Historical Park Visitor Center main parking lot",
         "coordinates": {
@@ -530,15 +534,6 @@
           "description": "Optional 4.2-mile loop"
         }
       },
-      "badge": {
-        "name": "Harpers Ferry Scout",
-        "unlockedImage": "badges/06-murphy-chambers-farm.webp",
-        "lockedImage": "badges/06-murphy-chambers-farm-locked.webp"
-      },
-      "arrivalNote": "Use the main Visitor Center lot beside the shuttle stop; start at the tree line behind it, south of the Visitor Center. From Lower Town, take the park shuttle back to this lot.",
-      "feeNote": "Park admission is $20 per private vehicle, $15 per motorcycle, or $10 per person arriving on foot or bicycle. The pass is valid for three days and includes the shuttle.",
-      "feeUrl": "https://www.nps.gov/hafe/planyourvisit/parking.htm",
-      "drivingDestination": "171 Shoreline Drive, Harpers Ferry, WV 25425",
       "trailName": "NPS Visitor Center to Lower Town Trail, connecting to the Appalachian Trail near Lower Town. Optional: the Byron Footbridge crossing follows the Appalachian Trail over the Potomac and connects to the C&O Canal towpath in Maryland.",
       "trailTags": [
         "Visitor Center to Lower Town Trail · Appalachian Trail (optional bridge crossing)"
@@ -569,7 +564,12 @@
           }
         ]
       },
-      "missionNote": "Lower Town stops can be visited in any order. None of these missions requires the optional footbridge crossing."
+      "missionNote": "Lower Town stops can be visited in any order. None of these missions requires the optional footbridge crossing.",
+      "badge": {
+        "name": "Harpers Ferry Scout",
+        "unlockedImage": "badges/06-murphy-chambers-farm.webp",
+        "lockedImage": "badges/06-murphy-chambers-farm-locked.webp"
+      }
     },
     {
       "id": 4,
@@ -579,6 +579,15 @@
       "parkCode": "anti",
       "parkUrl": "https://www.nps.gov/anti/index.htm",
       "address": "Burnside Bridge parking, Auto Tour Stop 8, Sharpsburg, MD 21782, USA",
+      "drivingDestination": "39.449723,-77.732468",
+      "arrivalNote": "Drive to the designated Burnside Bridge parking area at Auto Tour Stop 8. The trail and bridge visit share this parking area; the historic ford itself is private, so use the public marker.",
+      "feeNote": "Admission is $20 per private vehicle or $10 per person age 16 and older. NPS collects fees at the Visitor Center; allow for that separate stop before continuing to Auto Tour Stop 8.",
+      "feeUrl": "https://www.nps.gov/anti/planyourvisit/fees.htm",
+      "secondaryWayfindingLink": {
+        "label": "Antietam Visitor Center · park pass and passport stamp",
+        "url": "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm",
+        "detail": "5831 Dunker Church Road, Sharpsburg, MD 21782. Pay the park entrance fee here before driving to Auto Tour Stop 8."
+      },
       "trailhead": {
         "name": "Burnside Bridge parking area (Auto Tour Stop 8)",
         "coordinates": {
@@ -681,20 +690,6 @@
           "description": "2.0-mile combined loop"
         }
       },
-      "badge": {
-        "name": "Antietam Explorer",
-        "unlockedImage": "badges/04-burnside-bridge.webp",
-        "lockedImage": "badges/04-burnside-bridge-locked.webp"
-      },
-      "arrivalNote": "Drive to the designated Burnside Bridge parking area at Auto Tour Stop 8. The trail and bridge visit share this parking area; the historic ford itself is private, so use the public marker.",
-      "feeNote": "Admission is $20 per private vehicle or $10 per person age 16 and older. NPS collects fees at the Visitor Center; allow for that separate stop before continuing to Auto Tour Stop 8.",
-      "feeUrl": "https://www.nps.gov/anti/planyourvisit/fees.htm",
-      "drivingDestination": "39.449723,-77.732468",
-      "secondaryWayfindingLink": {
-        "label": "Antietam Visitor Center · park pass and passport stamp",
-        "url": "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm",
-        "detail": "5831 Dunker Church Road, Sharpsburg, MD 21782. Pay the park entrance fee here before driving to Auto Tour Stop 8."
-      },
       "trailName": "NPS Snavely Ford Trail loop from Auto Tour Stop 8, followed by a separate walk from the same lot to Burnside Bridge.",
       "trailTags": ["Snavely Ford Trail · Burnside Bridge walk"],
       "story": {
@@ -726,130 +721,147 @@
             "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm"
           }
         ]
+      },
+      "badge": {
+        "name": "Antietam Explorer",
+        "unlockedImage": "badges/04-burnside-bridge.webp",
+        "lockedImage": "badges/04-burnside-bridge-locked.webp"
       }
     },
     {
-      "id": 1,
-      "slug": "weverton-cliffs",
-      "name": "Weverton Cliffs · Appalachian Trail",
-      "park": "Appalachian National Scenic Trail",
-      "parkCode": "appa",
-      "parkUrl": "https://www.nps.gov/appa/index.htm",
-      "address": "Weverton Cliff Road, Knoxville, MD 21758, USA",
+      "id": 7,
+      "scheduleNumber": 6,
+      "slug": "cunningham-falls",
+      "name": "Cunningham Falls",
+      "subtitle": "First Day Hike & Open House",
+      "park": "Cunningham Falls State Park",
+      "parkCode": "cunn",
+      "parkUrl": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx",
+      "address": "14274 William Houck Drive, Thurmont, MD 21788",
+      "drivingDestination": "14274 William Houck Drive, Thurmont, MD 21788",
+      "arrivalNote": "Park in the designated day-use parking near the Lower Trail in the William Houck Area. Follow park signs to South Beach for the Open House. This is separate from the Manor Area near Catoctin Furnace.",
+      "feeNote": "Maryland vehicles: $3; out-of-state vehicles: $5. Pay by cash or check at the entrance honor box.",
+      "feeUrl": "https://dnr.maryland.gov/publiclands/Pages/firstdayhikes.aspx",
       "trailhead": {
-        "name": "Weverton Cliffs AT parking lot",
+        "name": "William Houck Area day-use parking near Lower Trail",
         "coordinates": {
-          "latitude": 39.333196,
-          "longitude": -77.683306
+          "latitude": 39.619158,
+          "longitude": -77.466383
         },
         "coordinateAccuracy": "approximate"
       },
-      "description": "Take a self-guided First Day Hike north on the Appalachian Trail through steep switchbacks to the Weverton Cliffs overlook, then return by the same route.",
-      "distanceMiles": 2,
+      "description": "Finish the Six Hikes of Christmas in the Catoctin Mountains with a visit to Maryland’s tallest cascading waterfall. Follow the forest trail to Cunningham Falls, complete five final adventure missions and celebrate the new year at the park’s official First Day Hike Open House. This is the sixth and final adventure of the challenge.",
+      "distanceMiles": 1.2,
       "distanceEstimated": false,
-      "difficulty": "moderate",
+      "distanceLabel": "1.2 miles (AllTrails; DNR describes about 1 mile round trip)",
+      "elevationGainFeet": 164,
+      "elevationGainLabel": "164 ft gain (AllTrails)",
+      "durationMinutes": 60,
+      "durationLabel": "30–60 min hiking",
+      "allTrailsTimeLabel": "30–60 min",
+      "allTrailsRouteType": "verified",
+      "statsSource": "alltrails",
+      "difficulty": "easy",
       "routeType": "out_and_back",
       "returnsToStart": true,
-      "highlights": ["Potomac River overlook", "Rocky cliffs", "Appalachian Trail white blazes"],
-      "routeNotes": "Park in the paved lot on Weverton Cliff Road. Follow the white-blazed Appalachian Trail north through switchbacks, take the short overlook spur, then return the same way. ATC lists 2.0 miles round trip; the linked AllTrails listing is a separate track estimate. This is a self-guided First Day Hike.",
-      "trailUrl": "https://appalachiantrail.org/hikes/weverton-cliffs/",
-      "passportStamp": {
-        "name": "Appalachian Trail Conservancy Visitor Center — optional passport stamp stop",
-        "address": "799 Washington Street, Harpers Ferry, WV 25425",
-        "url": "https://appalachiantrail.org/experience/visit-us/harpers-ferry-visitor-center/"
-      },
-      "sources": [
-        "https://appalachiantrail.org/hikes/weverton-cliffs/",
-        "https://appalachiantrail.org/experience/interactive-map/",
-        "https://appalachiantrail.org/trail-updates/",
-        "https://www.alltrails.com/trail/us/maryland/weverton-cliffs--3"
+      "mission": "Find a red trail blaze and explain how trail markings help hikers find their way.",
+      "secondMission": "Find three signs of winter in the forest, such as bare branches, frost, animal tracks or ice.",
+      "missionTitles": [
+        "Follow the Red Blazes",
+        "Winter Detective",
+        "Count the Cascades",
+        "Read the Rocks",
+        "First Day Finisher"
       ],
-      "mission": "Spot a white Appalachian Trail blaze.",
-      "secondMission": "Find a switchback. Why do you think the trail zigzags here?",
-      "allTrailsRouteType": "verified",
-      "allTrails": {
-        "url": "https://www.alltrails.com/trail/us/maryland/weverton-cliffs--3",
-        "label": "AllTrails listing · alternate 1.7-mile out-and-back"
-      },
-      "elevationGainFeet": 570,
-      "elevationGainLabel": "570 ft gain (AllTrails listing)",
-      "durationMinutes": 95,
-      "allTrailsTimeLabel": "1–1½ hr",
-      "durationLabel": "1 hr 35 min",
-      "distanceLabel": "2.0 miles round trip (ATC)",
-      "scheduleNumber": 6,
       "missions": [
-        "Spot a white Appalachian Trail blaze.",
-        "Find a switchback. Why do you think the trail zigzags here?",
-        "Spot the short side trail to the overlook. Which way would a northbound A.T. hiker keep going?",
-        "If the view is clear, trace a bend in the Potomac from a safe spot.",
-        "If the view is clear, pick out a far ridge. How many layers of hills can you see behind it?"
+        "Find a red trail blaze and explain how trail markings help hikers find their way.",
+        "Find three signs of winter in the forest, such as bare branches, frost, animal tracks or ice.",
+        "Observe Cunningham Falls from the designated viewing area and count the visible levels of cascading water.",
+        "Find a large boulder and look for cracks, layers or other clues showing how nature changes rocks over time.",
+        "Sign in for the First Day Hike, collect the official commemorative sticker and share your favorite adventure from the Six Hikes of Christmas."
+      ],
+      "missionNote": "Complete every mission from designated trails and viewing areas. Do not climb rocks around the waterfall.",
+      "highlights": [
+        "Cunningham Falls, Maryland’s tallest cascading waterfall",
+        "Red-blazed Lower Trail",
+        "Catoctin Mountains forest and mountain scenery",
+        "Maryland State Parks First Day Hike"
+      ],
+      "routeNotes": "Follow the red-blazed Lower Trail from the William Houck Area toward Cunningham Falls. Look for interpretive signs, benches, forest features and rocky terrain. Enjoy the waterfall from the designated viewing area, then return along the same trail. Maryland DNR describes the Lower Trail as ½ mile each way (about 1 mile round trip); AllTrails maps a slightly longer 1.2-mile route. The yellow-blazed Cliff Trail is an optional, more strenuous alternative; avoid it if conditions are icy. The Open House is at the South Beach Concessions Building; registration is not required. Meet park staff, warm up by the fireplace and enjoy hot drinks with a suggested donation to Friends of Cunningham Falls and Gambrill State Parks. The official 2027 First Day Hike sticker is the souvenir. The hike is self-guided, not ranger-led.",
+      "trailName": "Red-blazed Cunningham Falls Lower Trail from the William Houck Area; return the same way.",
+      "trailTags": ["Lower Trail · First Day Hike"],
+      "trailUrl": "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
+      "allTrails": {
+        "url": "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
+        "label": "Cunningham Falls via Lower Trail · 1.2 miles"
+      },
+      "routeSources": {
+        "nps": {
+          "url": "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
+          "description": "Lower Trail · ½ mile each way, red blaze (Maryland DNR)",
+          "label": "Maryland DNR"
+        },
+        "allTrails": {
+          "url": "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
+          "description": "1.2 miles · 164 ft gain · Easy · 4.6/5 (AllTrails)",
+          "label": "AllTrails"
+        }
+      },
+      "difficultyNote": "AllTrails rates this route Easy. Maryland DNR describes the Lower Trail as easy to moderate.",
+      "statsNote": "AllTrails route: 1.2 miles, 164 ft gain, Easy, 4.6/5. Maryland DNR describes the Lower Trail as ½ mile each way (about 1 mile round trip); its published route measurement and the AllTrails track are distinct.",
+      "routeGeometryVerified": false,
+      "seasonalNotes": [
+        "Winter park hours are 10 AM until sunset. Limited cellular service: download maps before arriving. Verify winter restroom availability before departure. Check weather, park alerts and trail conditions. Bring warm layers, gloves, water, snacks and footwear with good traction. Stay on marked trails and designated viewing areas; do not climb the waterfall or walk on frozen water. Shorten or skip the hike if conditions are unsafe. Gift shop availability on New Year’s Day is unconfirmed; no NPS passport cancellation stamp is confirmed here. The official 2027 First Day Hike sticker is the primary collectible. Call the park at 301-271-7574 to verify winter restroom availability and current conditions."
       ],
       "resources": [
         {
-          "label": "Weverton Cliffs route and parking guide (ATC)",
-          "url": "https://appalachiantrail.org/hikes/weverton-cliffs/"
+          "label": "Cunningham Falls State Park information (Maryland DNR)",
+          "url": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx"
         },
         {
-          "label": "A.T. Visitor Center, passport stamp and hours (ATC)",
-          "url": "https://appalachiantrail.org/experience/visit-us/harpers-ferry-visitor-center/"
-        },
-        {
-          "label": "General Appalachian Trail interactive map (ATC/NPS)",
-          "url": "https://appalachiantrail.org/experience/interactive-map/"
-        },
-        {
-          "label": "A.T. trail updates and closures (ATC)",
-          "url": "https://appalachiantrail.org/trail-updates/"
+          "label": "2027 First Day Hike Open House details (Maryland DNR)",
+          "url": "https://dnr.maryland.gov/publiclands/Pages/firstdayhikes.aspx"
         }
       ],
-      "difficultyNote": "ATC describes a steep climb on switchbacks and rocky footing. The AllTrails figures belong to its separate track, not the 2.0-mile ATC route.",
-      "seasonalNotes": [
-        "The A.T. is open year-round, but the rocky, steep climb can be slippery in winter. Check ATC trail updates and use sturdy footwear."
-      ],
-      "statsSource": "atc",
-      "statsNote": "ATC is the planned route source at 2.0 miles round trip. The linked AllTrails listing reports 1.7 miles and 570 ft gain for its own track.",
-      "routeSources": {
-        "nps": {
-          "url": "https://www.nps.gov/appa/planyourvisit/maps.htm",
-          "description": "Appalachian Trail map"
-        },
-        "allTrails": {
-          "url": "https://www.alltrails.com/trail/us/maryland/weverton-cliffs--3",
-          "description": "Weverton Cliffs · 1.7 miles, 570 ft gain (AllTrails)"
-        }
+      "passportStamp": {
+        "name": "No confirmed passport cancellation stamp at this location",
+        "address": "Cunningham Falls State Park, William Houck Area, Thurmont, Maryland",
+        "url": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx",
+        "detail": "The 2027 First Day Hike sticker is the confirmed collectible."
       },
-      "badge": {
-        "name": "Appalachian Adventurer",
-        "unlockedImage": "badges/01-weverton-cliffs.webp",
-        "lockedImage": "badges/01-weverton-cliffs-locked.webp"
-      },
-      "arrivalNote": "From US 340, take MD 67 North and turn right onto Weverton Cliff Road; the paved lot is on the right shortly after. The Appalachian Trail skirts the back of the lot; follow its white blazes north.",
-      "feeNote": "The ATC guide provides no entrance-fee information for this trailhead. Check posted parking signs and use designated spaces in the paved lot.",
-      "drivingDestination": "39.333196,-77.683306",
-      "trailName": "Northbound white-blazed Appalachian Trail, then the short overlook spur; return the same way.",
-      "trailTags": ["Appalachian Trail · Weverton Cliffs overlook spur"],
       "story": {
-        "title": "The factory town Casper Wever imagined",
-        "text": "From the cliffs, look down at the Potomac and imagine choosing a place to build a factory before electric motors. Casper Wever saw a stretch of river that dropped about 15 feet past his property, enough to make water power attractive. The canal and railroad offered ways to move goods. A steel-and-file works supplied files to the Harpers Ferry armory for a time, and the community had a train station, store, hotel, and saloon. The industrial town Wever imagined never took hold.",
-        "findIt": "Trace the Potomac from a safe spot at the overlook. Ask Hazel why a drop in the river could matter to a factory owner.",
-        "oneMoreThing": "On the climb, follow the same white blazes a northbound A.T. thru-hiker follows. At the short overlook spur, point out where your walk leaves the long-distance trail. Tell the town story from the overlook without promising that individual historic structures are visible below.",
+        "title": "Maryland’s tallest cascading waterfall",
+        "text": "Cunningham Falls, historically known as McAfee Falls, is approximately 78 feet tall. Instead of plunging straight down in a single drop, the waterfall tumbles over successive rock ledges. Ask hikers why water might flow differently during winter and how flowing water gradually shapes the landscape.",
+        "findIt": "From the designated viewing area, count the visible levels of cascading water without leaving the trail or climbing on rocks.",
+        "oneMoreThing": "First Day Hikes are part of a nationwide state park tradition encouraging people to begin the new year outdoors. This adventure concludes the Christmas hiking challenge and begins another year of exploration.",
         "sources": [
           {
-            "label": "Weverton and Casper Wever (C&O Canal Trust)",
-            "url": "https://www.canaltrust.org/pyv/weverton-and-casper-wever/"
+            "label": "Cunningham Falls trail information (Maryland DNR)",
+            "url": "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx"
           }
         ],
         "moreHistorySources": [
           {
-            "label": "Weverton Cliffs route and A.T. overview (Appalachian Trail Conservancy)",
-            "url": "https://appalachiantrail.org/hikes/weverton-cliffs/"
+            "label": "Cunningham Falls State Park information (Maryland DNR)",
+            "url": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx"
+          },
+          {
+            "label": "2027 First Day Hike Open House (Maryland DNR)",
+            "url": "https://dnr.maryland.gov/publiclands/Pages/firstdayhikes.aspx"
           }
         ]
+      },
+      "parkType": "Maryland State Park",
+      "location": "Thurmont, Maryland",
+      "region": "Catoctin Mountains",
+      "badge": {
+        "name": "Cunningham Falls – First Day Hike",
+        "unlockedImage": "badges/06-cunningham-falls.webp",
+        "lockedImage": "badges/06-cunningham-falls-locked.webp"
       }
     }
   ],
   "startLabel": "First hike",
   "goal": 6,
-  "targetMiles": 11.23
+  "targetMiles": 10.43
 }

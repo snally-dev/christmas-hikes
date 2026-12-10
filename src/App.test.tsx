@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 import App from "./App";
 import { AllTrailsMap } from "./components/AllTrailsMap";
 import { RecordsProvider } from "./context/RecordsContext";
-import { hikes } from "./data/hikes";
+import { challenge, hikes } from "./data/hikes";
 import { loadRecords, saveRecords, STORAGE_KEY } from "./lib/storage";
 import { legacyMissionChecksFor, missionChecksFor, MISSION_PROGRESS_VERSION } from "./lib/missions";
 
@@ -29,14 +29,14 @@ afterEach(() => {
 
 describe("challenge flow", () => {
   it("renders every supplied adventure in dataset order", () => {
-    expect(hikes.map((hike) => hike.id)).toEqual([3, 2, 5, 6, 4, 1]);
+    expect(hikes.map((hike) => hike.id)).toEqual([3, 2, 5, 6, 4, 7]);
     expect(hikes.map((hike) => hike.trailTags)).toEqual([
       ["Blue Blazes Whiskey Still Trail · Park Headquarters leg"],
       ["Brooks Hill Loop"],
       ["C&O Canal towpath"],
       ["Visitor Center to Lower Town Trail · Appalachian Trail (optional bridge crossing)"],
       ["Snavely Ford Trail · Burnside Bridge walk"],
-      ["Appalachian Trail · Weverton Cliffs overlook spur"],
+      ["Lower Trail · First Day Hike"],
     ]);
     expect(hikes.every((hike) => hike.story?.sources.length)).toBe(true);
     renderApp();
@@ -133,9 +133,9 @@ describe("challenge flow", () => {
         "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
       ],
       [
-        1,
-        "https://www.nps.gov/appa/planyourvisit/maps.htm",
-        "https://www.alltrails.com/trail/us/maryland/weverton-cliffs--3",
+        7,
+        "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
+        "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
       ],
     ]);
     expect(byId(3).allTrails).toBeUndefined();
@@ -149,9 +149,20 @@ describe("challenge flow", () => {
     expect(byId(4).allTrails?.label).toBe(
       "Longer option · 2-mile loop including Burnside Bridge (AllTrails)",
     );
-    expect(byId(1).allTrails?.url).toBe(
-      "https://www.alltrails.com/trail/us/maryland/weverton-cliffs--3",
+    expect(byId(7)).toMatchObject({
+      slug: "cunningham-falls",
+      distanceMiles: 1.2,
+      elevationGainFeet: 164,
+      difficulty: "easy",
+      routeType: "out_and_back",
+    });
+    expect(byId(7).allTrails?.url).toBe(
+      "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
     );
+    expect(byId(7)).not.toHaveProperty("eventDate");
+    expect(byId(7)).not.toHaveProperty("eventTime");
+    expect(byId(7).routeNotes).not.toContain("Planned itinerary");
+    expect(challenge.targetMiles).toBe(10.43);
     expect(byId(6)).toMatchObject({
       trailUrl:
         "https://www.nps.gov/hafe/planyourvisit/upload/Visitor-Center-to-Lower-Town-trail-map.pdf",
@@ -190,16 +201,10 @@ describe("challenge flow", () => {
       "https://www.nps.gov/choh/learn/historyculture/williamsport-canal-walking-tour.htm",
     );
     expect(byId(4).trailUrl).toBe("https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm");
-    expect(byId(1)).toMatchObject({
-      distanceMiles: 2.0,
-      distanceLabel: "2.0 miles round trip (ATC)",
-      elevationGainFeet: 570,
-      elevationGainLabel: "570 ft gain (AllTrails listing)",
-    });
   });
 
   it("renders trail tags, landmark stories, expandable history, and five ordered missions", async () => {
-    expect(hikes.reduce((sum, hike) => sum + hike.distanceMiles, 0)).toBe(11.23);
+    expect(hikes.reduce((sum, hike) => sum + hike.distanceMiles, 0)).toBe(10.43);
     expect(hikes.map((hike) => hike.missions?.length)).toEqual([5, 5, 5, 5, 5, 5]);
 
     for (const hike of hikes) {
@@ -266,10 +271,6 @@ describe("challenge flow", () => {
     expect(
       missionChecksFor(harpers, { ...saved, missionProgressVersion: MISSION_PROGRESS_VERSION }),
     ).toEqual(oldChecks);
-    const weverton = hikes.find((hike) => hike.id === 1)!;
-    expect(
-      missionChecksFor(weverton, { ...saved, hikeId: 1, missionsCompleted: [true, true] }),
-    ).toEqual([true, false, false, false, false]);
     const williamsport = hikes.find((hike) => hike.id === 5)!;
     expect(
       missionChecksFor(williamsport, {
@@ -321,22 +322,14 @@ describe("challenge flow", () => {
         },
       ),
     ).toEqual([true, true, true, true, false]);
-    expect(
-      missionChecksFor(weverton, {
-        ...saved,
-        hikeId: 1,
-        missionProgressVersion: 3,
-        missionsCompleted: priorVersion3Checks,
-      }),
-    ).toEqual([true, true, false, true, true]);
   });
 
   it("earns the correct badge and preserves it across a remount", async () => {
-    window.location.hash = "#record/weverton-cliffs";
+    window.location.hash = "#record/cunningham-falls";
     const first = renderApp();
-    const weverton = hikes.find((hike) => hike.id === 1)!;
+    const cunninghamFalls = hikes.find((hike) => hike.id === 7)!;
     const mission = screen.getByRole("checkbox", {
-      name: `Trail mission · ${weverton.missions![0]}`,
+      name: `Trail mission · ${cunninghamFalls.missions![0]}`,
     });
     expect(screen.queryByText(/junior ranger/i)).not.toBeInTheDocument();
     expect(
@@ -344,7 +337,7 @@ describe("challenge flow", () => {
     ).not.toBeChecked();
     fireEvent.click(mission);
     const secondMission = screen.getByRole("checkbox", {
-      name: `Trail mission · ${weverton.missions![1]}`,
+      name: `Trail mission · ${cunninghamFalls.missions![1]}`,
     });
     expect(secondMission).not.toBeChecked();
     fireEvent.click(secondMission);
@@ -366,7 +359,7 @@ describe("challenge flow", () => {
     const records = loadRecords().records;
     expect(records).toHaveLength(1);
     expect(records[0]).toMatchObject({
-      hikeId: 1,
+      hikeId: 7,
       completed: true,
       actualDistanceMiles: 2,
       missionCompleted: true,
@@ -378,7 +371,7 @@ describe("challenge flow", () => {
     first.unmount();
     window.location.hash = "#adventures";
     renderApp();
-    expect(screen.getByAltText("Appalachian Adventurer badge")).toBeInTheDocument();
+    expect(screen.getByAltText("Cunningham Falls – First Day Hike badge")).toBeInTheDocument();
     expect(screen.getByLabelText("1 of 6 hikes completed")).toBeInTheDocument();
     expect(screen.getByText("2.00")).toBeInTheDocument();
   });
@@ -399,7 +392,7 @@ describe("challenge flow", () => {
     const now = new Date().toISOString();
     saveRecords([
       {
-        hikeId: 1,
+        hikeId: 7,
         completed: true,
         completedDate: "2026-12-01",
         actualDistanceMiles: 2,
@@ -415,7 +408,7 @@ describe("challenge flow", () => {
     window.location.hash = "#collection";
     renderApp();
 
-    const badge = screen.getByRole("button", { name: /Appalachian Adventurer/i });
+    const badge = screen.getByRole("button", { name: /Cunningham Falls – First Day Hike/i });
     fireEvent.click(badge);
     const close = await screen.findByRole("button", { name: "Close badge details" });
     expect(close).toHaveFocus();
@@ -488,7 +481,7 @@ it("validates a journal file and waits for confirmation before restoring", async
   const timestamp = "2026-12-12T15:00:00Z";
   const journal = [
     {
-      hikeId: 1,
+      hikeId: 3,
       completed: true,
       completedDate: "2026-12-12",
       weather: [],
@@ -698,12 +691,12 @@ it("lists five missions for each hike while keeping legacy checks aligned", asyn
     "Match the witness sycamore beside the bridge to the young tree in Gardner’s 1862 photo.",
     "Look up at the steep bank across the creek. What could someone up there see that someone on the bridge couldn’t?",
   ]);
-  expect(hikes.find((hike) => hike.id === 1)?.missions).toEqual([
-    "Spot a white Appalachian Trail blaze.",
-    "Find a switchback. Why do you think the trail zigzags here?",
-    "Spot the short side trail to the overlook. Which way would a northbound A.T. hiker keep going?",
-    "If the view is clear, trace a bend in the Potomac from a safe spot.",
-    "If the view is clear, pick out a far ridge. How many layers of hills can you see behind it?",
+  expect(hikes.find((hike) => hike.id === 7)?.missions).toEqual([
+    "Find a red trail blaze and explain how trail markings help hikers find their way.",
+    "Find three signs of winter in the forest, such as bare branches, frost, animal tracks or ice.",
+    "Observe Cunningham Falls from the designated viewing area and count the visible levels of cascading water.",
+    "Find a large boulder and look for cracks, layers or other clues showing how nature changes rocks over time.",
+    "Sign in for the First Day Hike, collect the official commemorative sticker and share your favorite adventure from the Six Hikes of Christmas.",
   ]);
   expect(loadRecords().records).toEqual([]);
 });

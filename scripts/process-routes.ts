@@ -4,7 +4,6 @@ import { SaxesParser } from "saxes";
 import edition from "../src/data/2026.json";
 
 const sources = [
-  [1, "weverton-cliffs", "Weverton_Cliffs", 1.72, 39.33292, -77.68326],
   [2, "brooks-hill", "Brooks_Hill_Loop_Trail", 1.97, 39.36188, -77.40068],
   [3, "blue-blazes", "Blue_Blazes_Whiskey_Still__Park_Headquarters", 2.43, 39.63419, -77.45083],
   [5, "williamsport-lock-44", "Cushwa_Basin_Aqueduct__Lockhouse_44", 2.14, 39.59984, -77.82654],
@@ -222,7 +221,7 @@ for (const [id, slug, source, expectedMiles, latitude, longitude] of sources) {
 }
 const total = edition.hikes.reduce((sum, hike) => sum + hike.distanceMiles, 0);
 edition.targetMiles = total;
-if (Math.abs(total - 11.23) > 0.06) console.warn("Challenge mileage differs from reference");
+if (Math.abs(total - 10.43) > 0.06) console.warn("Challenge mileage differs from reference");
 await mkdir(outputDir, { recursive: true });
 for (const [file, content] of files) await writeFile(join(outputDir, file), content);
 const { completionBadge: _, startDate: _startDate, endDate: _endDate, ...summary } = edition;

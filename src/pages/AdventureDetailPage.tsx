@@ -45,9 +45,15 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             Hike {hike.scheduleNumber ?? hike.id} of {edition.hikes.length}
           </span>
           <h1>{hike.name}</h1>
+          {hike.subtitle && <p className="adventure-subtitle">{hike.subtitle}</p>}
           <a className="park-link" href={hike.parkUrl} target="_blank" rel="noreferrer">
             {hike.park} <ExternalLink size={14} />
           </a>
+          {(hike.location || hike.region || hike.parkType) && (
+            <p className="park-meta">
+              {[hike.location, hike.region, hike.parkType].filter(Boolean).join(" · ")}
+            </p>
+          )}
           <p>{hike.description}</p>
           {hike.trailTags && (
             <div className="trail-tags detail-trail-tags" aria-label="Trail tags">
@@ -203,7 +209,13 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             const complete = completedMissions[index];
             return (
               <li key={mission}>
-                {mission}
+                {hike.missionTitles?.[index] ? (
+                  <>
+                    <strong>{hike.missionTitles[index]}:</strong> {mission}
+                  </>
+                ) : (
+                  mission
+                )}
                 {complete && (
                   <>
                     <span className="mission-check" aria-hidden="true">
@@ -386,7 +398,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <strong>NPS</strong>
+                  <strong>{hike.routeSources.nps.label ?? "NPS"}</strong>
                   <span>{hike.routeSources.nps.description}</span>
                 </a>
               )}
@@ -396,7 +408,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                <strong>AllTrails</strong>
+                <strong>{hike.routeSources.allTrails.label ?? "AllTrails"}</strong>
                 <span>{hike.routeSources.allTrails.description}</span>
               </a>
             </nav>

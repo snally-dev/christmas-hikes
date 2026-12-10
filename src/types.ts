@@ -17,7 +17,12 @@ export interface AdventureDefinition {
   scheduleNumber?: number;
   slug: string;
   name: string;
+  subtitle?: string;
+  missionTitles?: string[];
   park: string;
+  parkType?: string;
+  location?: string;
+  region?: string;
   parkCode: string;
   parkUrl: string;
   address: string;
@@ -65,8 +70,8 @@ export interface AdventureDefinition {
   trailUrl: string;
   allTrails?: { url: string; embedUrl?: string; label?: string };
   routeSources?: {
-    nps: { url: string; description: string };
-    allTrails: { url: string; description: string };
+    nps: { url: string; description: string; label?: string };
+    allTrails: { url: string; description: string; label?: string };
   };
   story?: {
     title: string;
