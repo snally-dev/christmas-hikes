@@ -28,8 +28,9 @@ export function CertificatePage() {
             />
             <h2>{edition.completionBadge.name}</h2>
             <p>
-              Celebrating an explorer who completed {edition.goal} winter adventures at{" "}
-              {edition.goal} National Park Service destinations.
+              Celebrating an explorer who completed all {edition.goal} required winter hikes in the
+              Six Hikes of Christmas challenge.
+              {master.stats.bonusAdventures ? " The bonus adventure was completed too." : ""}
             </p>
             <dl>
               <div>

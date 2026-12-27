@@ -634,180 +634,257 @@
       ]
     },
     {
-      "id": 4,
-      "slug": "burnside-bridge",
-      "name": "Antietam · Snavely Ford and Burnside Bridge",
-      "trailMap": {
-        "image": "maps/antietam-map.svg",
-        "fallbackImage": "maps/antietam-map.webp",
-        "alt": "Schematic map showing Burnside Bridge parking, the Snavely Ford loop beside Antietam Creek, Burnside Bridge, Witness Sycamore and the historic ford marker. The ford is private land. Not for navigation.",
-        "note": "For visual clarity, the bridge visit is drawn as separate access; the selected 2.0-mile AllTrails route includes Burnside Bridge. NPS’s 1.8-mile measurement is the core loop. The historic ford is private land; view its public marker only."
-      },
-      "park": "Antietam National Battlefield",
-      "parkCode": "anti",
-      "parkUrl": "https://www.nps.gov/anti/index.htm",
-      "address": "Burnside Bridge parking, Auto Tour Stop 8, Sharpsburg, MD 21782, USA",
-      "drivingDestination": "39.449723,-77.732468",
-      "arrivalNote": "Drive to the designated Burnside Bridge parking area at Auto Tour Stop 8. The trail and bridge visit share this parking area; the historic ford itself is private, so use the public marker.",
-      "feeNote": "Admission is $20 per private vehicle or $10 per person age 16 and older. NPS collects fees at the Visitor Center; allow for that separate stop before continuing to Auto Tour Stop 8.",
-      "feeUrl": "https://www.nps.gov/anti/planyourvisit/fees.htm",
+      "id": 8,
+      "scheduleNumber": 5,
+      "slug": "catoctin-furnace",
+      "name": "Catoctin Furnace · Iron Trail & Historic Village",
+      "subtitle": "Sunday, December 27, 2026 · Dad and Hazel",
+      "park": "Cunningham Falls State Park · Manor Area",
+      "parkType": "Maryland State Park",
+      "location": "Thurmont, Maryland",
+      "region": "Frederick County",
+      "parkCode": "catoctin-furnace",
+      "parkUrl": "https://dnr.maryland.gov/publiclands/pages/western/cunningham.aspx",
+      "address": "12698 Catoctin Furnace Road, Thurmont, MD 21788",
+      "drivingDestination": "12698 Catoctin Furnace Road, Thurmont, MD 21788",
+      "arrivalNote": "Use the Catoctin Furnace parking lot at 12698 Catoctin Furnace Road, in front of the furnace. This is the furnace area of Cunningham Falls State Park’s Manor Area, not the William Houck Area or Catoctin Mountain Park.",
+      "feeNote": "Cunningham Falls State Park publishes a Manor Area day-use vehicle fee. Whether it applies to the furnace parking lot is unconfirmed; check current signs or contact the park before relying on a fee estimate.",
+      "feeUrl": "https://dnr.maryland.gov/publiclands/Pages/parkinfo.aspx?parkname=Cunningham+Falls",
       "secondaryWayfindingLink": {
-        "label": "Antietam Visitor Center · park pass and passport stamp",
-        "url": "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm",
-        "detail": "5831 Dunker Church Road, Sharpsburg, MD 21782. Pay the park entrance fee here before driving to Auto Tour Stop 8."
+        "label": "Catoctin Mountain Park Visitor Center · optional driving detour",
+        "url": "https://www.nps.gov/cato/planyourvisit/visitorcenter.htm",
+        "detail": "14707 Park Central Road, several miles away. Its NPS cancellation is separate from Catoctin Furnace’s Network to Freedom virtual cancellation."
       },
       "trailhead": {
-        "name": "Burnside Bridge parking area · Auto Tour Stop 8",
+        "name": "Catoctin Furnace parking lot and furnace green",
         "coordinates": {
-          "latitude": 39.449723,
-          "longitude": -77.732468
+          "latitude": 39.581617,
+          "longitude": -77.434078
         },
-        "coordinateAccuracy": "exact"
+        "coordinateAccuracy": "approximate"
       },
-      "description": "Walk the official Snavely Ford loop, then visit Burnside Bridge and the Witness Sycamore from nearby Auto Tour Stop 8.",
-      "distanceMiles": 2,
-      "distanceEstimated": false,
-      "difficulty": "moderate",
-      "routeType": "loop",
+      "description": "A custom, family-paced walk linking the historic furnace area, African American Cemetery Interpretive Trail, Museum of the Ironworker, village features, and a portion of the Iron Trail. The route is estimated at about 2 miles; no combined route is published.",
+      "distanceMiles": 2.0,
+      "distanceEstimated": true,
+      "distanceLabel": "About 2.0 mi (custom outing estimate)",
+      "difficulty": "easy",
+      "difficultyNote": "Likely easy on the short interpretive paths, but this custom outing has no published combined rating. Unpaved surfaces may be muddy, icy, leaf-covered or uneven. The elevated US 15 pedestrian crossing includes 46 steps; the cemetery trail is unpaved and not ADA compliant.",
+      "routeType": "combined",
       "returnsToStart": true,
-      "highlights": [
-        "Burnside Bridge",
-        "Witness Sycamore",
-        "Antietam Creek",
-        "Historic ford marker",
-        "Civil War history"
-      ],
-      "routeNotes": "Use the AllTrails 2.0-mile loop that includes Snavely Ford and Burnside Bridge as the primary route. NPS lists the Snavely Ford core loop separately at 1.8 miles; it does not include the same bridge addition. Start at Burnside Bridge parking, Auto Tour Stop 8. The historic ford itself is on private property; view its public marker from the trail and remain on public paths.",
-      "trailUrl": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
-      "passportStamp": {
-        "name": "Antietam National Battlefield Visitor Center — separate stop from trailhead",
-        "address": "5831 Dunker Church Road, Sharpsburg, MD 21782",
-        "url": "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm"
-      },
-      "badge": {
-        "name": "Antietam Explorer",
-        "unlockedImage": "badges/burnside-bridge.webp",
-        "lockedImage": "badges/burnside-bridge-locked.webp"
-      },
-      "sources": [
-        "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
-        "https://www.nps.gov/anti/planyourvisit/hiking.htm",
-        "https://www.nps.gov/anti/planyourvisit/conditions.htm",
-        "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop"
-      ],
-      "mission": "Follow Antietam Creek until you can see it bend.",
-      "secondMission": "Find a trail marker on the Snavely Ford loop and use it to check your direction.",
-      "allTrailsRouteType": "verified",
-      "durationMinutes": 125,
-      "durationLabel": "2 hr 5 min",
-      "distanceLabel": "2.0 miles (AllTrails combined loop)",
-      "elevationGainFeet": 137,
-      "elevationGainLabel": "137 ft gain (AllTrails)",
-      "allTrailsTimeLabel": "43 min avg",
-      "allTrails": {
-        "url": "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
-        "label": "Snavely Ford and Burnside Bridge · 2.0 mi · 4.7/5 (AllTrails)",
-        "id": 10986842,
-        "rating": 4.7
-      },
-      "scheduleNumber": 5,
+      "routeGeometryVerified": false,
+      "allTrailsRouteType": "custom",
+      "durationMinutes": 180,
+      "durationLabel": "Flexible 11 AM–2 PM outing",
+      "mission": "Iron Detective — Find the furnace stack and investigate how it turned raw materials into iron.",
+      "secondMission": "Ruins Explorer — From the public path, locate the Ironmaster’s Mansion ruins and imagine what the building once looked like. Do not enter the ruins.",
       "missions": [
-        "Follow Antietam Creek until you can see it bend.",
-        "Find a trail marker on the Snavely Ford loop and use it to check your direction.",
-        "Count the stone arches at Burnside Bridge.",
-        "Match the witness sycamore beside the bridge to the young tree in Gardner’s 1862 photo.",
-        "Look up at the steep bank across the creek. What could someone up there see that someone on the bridge couldn’t?"
+        "Iron Detective — Find the furnace stack and investigate how it turned raw materials into iron.",
+        "Ruins Explorer — From the public path, locate the Ironmaster’s Mansion ruins and imagine what the building once looked like. Do not enter the ruins.",
+        "Bridge Builder — Find the historic iron bridge and investigate why iron was useful for building.",
+        "Hidden History — Walk the cemetery interpretive trail respectfully and learn about the lives of enslaved and free African Americans who worked at the furnace. Stay on the path; graves are not a scavenger hunt.",
+        "Museum Time Traveler — If open, find an artifact in the Museum of the Ironworker and explain what it may have been used for. If closed, use the outdoor wayside panels at the furnace green to choose an ironworking tool or material and explain its purpose."
       ],
+      "missionNote": "The cemetery is a burial place and a place of remembrance. Read the interpretation from designated public paths and overlooks; do not seek out graves or enter the cemetery.",
       "resources": [
         {
-          "label": "Gardner’s Burnside Bridge photograph (Library of Congress)",
-          "url": "https://www.loc.gov/item/2002713093/"
+          "label": "Iron Trail route and interpretation (Catoctin Furnace Historical Society)",
+          "url": "https://catoctinfurnace.org/the-iron-trail/"
         },
         {
-          "label": "Antietam hiking trails (NPS)",
-          "url": "https://www.nps.gov/anti/planyourvisit/hiking.htm"
+          "label": "African American Cemetery Interpretive Trail (Historical Society)",
+          "url": "https://catoctinfurnace.org/african-american-cemetery/"
         },
         {
-          "label": "Snavely Ford Trail and map (NPS)",
-          "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm"
+          "label": "Cunningham Falls hiking trails and published distances (Maryland DNR)",
+          "url": "https://dnr.maryland.gov/publiclands/pages/western/cunninghamfalls/hiking-cunninghamfalls.aspx"
         },
         {
-          "label": "Burnside Bridge (NPS)",
-          "url": "https://www.nps.gov/places/antietam-battlefield-burnside-bridge.htm"
+          "label": "Catoctin Furnace parking and visitor FAQ",
+          "url": "https://catoctinfurnace.org/faqs/"
         },
         {
-          "label": "Union Advance Trail to Burnside Bridge (NPS)",
-          "url": "https://www.nps.gov/anti/planyourvisit/union-advance-trail-guide.htm"
+          "label": "Museum of the Ironworker",
+          "url": "https://catoctinfurnace.org/ironworker/"
         },
         {
-          "label": "Burnside Sycamore / witness tree (NPS)",
-          "url": "https://www.nps.gov/anti/learn/nature/trees-and-shrubs.htm"
+          "label": "Catoctin Furnace virtual Network to Freedom passport cancellation (NPS)",
+          "url": "https://www.nps.gov/subjects/undergroundrailroad/virtual-passport-stamps.htm"
         },
         {
-          "label": "Antietam hours and holiday closures (NPS)",
-          "url": "https://www.nps.gov/anti/planyourvisit/hours.htm"
+          "label": "Catoctin Mountain Park Visitor Center (separate NPS cancellation)",
+          "url": "https://www.nps.gov/cato/planyourvisit/visitorcenter.htm"
         },
         {
-          "label": "Antietam fees (NPS)",
-          "url": "https://www.nps.gov/anti/planyourvisit/fees.htm"
+          "label": "Catoctin Iron Furnace history (NPS)",
+          "url": "https://home.nps.gov/cato/learn/historyculture/furnace.htm"
         },
         {
-          "label": "Antietam current conditions (NPS)",
-          "url": "https://www.nps.gov/anti/planyourvisit/conditions.htm"
+          "label": "African American workers (NPS)",
+          "url": "https://home.nps.gov/cato/learn/historyculture/africanamericans.htm"
+        },
+        {
+          "label": "Ancient DNA study of Catoctin Furnace cemetery (peer reviewed, open access)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10958645/"
+        },
+        {
+          "label": "Smithsonian summary of ancestry research",
+          "url": "https://www.si.edu/newsdesk/releases/analysis-reveals-ancestry-possible-descendants-enslaved-and-free-african-americans"
+        },
+        {
+          "label": "Catoctin Furnace Network to Freedom virtual cancellation (Historical Society)",
+          "url": "https://catoctinfurnace.org/african-american-cemetery/"
+        },
+        {
+          "label": "Catoctin Furnace bowstring bridge marker",
+          "url": "https://www.hmdb.org/m.asp?m=260301"
+        },
+        {
+          "label": "From Mules to Motors · Dinky Railroad marker",
+          "url": "https://www.hmdb.org/m.asp?m=259966"
+        },
+        {
+          "label": "Catoctin Furnace Minecraft world · Time Trekkers",
+          "url": "https://catoctinfurnace.org/kids/"
+        },
+        {
+          "label": "Optional future hike: Catoctin Furnace via Catoctin National Recreation Trails (AllTrails, 6.3 mi)",
+          "url": "https://www.alltrails.com/trail/us/maryland/catoctin-furnace-to-cunningham-falls-via-catoctin-furnace-and-catoctin-national-recreati"
         }
       ],
-      "routeGeometryVerified": false,
-      "difficultyNote": "Family planning rating: moderate. NPS describes the loop as mostly flat with one uphill climb at the end; winter footing can change the effort.",
-      "seasonalNotes": [
-        "Antietam charges a $20 vehicle pass valid for three days; the park is cashless and visitors age 15 and under are free. Check current battlefield conditions and watch for uneven or slippery ground. Stay on marked public trails."
+      "routeNotes": "Custom combined family outing; no published combined route or AllTrails route matches this approximately 2-mile plan. Maryland DNR separately describes the unblazed Catoctin Furnace Trail as ¼ mile, crossing US 15 on an elevated pedestrian bridge with 46 steps, from the lower Manor Area day-use area toward the historic village. The Catoctin Furnace Historical Society separately describes the Iron Trail as 0.4 mile with 13 interpretive waysides; its published endpoints need not match DNR’s ¼-mile description. The African American Cemetery Interpretive Trail is about ½ mile, with two viewing platforms and three benches; the source does not call it a loop. These published lengths should not be added mechanically: the paths meet around the furnace/village, and the custom outing includes return and short village walks. About 2.0 miles is a planning estimate only. The modern elevated pedestrian bridge over US 15 is distinct from the historic bowstring iron bridge over Little Hunting Creek. The 46 stair steps make the crossing unsuitable for some mobility needs; use the signed public route only and do not cross US 15 at road level. No combined elevation gain is published. Do not enter unstable ruins or restricted property.",
+      "trailName": "Custom route using the Iron Trail and African American Cemetery Interpretive Trail",
+      "trailTags": [
+        "Iron Trail",
+        "African American Cemetery Interpretive Trail",
+        "Historic village"
       ],
-      "statsSource": "alltrails",
-      "statsNote": "AllTrails combined route: 2.0 miles, 137 ft gain, Moderate, 43-minute average, 4.7/5. The NPS Snavely Ford core loop is 1.8 miles and does not include the Burnside Bridge portion. Cumulative route mileage uses the AllTrails loop.",
+      "highlights": [
+        "Historic furnace ruins and furnace stack (public exterior viewing)",
+        "Iron Trail waysides",
+        "African American Cemetery Interpretive Trail and public overlook",
+        "Historic village features and Ironmaster’s Mansion ruins (view from public paths)",
+        "Historic iron bridge over Little Hunting Creek",
+        "Museum of the Ironworker (separate indoor stop; hours vary)"
+      ],
+      "trailUrl": "https://catoctinfurnace.org/the-iron-trail/",
+      "trailMap": {
+        "image": "maps/catoctin-furnace-map.svg",
+        "fallbackImage": "maps/catoctin-furnace-map.webp",
+        "alt": "Schematic, not-to-scale map of Catoctin Furnace showing the furnace parking and trailhead, furnace green, connecting Iron Trail and African American Cemetery Interpretive Trail, public overlook, Ironmaster’s Mansion ruins, historic iron bridge and Little Hunting Creek, Museum of the Ironworker and village area. Not for navigation.",
+        "note": "Schematic, not to scale or for navigation. The historic bowstring bridge over Little Hunting Creek and the modern 46-step pedestrian bridge over US 15 are different structures. DNR’s Catoctin Furnace Trail (¼ mi) and CFHS’s Iron Trail (0.4 mi) are distinct published descriptions; cemetery trail is about ½ mi. Custom outing estimate ~2 mi."
+      },
+      "passportStamp": {
+        "name": "Catoctin Furnace Network to Freedom virtual cancellation",
+        "address": "Museum of the Ironworker, 12610 Catoctin Furnace Road, Thurmont, MD 21788",
+        "url": "https://catoctinfurnace.org/african-american-cemetery/",
+        "detail": "The Historical Society page offers the virtual Network to Freedom cancellation. Physical cancellation and walking stick medallion availability are unconfirmed; call 240-288-7396. The museum has free admission, a gift shop and public restroom; winter weekend hours are generally 10 AM–4 PM, subject to holiday/weather closures. Optional separate driving detour: Catoctin Mountain Park Visitor Center, 14707 Park Central Road, for its distinct physical NPS park cancellation. DNR lists a Manor Area vehicle entrance fee, but fee application to the furnace lot is unconfirmed."
+      },
+      "badge": {
+        "name": "Catoctin Iron Explorer",
+        "unlockedImage": "badges/catoctin-furnace.webp",
+        "lockedImage": "badges/catoctin-furnace-locked.webp"
+      },
+      "itinerary": [
+        "11:00 AM — Arrive and explore the furnace ruins from public paths.",
+        "11:15 AM — Walk the Iron Trail and African American Cemetery Interpretive Trail; adjust the order and turnaround to conditions and museum access.",
+        "12:15 PM — Explore the Museum of the Ironworker if it is open (normally winter weekends, 10 AM–4 PM; holiday/weather closures may apply).",
+        "12:45 PM — Optional driving detour to Catoctin Mountain Park Visitor Center for its separate NPS passport cancellation.",
+        "1:15 PM — Lunch in Thurmont.",
+        "2:00 PM — Finish the outing."
+      ],
+      "seasonalNotes": [
+        "Cunningham Falls Manor Area park hours are 10 AM to sunset November–March. Check current park notices, weather and trail closures. Winter surfaces can be icy or slick near water; use traction and turn back if unsafe.",
+        "Museum of the Ironworker winter hours are generally Saturday and Sunday, 10 AM–4 PM, subject to holiday and weather closures. Call 240-288-7396 or check the Society website before relying on access. Museum admission is free; the gift shop and public restroom are inside the museum.",
+        "The Society confirms furnace parking at 12698 Catoctin Furnace Road. DNR publishes a Manor Area vehicle fee, but whether that fee applies specifically to the furnace lot is not confirmed. Check on site/current notices. Historic ruins are unstable; use signed public paths only. The cemetery is a burial place, not a scavenger hunt."
+      ],
+      "statsNote": "The route descriptions differ: DNR lists the unblazed Catoctin Furnace Trail at ¼ mile; CFHS lists the Iron Trail at 0.4 mile and 13 waysides. DNR and CFHS list the cemetery interpretive trail at about ½ mile. These are separate published descriptions, not verified additive segments. The approximately 2.0-mile outing is an estimate; no combined elevation or route geometry is published.",
+      "elevationGainLabel": "Not published for this custom route",
+      "statsSource": "nps",
       "routeSources": {
         "nps": {
-          "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
-          "description": "Snavely Ford core loop · 1.8 miles (NPS)",
-          "label": "NPS"
-        },
-        "allTrails": {
-          "url": "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
-          "description": "Snavely’s Ford Trail and Burnside Bridge Loop",
-          "label": "AllTrails"
+          "url": "https://dnr.maryland.gov/publiclands/pages/western/cunninghamfalls/hiking-cunninghamfalls.aspx",
+          "description": "Maryland DNR trail list: Iron Trail and African American Cemetery Trail",
+          "label": "Maryland DNR"
         }
       },
-      "trailName": "AllTrails Snavely Ford and Burnside Bridge loop from Auto Tour Stop 8; NPS lists the Snavely Ford core loop separately.",
-      "trailTags": ["Snavely Ford Trail · Burnside Bridge walk"],
       "story": {
-        "title": "Find the tree in the photograph",
-        "text": "Burnside Bridge was built in 1836 to connect Sharpsburg with Rohrersville. During the Battle of Antietam on September 17, 1862, it was known as the Rohrbach or Lower Bridge. Confederate General Robert Toombs and fewer than 500 Georgia soldiers held the high ground above Antietam Creek against three Union assaults for more than three hours. The creek’s steep banks, open approach and narrow bridge gave the defenders a strong position. Around 1 p.m., Union troops crossed downstream while another attack pressed the bridge; Toombs’s force retreated, and the delay helped Confederate reinforcements under A.P. Hill reach the battlefield from Harpers Ferry. Alexander Gardner photographed the bridge in September 1862. A sycamore beside the stonework appears in the photograph and still stands today. The bridge remained in road use until 1966, when a bypass allowed it to be restored to its 1862 appearance.",
-        "findIt": "Compare Gardner’s 1862 photograph with the bridge and witness sycamore. From the public path, look at the high bank and open ground to understand why the approach was difficult; stay off the creek banks.",
-        "oneMoreThing": "The Snavely Ford loop follows Antietam Creek to a separate crossing site used by Union troops under Isaac Rodman while fighting continued at the bridge. The historic ford is on private property, so use the public marker and remain on the trail. The nearby bridge has three stone arches; count them from the public viewing area.",
+        "title": "The village that made iron—and the people history nearly left out",
+        "text": "In 1776, as the Revolution began, the Johnson brothers opened an iron furnace in the Catoctin Mountains. Iron ore, limestone and water came from the surrounding landscape; enormous quantities of nearby timber became charcoal to fuel the furnace. At its busiest, the charcoal trade employed more than 300 woodcutters and used timber from 11,000 acres of company land. The furnace made everyday goods and industrial supplies. A tradition says it also cast cannons and cannonballs for Washington’s army during the Revolution; the National Park Service reports this as something “reported,” so it is a historical claim, not a fully settled fact. The furnace needed skilled founders, molders, miners and charcoal burners. Enslaved African Americans did much of this dangerous labor, alongside free Black and European American workers. Their names and family stories were often missing from the written record. In 1979–80, highway construction exposed a cemetery. Archaeologists documented 35 graves and studied remains from 27 people. In a 2023 study published in Science, researchers analyzed 27 historical individuals. Genetic evidence grouped 15 of them into five biological family groups, and comparisons with consenting modern research participants found genetic connections to 41,799 people. A genetic connection is not proof that each person is a direct descendant, and the work did not restore every name or answer every question. It did make family relationships visible where written records had left gaps. The cemetery trail shares this history respectfully, while the forest, stream and ironworks help explain how the village worked.",
+        "findIt": "From the public path, notice how the furnace, stream, forest and village fit together. At the cemetery interpretation, listen for what researchers know, what they infer, and what remains unknown. Stay on the path and treat the burial place quietly.",
+        "oneMoreThing": "The historic bowstring bridge dates to about 1872. Its curved iron arch is the ‘bow’ and its flat deck is the ‘string’; it originally crossed Big Pipe Creek at Detour before being narrowed and moved to Little Hunting Creek. A different bridge nearby is the modern elevated pedestrian crossing over US 15. Another wayside tells of the Dinky, a narrow-gauge steam railroad that hauled ore from the mines toward the furnace and washers, replacing slower mule carts. The marker describes historic infrastructure; don’t assume railroad track remains are visible today.",
         "sources": [
           {
-            "label": "Open Alexander Gardner’s September 1862 Burnside Bridge photograph (Library of Congress)",
-            "url": "https://www.loc.gov/pictures/item/2002713093/"
+            "label": "The genetic legacy of African Americans from Catoctin Furnace · Science (2023)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37535739/"
           },
           {
-            "label": "Witness Sycamore beside Burnside Bridge (NPS)",
-            "url": "https://www.nps.gov/anti/learn/nature/trees-and-shrubs.htm"
+            "label": "Open-access study text",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10958645/"
           },
           {
-            "label": "Burnside Bridge history (NPS)",
-            "url": "https://www.nps.gov/places/antietam-battlefield-burnside-bridge.htm"
+            "label": "Smithsonian summary of ancestry and genetic connections",
+            "url": "https://www.si.edu/newsdesk/releases/analysis-reveals-ancestry-possible-descendants-enslaved-and-free-african-americans"
           },
           {
-            "label": "Open the NPS annotated Gardner photo showing the witness tree",
-            "url": "https://npgallery.nps.gov/AssetDetail/49892793-8d5b-4cd4-a0f7-e5e53c5d94cb"
+            "label": "Catoctin Iron Furnace history and charcoal industry (NPS)",
+            "url": "https://home.nps.gov/cato/learn/historyculture/furnace.htm"
+          },
+          {
+            "label": "African American workers and labor records (NPS)",
+            "url": "https://home.nps.gov/cato/learn/historyculture/africanamericans.htm"
+          },
+          {
+            "label": "DNA and family relationships study (Nature Communications, open access)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10958645/"
+          },
+          {
+            "label": "Smithsonian overview of ancestry and possible descendants",
+            "url": "https://www.si.edu/newsdesk/releases/analysis-reveals-ancestry-possible-descendants-enslaved-and-free-african-americans"
           }
         ],
         "moreHistorySources": [
           {
-            "label": "Snavely Ford Trail and public marker (NPS)",
-            "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm"
+            "label": "The Bridge that Moved · historical marker",
+            "url": "https://www.hmdb.org/m.asp?m=260301"
+          },
+          {
+            "label": "Bowstring bridge background",
+            "url": "https://historicbridges.org/bridges/browser/?bridgebrowser=maryland/catoctin/"
+          },
+          {
+            "label": "From Mules to Motors · Dinky Railroad marker",
+            "url": "https://www.hmdb.org/m.asp?m=259966"
+          },
+          {
+            "label": "Catoctin Furnace African American Cemetery Interpretive Trail",
+            "url": "https://catoctinfurnace.org/african-american-cemetery/"
+          },
+          {
+            "label": "Iron Trail interpretive waysides (CFHS)",
+            "url": "https://catoctinfurnace.org/the-iron-trail/"
+          },
+          {
+            "label": "Museum of the Ironworker and current hours",
+            "url": "https://catoctinfurnace.org/ironworker/"
+          },
+          {
+            "label": "Historic furnace photographs (NPS collection search)",
+            "url": "https://www.nps.gov/cato/learn/historyculture/furnace.htm"
           }
         ]
       },
-      "routeProvider": "alltrails"
+      "relatedTrailNote": "Optional future exploration only: AllTrails ‘Catoctin Furnace via Catoctin National Recreation Trails’ is a separate 6.3-mile, 1,597-ft-gain moderate point-to-point mountain hike (estimated 3–3.5 hours, 4.6/5 from 198 reviews on the current listing). AllTrails figures can change. It is not today’s approximately 2-mile family route and none of its statistics describe Hike 5.",
+      "museumNote": "Museum of the Ironworker: free admission, gift shop and public restroom. Winter weekend hours are generally 10 AM–4 PM; holiday/weather closures can change access. Phone 240-288-7396. Shop online: https://catoctinfhs.square.site/. Walking stick medallion and physical Network to Freedom stamp availability are unconfirmed; ask before visiting. The virtual cancellation is available from the Society’s cemetery page.",
+      "kidsActivity": {
+        "label": "Optional at-home activity: explore the Catoctin Furnace village in the Society’s Minecraft world",
+        "url": "https://catoctinfurnace.org/kids/",
+        "detail": "A way to continue exploring the historic village at home; not a mission or completion requirement."
+      },
+      "relatedAllTrails": {
+        "id": 10336078,
+        "url": "https://www.alltrails.com/trail/us/maryland/catoctin-furnace-to-cunningham-falls-via-catoctin-furnace-and-catoctin-national-recreati",
+        "label": "Related future hike · 6.3 mi · 1,597 ft · Moderate · point-to-point · 4.6/5"
+      }
     },
     {
       "id": 7,
@@ -957,11 +1034,188 @@
       "location": "Thurmont, Maryland",
       "region": "Catoctin Mountains",
       "routeProvider": "alltrails"
+    },
+    {
+      "id": 4,
+      "slug": "burnside-bridge",
+      "name": "Antietam · Snavely Ford and Burnside Bridge",
+      "trailMap": {
+        "image": "maps/antietam-map.svg",
+        "fallbackImage": "maps/antietam-map.webp",
+        "alt": "Schematic map showing Burnside Bridge parking, the Snavely Ford loop beside Antietam Creek, Burnside Bridge, Witness Sycamore and the historic ford marker. The ford is private land. Not for navigation.",
+        "note": "For visual clarity, the bridge visit is drawn as separate access; the selected 2.0-mile AllTrails route includes Burnside Bridge. NPS’s 1.8-mile measurement is the core loop. The historic ford is private land; view its public marker only."
+      },
+      "park": "Antietam National Battlefield",
+      "parkCode": "anti",
+      "parkUrl": "https://www.nps.gov/anti/index.htm",
+      "address": "Burnside Bridge parking, Auto Tour Stop 8, Sharpsburg, MD 21782, USA",
+      "drivingDestination": "39.449723,-77.732468",
+      "arrivalNote": "Drive to the designated Burnside Bridge parking area at Auto Tour Stop 8. The trail and bridge visit share this parking area; the historic ford itself is private, so use the public marker.",
+      "feeNote": "Admission is $20 per private vehicle or $10 per person age 16 and older. NPS collects fees at the Visitor Center; allow for that separate stop before continuing to Auto Tour Stop 8.",
+      "feeUrl": "https://www.nps.gov/anti/planyourvisit/fees.htm",
+      "secondaryWayfindingLink": {
+        "label": "Antietam Visitor Center · park pass and passport stamp",
+        "url": "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm",
+        "detail": "5831 Dunker Church Road, Sharpsburg, MD 21782. Pay the park entrance fee here before driving to Auto Tour Stop 8."
+      },
+      "trailhead": {
+        "name": "Burnside Bridge parking area · Auto Tour Stop 8",
+        "coordinates": {
+          "latitude": 39.449723,
+          "longitude": -77.732468
+        },
+        "coordinateAccuracy": "exact"
+      },
+      "description": "Walk the official Snavely Ford loop, then visit Burnside Bridge and the Witness Sycamore from nearby Auto Tour Stop 8.",
+      "distanceMiles": 2,
+      "distanceEstimated": false,
+      "difficulty": "moderate",
+      "routeType": "loop",
+      "returnsToStart": true,
+      "highlights": [
+        "Burnside Bridge",
+        "Witness Sycamore",
+        "Antietam Creek",
+        "Historic ford marker",
+        "Civil War history"
+      ],
+      "routeNotes": "Use the AllTrails 2.0-mile loop that includes Snavely Ford and Burnside Bridge as the primary route. NPS lists the Snavely Ford core loop separately at 1.8 miles; it does not include the same bridge addition. Start at Burnside Bridge parking, Auto Tour Stop 8. The historic ford itself is on private property; view its public marker from the trail and remain on public paths.",
+      "trailUrl": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
+      "passportStamp": {
+        "name": "Antietam National Battlefield Visitor Center — separate stop from trailhead",
+        "address": "5831 Dunker Church Road, Sharpsburg, MD 21782",
+        "url": "https://www.nps.gov/anti/planyourvisit/visitorcenters.htm"
+      },
+      "badge": {
+        "name": "Antietam Explorer",
+        "unlockedImage": "badges/burnside-bridge.webp",
+        "lockedImage": "badges/burnside-bridge-locked.webp"
+      },
+      "sources": [
+        "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
+        "https://www.nps.gov/anti/planyourvisit/hiking.htm",
+        "https://www.nps.gov/anti/planyourvisit/conditions.htm",
+        "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop"
+      ],
+      "mission": "Follow Antietam Creek until you can see it bend.",
+      "secondMission": "Find a trail marker on the Snavely Ford loop and use it to check your direction.",
+      "allTrailsRouteType": "verified",
+      "durationMinutes": 125,
+      "durationLabel": "2 hr 5 min",
+      "distanceLabel": "2.0 miles (AllTrails combined loop)",
+      "elevationGainFeet": 137,
+      "elevationGainLabel": "137 ft gain (AllTrails)",
+      "allTrailsTimeLabel": "43 min avg",
+      "allTrails": {
+        "url": "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
+        "label": "Snavely Ford and Burnside Bridge · 2.0 mi · 4.7/5 (AllTrails)",
+        "id": 10986842,
+        "rating": 4.7
+      },
+      "scheduleNumber": 7,
+      "missions": [
+        "Follow Antietam Creek until you can see it bend.",
+        "Find a trail marker on the Snavely Ford loop and use it to check your direction.",
+        "Count the stone arches at Burnside Bridge.",
+        "Match the witness sycamore beside the bridge to the young tree in Gardner’s 1862 photo.",
+        "Look up at the steep bank across the creek. What could someone up there see that someone on the bridge couldn’t?"
+      ],
+      "resources": [
+        {
+          "label": "Gardner’s Burnside Bridge photograph (Library of Congress)",
+          "url": "https://www.loc.gov/item/2002713093/"
+        },
+        {
+          "label": "Antietam hiking trails (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/hiking.htm"
+        },
+        {
+          "label": "Snavely Ford Trail and map (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm"
+        },
+        {
+          "label": "Burnside Bridge (NPS)",
+          "url": "https://www.nps.gov/places/antietam-battlefield-burnside-bridge.htm"
+        },
+        {
+          "label": "Union Advance Trail to Burnside Bridge (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/union-advance-trail-guide.htm"
+        },
+        {
+          "label": "Burnside Sycamore / witness tree (NPS)",
+          "url": "https://www.nps.gov/anti/learn/nature/trees-and-shrubs.htm"
+        },
+        {
+          "label": "Antietam hours and holiday closures (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/hours.htm"
+        },
+        {
+          "label": "Antietam fees (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/fees.htm"
+        },
+        {
+          "label": "Antietam current conditions (NPS)",
+          "url": "https://www.nps.gov/anti/planyourvisit/conditions.htm"
+        }
+      ],
+      "routeGeometryVerified": false,
+      "difficultyNote": "Family planning rating: moderate. NPS describes the loop as mostly flat with one uphill climb at the end; winter footing can change the effort.",
+      "seasonalNotes": [
+        "Antietam charges a $20 vehicle pass valid for three days; the park is cashless and visitors age 15 and under are free. Check current battlefield conditions and watch for uneven or slippery ground. Stay on marked public trails."
+      ],
+      "statsSource": "alltrails",
+      "statsNote": "AllTrails combined route: 2.0 miles, 137 ft gain, Moderate, 43-minute average, 4.7/5. The NPS Snavely Ford core loop is 1.8 miles and does not include the Burnside Bridge portion. Cumulative route mileage uses the AllTrails loop.",
+      "routeSources": {
+        "nps": {
+          "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
+          "description": "Snavely Ford core loop · 1.8 miles (NPS)",
+          "label": "NPS"
+        },
+        "allTrails": {
+          "url": "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
+          "description": "Snavely’s Ford Trail and Burnside Bridge Loop",
+          "label": "AllTrails"
+        }
+      },
+      "trailName": "AllTrails Snavely Ford and Burnside Bridge loop from Auto Tour Stop 8; NPS lists the Snavely Ford core loop separately.",
+      "trailTags": ["Snavely Ford Trail · Burnside Bridge walk"],
+      "story": {
+        "title": "Find the tree in the photograph",
+        "text": "Burnside Bridge was built in 1836 to connect Sharpsburg with Rohrersville. During the Battle of Antietam on September 17, 1862, it was known as the Rohrbach or Lower Bridge. Confederate General Robert Toombs and fewer than 500 Georgia soldiers held the high ground above Antietam Creek against three Union assaults for more than three hours. The creek’s steep banks, open approach and narrow bridge gave the defenders a strong position. Around 1 p.m., Union troops crossed downstream while another attack pressed the bridge; Toombs’s force retreated, and the delay helped Confederate reinforcements under A.P. Hill reach the battlefield from Harpers Ferry. Alexander Gardner photographed the bridge in September 1862. A sycamore beside the stonework appears in the photograph and still stands today. The bridge remained in road use until 1966, when a bypass allowed it to be restored to its 1862 appearance.",
+        "findIt": "Compare Gardner’s 1862 photograph with the bridge and witness sycamore. From the public path, look at the high bank and open ground to understand why the approach was difficult; stay off the creek banks.",
+        "oneMoreThing": "The Snavely Ford loop follows Antietam Creek to a separate crossing site used by Union troops under Isaac Rodman while fighting continued at the bridge. The historic ford is on private property, so use the public marker and remain on the trail. The nearby bridge has three stone arches; count them from the public viewing area.",
+        "sources": [
+          {
+            "label": "Open Alexander Gardner’s September 1862 Burnside Bridge photograph (Library of Congress)",
+            "url": "https://www.loc.gov/pictures/item/2002713093/"
+          },
+          {
+            "label": "Witness Sycamore beside Burnside Bridge (NPS)",
+            "url": "https://www.nps.gov/anti/learn/nature/trees-and-shrubs.htm"
+          },
+          {
+            "label": "Burnside Bridge history (NPS)",
+            "url": "https://www.nps.gov/places/antietam-battlefield-burnside-bridge.htm"
+          },
+          {
+            "label": "Open the NPS annotated Gardner photo showing the witness tree",
+            "url": "https://npgallery.nps.gov/AssetDetail/49892793-8d5b-4cd4-a0f7-e5e53c5d94cb"
+          }
+        ],
+        "moreHistorySources": [
+          {
+            "label": "Snavely Ford Trail and public marker (NPS)",
+            "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm"
+          }
+        ]
+      },
+      "routeProvider": "alltrails",
+      "optional": true
     }
   ],
   "startLabel": "First hike",
   "goal": 6,
   "targetMiles": 8.3,
-  "targetElevationGainFeet": 617,
-  "targetElevationGainKnownHikes": 5
+  "targetElevationGainFeet": 480,
+  "targetElevationGainKnownHikes": 4
 }

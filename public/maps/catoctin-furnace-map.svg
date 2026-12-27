@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Catoctin Furnace custom outing map</title>
+  <desc id="desc">Schematic and not to scale. Shows the furnace parking lot, furnace green, connecting Iron Trail, African American Cemetery Interpretive Trail and public overlook, Ironmaster’s Mansion ruins, historic iron bridge over Little Hunting Creek, Museum of the Ironworker, and village sights. Published trail lengths are 0.4 mile for the Iron Trail and about 0.5 mile for the cemetery trail. The approximately 2-mile combined outing is an estimate, not navigation geometry.</desc>
+  <defs>
+    <pattern id="trees" width="36" height="32" patternUnits="userSpaceOnUse"><path d="M18 3 8 21h7l-5 9h16l-5-9h7z" fill="#9aa681" opacity=".55"/><path d="M18 19v8" stroke="#52664c" stroke-width="2"/></pattern>
+    <pattern id="stone" width="20" height="15" patternUnits="userSpaceOnUse"><path d="M0 1h10v6H0zm10 7h10v6H10z" fill="none" stroke="#9d8b6b" stroke-width="1" opacity=".55"/></pattern>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#283e31}.label{font-weight:700;font-size:17px}.small{font-size:13px;font-weight:600}.route{fill:none;stroke:#a94432;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:13 7}.path{fill:none;stroke:#52664c;stroke-width:4;stroke-dasharray:5 5}.box{fill:#fff9e9;stroke:#52664c;stroke-width:1.5}.tag{font-size:14px;font-weight:700;fill:#fff9e9}
+    </style>
+  </defs>
+  <rect width="900" height="600" rx="12" fill="#f5eedc"/>
+  <text x="34" y="42" font-size="26" font-weight="700">Catoctin Furnace · Iron Trail &amp; Historic Village</text>
+  <text x="35" y="65" class="small">Cunningham Falls State Park · Manor Area · schematic, not to scale</text>
+  <rect x="22" y="82" width="856" height="430" rx="10" fill="#e5e8d5" stroke="#778269"/>
+  <rect x="22" y="82" width="856" height="430" rx="10" fill="url(#trees)" opacity=".72"/>
+  <path d="M73 350 C150 325 208 352 265 334 S380 340 455 315 S575 321 635 291 S755 292 835 265" fill="none" stroke="#7195a0" stroke-width="14" opacity=".9"/>
+  <text x="610" y="326" class="label" fill="#365e6b">Little Hunting Creek</text>
+  <!-- Separate schematic path segments; no surveyed geometry implied. -->
+  <path class="route" d="M115 418 C165 399 201 389 250 367 C290 350 325 346 361 333"/>
+  <path class="route" d="M361 333 C402 310 433 274 481 251 C527 229 568 220 612 206"/>
+  <path class="path" d="M361 333 C405 358 443 381 484 398 C528 414 568 414 610 397"/>
+  <rect x="72" y="391" width="88" height="50" rx="7" fill="#283e31" stroke="#fff9e9" stroke-width="3"/><text x="116" y="412" text-anchor="middle" class="tag">PARKING</text><text x="116" y="430" text-anchor="middle" class="tag" font-size="11">12698 Catoctin Furnace Rd</text>
+  <g transform="translate(285 330)"><path d="M-38 26V-12L0-38 38-12V26z" fill="#aa684b" stroke="#283e31" stroke-width="3"/><path d="M-22 26V-5h44v31M-10 4h8v10h-8zm18 0h8v10H8z" fill="#e6d6b4" stroke="#283e31" stroke-width="2"/><path d="M-44-10 0-42 44-10" fill="none" stroke="#283e31" stroke-width="5"/></g>
+  <text x="285" y="382" text-anchor="middle" class="label">Historic furnace ruins</text><text x="285" y="400" text-anchor="middle" class="small">furnace green · public exterior view</text>
+  <g transform="translate(492 235)"><path d="M-32 25V-8L-25-32H25L32-8V25z" fill="url(#stone)" stroke="#283e31" stroke-width="3"/><path d="M-36-8h72M-30-21h60" stroke="#a94432" stroke-width="5"/><path d="M-8 25V10a8 8 0 0 1 16 0v15" fill="#283e31"/></g>
+  <text x="493" y="188" text-anchor="middle" class="label">Ironmaster’s Mansion ruins</text><text x="493" y="205" text-anchor="middle" class="small">view from public path only</text>
+  <g transform="translate(689 260)" fill="none" stroke="#283e31" stroke-width="5"><path d="M-54 0Q0-33 54 0M-54 0v17m108-17v17M-50 17h100M-36 3v14m18-25v25M0-16v33M18-25v42M36-13v30"/></g>
+  <text x="691" y="235" text-anchor="middle" class="label">Historic iron bridge</text><text x="691" y="298" text-anchor="middle" class="small">historic bowstring bridge</text><text x="691" y="315" text-anchor="middle" class="small">over Little Hunting Creek</text>
+  <rect x="552" y="364" width="190" height="58" rx="7" class="box"/><text x="647" y="386" text-anchor="middle" class="label">Museum of the Ironworker</text><text x="647" y="406" text-anchor="middle" class="small">separate indoor village stop</text>
+  <circle cx="406" cy="385" r="12" fill="#fff9e9" stroke="#283e31" stroke-width="3"/><text x="406" y="390" text-anchor="middle" font-size="13" font-weight="700">O</text><text x="405" y="415" text-anchor="middle" class="small">cemetery trail overlook</text>
+  <rect x="52" y="99" width="188" height="57" rx="7" class="box"/><text x="146" y="122" text-anchor="middle" class="label">Historic village area</text><text x="146" y="142" text-anchor="middle" class="small">some parcels/buildings restricted</text>
+  <rect x="660" y="99" width="190" height="60" rx="7" fill="#fff9e9" stroke="#a94432" stroke-width="2"/><text x="755" y="122" text-anchor="middle" class="label">Catoctin Mountain Park</text><text x="755" y="142" text-anchor="middle" class="small">Visitor Center: driving detour</text>
+  <rect x="33" y="459" width="295" height="38" rx="6" class="box"/><path d="M45 478h50" class="route"/><text x="107" y="483" class="small">Iron Trail · published 0.4 mi</text>
+  <rect x="342" y="459" width="390" height="38" rx="6" class="box"/><path d="M355 478h48" class="route"/><text x="416" y="483" class="small">Cemetery trail · published about 0.5 mi · route estimate ~2 mi</text>
+  <path d="M235 355h64M267 348v14M280 348v14M293 348v14" stroke="#283e31" stroke-width="4"/><rect x="240" y="415" width="205" height="28" rx="5" fill="#fff9e9" stroke="#52664c"/><text x="342" y="434" text-anchor="middle" class="small">Modern pedestrian bridge · US 15</text><rect x="690" y="440" width="155" height="30" rx="5" fill="#d8dfcd" stroke="#52664c"/><text x="767" y="460" text-anchor="middle" class="small">Manor Area · across US 15</text><path d="M690 455H630" stroke="#52664c" stroke-dasharray="4 4" stroke-width="2"/><text x="34" y="542" font-size="16" font-weight="700">Custom outing estimate · elevation not published · no verified AllTrails combined route</text>
+  <text x="34" y="566" class="small">Stay on signed public paths. Do not enter ruins or restricted property. This schematic is not for navigation.</text>
+  <text x="865" y="588" text-anchor="end" class="small" letter-spacing=".5">FAMILY ADVENTURE SERIES · 2026</text>
+</svg>

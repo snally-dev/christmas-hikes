@@ -29,14 +29,16 @@ afterEach(() => {
 
 describe("challenge flow", () => {
   it("renders every supplied adventure in dataset order", () => {
-    expect(hikes.map((hike) => hike.id)).toEqual([3, 2, 5, 6, 4, 7]);
+    expect(hikes.map((hike) => hike.id)).toEqual([3, 2, 5, 6, 8, 7, 4]);
+    expect(hikes.map((hike) => hike.scheduleNumber)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(hikes.map((hike) => hike.trailTags)).toEqual([
       ["Blue Blazes Whiskey Still Trail"],
       ["Brooks Hill Loop"],
       ["Williamsport Canal Walking Tour"],
       ["Virginius Island Trail", "Lower Town"],
-      ["Snavely Ford Trail · Burnside Bridge walk"],
+      ["Iron Trail", "African American Cemetery Interpretive Trail", "Historic village"],
       ["Lower Trail · First Day Hike"],
+      ["Snavely Ford Trail · Burnside Bridge walk"],
     ]);
     expect(hikes.every((hike) => hike.story?.sources.length)).toBe(true);
     expect(hikes.map((hike) => hike.trailMap?.image)).toEqual([
@@ -44,15 +46,16 @@ describe("challenge flow", () => {
       "maps/monocacy-map.svg",
       "maps/williamsport-map.svg",
       "maps/harpers-ferry-map.svg",
-      "maps/antietam-map.svg",
+      "maps/catoctin-furnace-map.svg",
       "maps/cunningham-falls-map.svg",
+      "maps/antietam-map.svg",
     ]);
     renderApp();
     const headings = screen
       .getAllByRole("heading", { level: 3 })
       .map((heading) => heading.textContent);
     expect(headings).toEqual(hikes.map((hike) => hike.name));
-    expect(screen.getByLabelText("0 of 6 hikes completed")).toBeInTheDocument();
+    expect(screen.getByLabelText("0 of 6 required hikes completed")).toBeInTheDocument();
     expect(screen.queryByText("Ready to explore")).toBeNull();
     for (const hike of hikes) {
       const heading = screen.getByRole("heading", { name: hike.name });
@@ -209,14 +212,19 @@ describe("challenge flow", () => {
         "https://www.alltrails.com/trail/us/west-virginia/virginius-island-trail",
       ],
       [
-        4,
-        "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
-        "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
+        8,
+        "https://dnr.maryland.gov/publiclands/pages/western/cunninghamfalls/hiking-cunninghamfalls.aspx",
+        undefined,
       ],
       [
         7,
         "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
         "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
+      ],
+      [
+        4,
+        "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
+        "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
       ],
     ]);
     expect(byId(3).allTrails).toMatchObject({ id: 10831659, rating: 4.6 });
@@ -245,7 +253,8 @@ describe("challenge flow", () => {
     expect(byId(7)).not.toHaveProperty("eventTime");
     expect(byId(7).routeNotes).not.toContain("Planned itinerary");
     expect(challenge.targetMiles).toBe(8.3);
-    expect(challenge.targetElevationGainFeet).toBe(617);
+    expect(challenge.targetElevationGainFeet).toBe(480);
+    expect(challenge.targetElevationGainKnownHikes).toBe(4);
     expect(byId(6)).toMatchObject({
       trailUrl: "https://www.nps.gov/hafe/planyourvisit/virginius-island-trail.htm",
       trailhead: { coordinates: { latitude: 39.316667, longitude: -77.756389 } },
@@ -294,9 +303,11 @@ describe("challenge flow", () => {
   });
 
   it("renders trail tags, landmark stories, expandable history, and five ordered missions", async () => {
-    expect(hikes.reduce((sum, hike) => sum + hike.distanceMiles, 0)).toBeCloseTo(8.3, 5);
-    expect(challenge.targetElevationGainFeet).toBe(617);
-    expect(hikes.map((hike) => hike.missions?.length)).toEqual([5, 5, 5, 5, 5, 5]);
+    expect(
+      hikes.filter((hike) => !hike.optional).reduce((sum, hike) => sum + hike.distanceMiles, 0),
+    ).toBeCloseTo(8.3, 5);
+    expect(challenge.targetElevationGainFeet).toBe(480);
+    expect(hikes.map((hike) => hike.missions?.length)).toEqual([5, 5, 5, 5, 5, 5, 5]);
     for (const hike of hikes) {
       if (hike.id === 6 || hike.id === 7) {
         expect(hike.badge.unlockedImage).toBe(`${hike.slug}-color.webp`);
@@ -325,7 +336,8 @@ describe("challenge flow", () => {
       for (const source of [...hike.story!.sources, ...hike.story!.moreHistorySources]) {
         if (
           source.url === hike.routeSources?.nps.url ||
-          source.url === hike.routeSources?.allTrails?.url
+          source.url === hike.routeSources?.allTrails?.url ||
+          source.url === hike.trailUrl
         )
           continue;
         const sourceLink = screen
@@ -487,7 +499,7 @@ describe("challenge flow", () => {
     window.location.hash = "#adventures";
     renderApp();
     expect(screen.getByAltText("Cunningham Falls – First Day Hike badge")).toBeInTheDocument();
-    expect(screen.getByLabelText("1 of 6 hikes completed")).toBeInTheDocument();
+    expect(screen.getByLabelText("1 of 6 required hikes completed")).toBeInTheDocument();
     expect(screen.getByText("2.00")).toBeInTheDocument();
   });
 
@@ -697,9 +709,16 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
     expect(matches, `${hike.name} should render one link for ${url}`).toHaveLength(1);
   }
   for (const resource of hike.resources ?? []) {
-    expect(
-      screen.getAllByRole("link").some((link) => link.getAttribute("href") === resource.url),
-    ).toBe(true);
+    const isLinkedElsewhere = [
+      hike.trailUrl,
+      hike.routeSources?.nps.url,
+      ...(hike.story?.sources.map((source) => source.url) ?? []),
+    ].includes(resource.url);
+    if (!isLinkedElsewhere) {
+      expect(
+        screen.getAllByRole("link").some((link) => link.getAttribute("href") === resource.url),
+      ).toBe(true);
+    }
   }
 
   if (

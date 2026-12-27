@@ -37,8 +37,10 @@ function summarize(records: readonly AdventureRecord[], hikes: Challenge["hikes"
         : 0),
     0,
   );
+  const completedIds = new Set(records.map((record) => record.hikeId));
   return {
-    adventures: records.length,
+    adventures: hikes.filter((hike) => !hike.optional && completedIds.has(hike.id)).length,
+    bonusAdventures: hikes.filter((hike) => hike.optional && completedIds.has(hike.id)).length,
     miles: actualMiles + plannedMiles,
     actualMiles,
     plannedMiles,
@@ -52,10 +54,12 @@ export function seasonStatus(
   today: string,
 ) {
   const { startDate, endDate, goal, hikes } = edition;
-  const completed = hikes.flatMap((hike) => {
-    const record = records.find((item) => item.hikeId === hike.id && item.completed);
-    return record ? [record] : [];
-  });
+  const completed = hikes
+    .filter((hike) => !hike.optional)
+    .flatMap((hike) => {
+      const record = records.find((item) => item.hikeId === hike.id && item.completed);
+      return record ? [record] : [];
+    });
   const eligible = completed.filter(
     ({ completedDate }) =>
       isCalendarDate(completedDate) &&
@@ -63,11 +67,23 @@ export function seasonStatus(
       completedDate <= endDate &&
       completedDate <= today,
   );
+  const eligibleBonus = hikes
+    .filter((hike) => hike.optional)
+    .flatMap((hike) => {
+      const record = records.find((item) => item.hikeId === hike.id && item.completed);
+      return record &&
+        isCalendarDate(record.completedDate) &&
+        record.completedDate >= startDate &&
+        record.completedDate <= endDate &&
+        record.completedDate <= today
+        ? [record]
+        : [];
+    });
   const master =
     eligible.length >= goal
       ? {
           date: eligible.map((record) => record.completedDate!).sort()[goal - 1],
-          stats: summarize(eligible, hikes),
+          stats: summarize([...eligible, ...eligibleBonus], hikes),
         }
       : undefined;
 
@@ -83,12 +99,24 @@ export function seasonStatus(
             : "open",
     daysUntil: Math.max(0, dayNumber(startDate) - dayNumber(today)),
     daysRemaining: today < startDate ? 0 : Math.max(0, dayNumber(endDate) - dayNumber(today) + 1),
-    stats: summarize(completed, hikes),
-    remainingMiles: hikes.reduce(
-      (sum, hike) =>
-        sum + (completed.some((record) => record.hikeId === hike.id) ? 0 : hike.distanceMiles),
-      0,
+    stats: summarize(
+      hikes.flatMap((hike) => {
+        const record = records.find((item) => item.hikeId === hike.id && item.completed);
+        return record ? [record] : [];
+      }),
+      hikes,
     ),
+    remainingMiles:
+      Math.round(
+        hikes.reduce(
+          (sum, hike) =>
+            hike.optional
+              ? sum
+              : sum +
+                (completed.some((record) => record.hikeId === hike.id) ? 0 : hike.distanceMiles),
+          0,
+        ) * 100,
+      ) / 100,
     master,
   } as const;
 }

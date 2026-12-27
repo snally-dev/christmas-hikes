@@ -15,7 +15,9 @@ export function MissionsPage() {
       <div className="mission-grid">
         {edition.hikes.map((hike) => (
           <section className="paper-card trail-mission" key={hike.id}>
-            <span className="eyebrow">Hike {hike.scheduleNumber ?? hike.id}</span>
+            <span className="eyebrow">
+              {hike.optional ? "Bonus Adventure" : `Hike ${hike.scheduleNumber ?? hike.id}`}
+            </span>
             <h2>{hike.name}</h2>
             {hike.missionNote && <p className="mission-note">{hike.missionNote}</p>}
             <ol>

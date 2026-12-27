@@ -11,6 +11,12 @@ export function CollectionPage() {
   const { hikes, goal, completionBadge } = edition;
   const { master } = seasonStatus(edition, records, today);
   const completed = records.filter((record) => record.completed);
+  const requiredCompleted = hikes.filter(
+    (hike) => !hike.optional && completed.some((record) => record.hikeId === hike.id),
+  ).length;
+  const bonusCompleted = hikes.filter(
+    (hike) => hike.optional && completed.some((record) => record.hikeId === hike.id),
+  ).length;
   const [openId, setOpenId] = useState<number>();
   const dialogRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -19,7 +25,7 @@ export function CollectionPage() {
   const openRecord = openId
     ? records.find((record) => record.hikeId === openId && record.completed)
     : undefined;
-  const percent = Math.round((completed.length / hikes.length) * 100);
+  const percent = Math.round((requiredCompleted / goal) * 100);
 
   useEffect(() => {
     if (!openId) return;
@@ -89,7 +95,7 @@ export function CollectionPage() {
         )}
         <div className="collection-progress">
           <strong>
-            {completed.length}
+            {requiredCompleted}
             <span>/{goal}</span>
           </strong>
           <div>
@@ -99,6 +105,9 @@ export function CollectionPage() {
             </div>
           </div>
         </div>
+        {bonusCompleted > 0 && (
+          <p className="collection-bonus-note">Plus {bonusCompleted} bonus adventure collected</p>
+        )}
       </header>
       <section className="master-banner">
         <img
@@ -118,7 +127,9 @@ export function CollectionPage() {
               </a>
             </>
           ) : (
-            <p>Earn this patch by hiking all {goal} trails during the challenge season.</p>
+            <p>
+              Earn this patch by completing all {goal} required hikes during the challenge season.
+            </p>
           )}
         </div>
       </section>

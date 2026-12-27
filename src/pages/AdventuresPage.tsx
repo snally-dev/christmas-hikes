@@ -48,7 +48,10 @@ export function AdventuresPage() {
             <div className="home-award">
               <img src={badgeUrl(edition.completionBadge.unlockedImage)} alt="" />
               <div>
-                <p>Completed {formatDate(master.date)}</p>
+                <p>
+                  Completed {goal} required hikes on {formatDate(master.date)}
+                  {master.stats.bonusAdventures ? " · plus the bonus adventure" : ""}
+                </p>
                 <a href="#certificate">View your certificate</a>
               </div>
             </div>
@@ -65,7 +68,7 @@ export function AdventuresPage() {
         <div
           className="progress-track"
           role="progressbar"
-          aria-label={`${stats.adventures} of ${goal} hikes completed`}
+          aria-label={`${stats.adventures} of ${goal} required hikes completed`}
           aria-valuenow={stats.adventures}
           aria-valuemin={0}
           aria-valuemax={goal}
@@ -92,6 +95,12 @@ export function AdventuresPage() {
             <dd>{stats.stamps}</dd>
           </div>
         </dl>
+        {stats.bonusAdventures > 0 && (
+          <p className="mileage-breakdown">
+            {stats.bonusAdventures} bonus adventure{stats.bonusAdventures === 1 ? "" : "s"}{" "}
+            completed
+          </p>
+        )}
         {stats.adventures > 0 && (
           <p className="mileage-breakdown">
             {stats.plannedMiles.toFixed(2)} mi from planned routes · {stats.actualMiles.toFixed(2)}{" "}
@@ -104,12 +113,14 @@ export function AdventuresPage() {
         <div>
           <h2>Choose an adventure</h2>
           <p>
-            {hikes.length} hikes · {edition.targetMiles.toFixed(2)} route miles ·{" "}
+            {goal} required hikes + {hikes.filter((hike) => hike.optional).length} bonus adventure ·{" "}
+            {edition.targetMiles.toFixed(2)} planned miles ·{" "}
             {edition.targetElevationGainFeet?.toLocaleString() ?? "—"} ft known climb
           </p>
           <p className="route-summary-note">
-            Published route figures; Williamsport elevation is not published. Journal mileage stays
-            tied to each recorded hike.
+            Includes an estimated 2.0-mile Catoctin custom outing; combined distance and elevation
+            are not published. Known climb: {edition.targetElevationGainFeet?.toLocaleString()} ft
+            across {edition.targetElevationGainKnownHikes} hikes. Bonus miles are separate.
           </p>
         </div>
         <a className="button button--secondary" href="#missions">
@@ -137,7 +148,9 @@ export function AdventuresPage() {
             >
               <BadgeImage hike={hike} earned={earned} priority={index < 3} showStatus={false} />
               <div className="adventure-card__copy">
-                <span className="eyebrow">Hike {hike.scheduleNumber ?? hike.id}</span>
+                <span className="eyebrow">
+                  {hike.optional ? "Bonus Adventure" : `Hike ${hike.scheduleNumber ?? hike.id}`}
+                </span>
                 {earned && (
                   <span className="status-chip status-chip--earned">
                     <Check size={14} /> Completed

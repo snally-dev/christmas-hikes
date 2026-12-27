@@ -44,7 +44,9 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
         </div>
         <div className="detail-heading">
           <span className="eyebrow">
-            Hike {hike.scheduleNumber ?? hike.id} of {edition.hikes.length}
+            {hike.optional
+              ? "Bonus Adventure · Hike 7"
+              : `Hike ${hike.scheduleNumber ?? hike.id} of ${edition.goal}`}
           </span>
           <h1>{hike.name}</h1>
           {hike.subtitle && <p className="adventure-subtitle">{hike.subtitle}</p>}
@@ -57,6 +59,16 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             </p>
           )}
           <p>{hike.description}</p>
+          {hike.itinerary && (
+            <section className="outing-itinerary" aria-labelledby="outing-itinerary-title">
+              <h2 id="outing-itinerary-title">Suggested outing</h2>
+              <ol>
+                {hike.itinerary.map((stop) => (
+                  <li key={stop}>{stop}</li>
+                ))}
+              </ol>
+            </section>
+          )}
           {hike.trailTags && (
             <div className="trail-tags detail-trail-tags" aria-label="Trail tags">
               {hike.trailTags.map((tag) => (
@@ -154,7 +166,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
                 Record My Adventure
               </a>
             )}
-            {allTrails && allTrails !== allTrailsSource && (
+            {allTrails && allTrails !== allTrailsSource && !hike.relatedTrailNote && (
               <a
                 className="button button--secondary button--large"
                 href={allTrails}
@@ -193,7 +205,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
           </p>
           {(allTrails || officialRoute) && (
             <nav className="route-source-links" aria-label="Route information links">
-              {allTrails && (
+              {allTrails && !hike.relatedTrailNote && (
                 <a className="route-source-link" href={allTrails} target="_blank" rel="noreferrer">
                   <strong>{hike.routeSources?.allTrails?.label ?? "AllTrails"}</strong>
                   <span>{hike.routeSources?.allTrails?.description ?? hike.allTrails?.label}</span>
@@ -213,6 +225,39 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
                 </a>
               )}
             </nav>
+          )}
+        </section>
+      )}
+      {hike.relatedTrailNote && hike.relatedAllTrails && (
+        <section className="paper-card related-trail-note">
+          <h2>Optional future hike</h2>
+          <p>{hike.relatedTrailNote}</p>
+          <a
+            className="text-link"
+            href={hike.relatedAllTrails.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {hike.relatedAllTrails.label} <ExternalLink size={15} />
+          </a>
+        </section>
+      )}
+      {hike.museumNote && (
+        <section className="paper-card related-trail-note">
+          <h2>Museum &amp; collectibles</h2>
+          <p>{hike.museumNote}</p>
+          {hike.kidsActivity && (
+            <p>
+              <a
+                className="text-link"
+                href={hike.kidsActivity.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {hike.kidsActivity.label} <ExternalLink size={15} />
+              </a>
+              {hike.kidsActivity.detail && <> — {hike.kidsActivity.detail}</>}
+            </p>
           )}
         </section>
       )}

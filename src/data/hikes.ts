@@ -17,7 +17,23 @@ export interface Challenge {
   hikes: AdventureDefinition[];
 }
 
-export const editions = [edition2026 as Challenge].sort((a, b) => b.year - a.year);
+const rawEditions = [edition2026 as Challenge];
+export const editions: Challenge[] = rawEditions
+  .map((edition) => {
+    const required = edition.hikes.filter((hike) => !hike.optional);
+    return {
+      ...edition,
+      targetMiles:
+        Math.round(required.reduce((total, hike) => total + hike.distanceMiles, 0) * 100) / 100,
+      targetElevationGainFeet: required.reduce(
+        (total, hike) => total + (hike.elevationGainFeet ?? 0),
+        0,
+      ),
+      targetElevationGainKnownHikes: required.filter((hike) => hike.elevationGainFeet !== undefined)
+        .length,
+    };
+  })
+  .sort((a, b) => b.year - a.year);
 export const challenge = editions[0];
 export const hikes = challenge.hikes;
 export const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;

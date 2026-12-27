@@ -3,19 +3,21 @@ import { challenge } from "../data/hikes";
 import type { AdventureRecord } from "../types";
 import { challengeDate, seasonStatus } from "./season";
 
-const records = challenge.hikes.map<AdventureRecord>((hike, index) => ({
-  hikeId: hike.id,
-  completed: true,
-  completedDate: index === 0 ? "2026-11-29" : "2027-01-01",
-  actualDistanceMiles: 2,
-  weather: [],
-  discoveries: [],
-  passportStampCollected: index === 0,
-  juniorRangerBadgeEarned: false,
-  completedEntireHike: true,
-  createdAt: "2027-01-08T23:00:00Z",
-  updatedAt: "2027-01-08T23:00:00Z",
-}));
+const records = challenge.hikes
+  .filter((hike) => !hike.optional)
+  .map<AdventureRecord>((hike, index) => ({
+    hikeId: hike.id,
+    completed: true,
+    completedDate: index === 0 ? "2026-11-29" : "2027-01-01",
+    actualDistanceMiles: 2,
+    weather: [],
+    discoveries: [],
+    passportStampCollected: index === 0,
+    juniorRangerBadgeEarned: false,
+    completedEntireHike: true,
+    createdAt: "2027-01-08T23:00:00Z",
+    updatedAt: "2027-01-08T23:00:00Z",
+  }));
 
 describe("winter challenge calendar", () => {
   it.each([
@@ -65,8 +67,34 @@ describe("winter challenge calendar", () => {
     expect(stats.plannedMiles).toBe(stats.miles);
     expect(stats.actualMiles).toBe(0);
     expect(remainingMiles).toBe(
-      challenge.hikes.slice(2).reduce((sum, hike) => sum + hike.distanceMiles, 0),
+      challenge.hikes
+        .filter((hike) => !hike.optional)
+        .slice(2)
+        .reduce((sum, hike) => sum + hike.distanceMiles, 0),
     );
+  });
+
+  it("keeps the bonus adventure separate from required challenge progress", () => {
+    const bonus = challenge.hikes.find((hike) => hike.optional)!;
+    const bonusRecord: AdventureRecord = {
+      hikeId: bonus.id,
+      completed: true,
+      completedDate: "2026-12-27",
+      actualDistanceMiles: 2,
+      weather: [],
+      discoveries: [],
+      passportStampCollected: false,
+      completedEntireHike: true,
+      createdAt: "2026-12-27T18:00:00Z",
+      updatedAt: "2026-12-27T18:00:00Z",
+    };
+    const onlyBonus = seasonStatus(challenge, [bonusRecord], "2026-12-31");
+    expect(onlyBonus.stats).toMatchObject({ adventures: 0, bonusAdventures: 1, miles: 2 });
+    expect(onlyBonus.remainingMiles).toBe(challenge.targetMiles);
+    expect(onlyBonus.master).toBeUndefined();
+    const allRequired = records.map((record) => ({ ...record, completedDate: "2026-12-20" }));
+    const complete = seasonStatus(challenge, [...allRequired, bonusRecord], "2026-12-31");
+    expect(complete.master?.stats).toMatchObject({ adventures: 6, bonusAdventures: 1 });
   });
 
   it.each(["2026-11-28", "2027-01-02", "2026-11-31", undefined])(

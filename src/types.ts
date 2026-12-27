@@ -15,6 +15,8 @@ export type Discovery =
 
 export interface AdventureDefinition {
   id: number;
+  /** Bonus adventures remain available but do not count toward the challenge goal. */
+  optional?: boolean;
   scheduleNumber?: number;
   slug: string;
   name: string;
@@ -50,6 +52,11 @@ export interface AdventureDefinition {
   minElevationFeet?: number;
   maxElevationFeet?: number;
   durationMinutes: number;
+  itinerary?: string[];
+  relatedTrailNote?: string;
+  relatedAllTrails?: { id: number; url: string; label: string };
+  museumNote?: string;
+  kidsActivity?: { label: string; url: string; detail?: string };
   durationLabel?: string;
   allTrailsTimeLabel?: string;
   allTrailsRouteType?: "verified" | "custom";
