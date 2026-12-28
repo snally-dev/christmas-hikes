@@ -36,9 +36,15 @@ self.addEventListener("fetch", (event) => {
     (url.pathname === ROOT.pathname || url.pathname === new URL(SHELL).pathname);
   if (!isLaunch && !ASSETS.has(request.url)) return;
 
+  // The build contains one static representation per URL. Module requests can
+  // carry an Origin header that was absent during install (Vary: Origin).
   event.respondWith(
     caches
       .open(CACHE_NAME)
-      .then(async (cache) => (await cache.match(isLaunch ? SHELL : request)) ?? fetch(request)),
+      .then(
+        async (cache) =>
+          (await cache.match(isLaunch ? SHELL : request.url, { ignoreVary: true })) ??
+          fetch(request),
+      ),
   );
 });

@@ -1,5 +1,6 @@
 import { ArrowLeft, Award, Check, Clock3, Save, Star } from "lucide-react";
-import { useMemo, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { TrailPhoto } from "../components/TrailPhoto";
 import { BadgeImage } from "../components/BadgeImage";
 import { useRecords } from "../context/RecordsContext";
 import { discoveryOptions, feelingOptions, weatherOptions } from "../lib/labels";
@@ -18,14 +19,12 @@ interface FormState {
   endTime: string;
   actualDistanceMiles: string;
   temperatureF: string;
-  feeling?: Feeling;
+  feelings: Feeling[];
   rating?: number;
   weather: Weather[];
   discoveries: Discovery[];
   passportStampCollected: boolean;
   completedEntireHike: boolean;
-  missionCompleted: boolean;
-  secondMissionCompleted: boolean;
   missionsCompleted: boolean[];
   spottedFourSquirrels: boolean;
   favoritePart: string;
@@ -46,14 +45,12 @@ export function RecordPage({ slug }: { slug: string }) {
     endTime: existing?.endTime ?? "",
     actualDistanceMiles: String(existing?.actualDistanceMiles ?? ""),
     temperatureF: existing?.temperatureF === undefined ? "" : String(existing.temperatureF),
-    feeling: existing?.feeling,
+    feelings: existing?.feelings ?? [],
     rating: existing?.rating,
     weather: existing?.weather ?? [],
     discoveries: existing?.discoveries ?? [],
     passportStampCollected: existing?.passportStampCollected ?? false,
     completedEntireHike: existing?.completedEntireHike ?? false,
-    missionCompleted: existing?.missionCompleted ?? false,
-    secondMissionCompleted: existing?.secondMissionCompleted ?? false,
     missionsCompleted: hike ? missionChecksFor(hike, existing) : missions.map(() => false),
     spottedFourSquirrels: existing?.spottedFourSquirrels ?? false,
     favoritePart: existing?.favoritePart ?? "",
@@ -61,10 +58,12 @@ export function RecordPage({ slug }: { slug: string }) {
     wouldHikeAgain: existing?.wouldHikeAgain,
     notes: existing?.notes ?? "",
   }));
-  const duration = useMemo(
-    () => calculateDuration(state.startTime || undefined, state.endTime || undefined),
-    [state.startTime, state.endTime],
-  );
+  const timesUnchanged =
+    state.startTime === (existing?.startTime ?? "") && state.endTime === (existing?.endTime ?? "");
+  const duration =
+    timesUnchanged && existing?.durationMinutes !== undefined
+      ? existing.durationMinutes
+      : calculateDuration(state.startTime, state.endTime);
 
   if (!hike)
     return (
@@ -76,7 +75,7 @@ export function RecordPage({ slug }: { slug: string }) {
 
   const setField = <K extends keyof FormState>(key: K, value: FormState[K]) =>
     setState((current) => ({ ...current, [key]: value }));
-  const toggleArray = <T,>(key: "weather" | "discoveries", value: T) => {
+  const toggleArray = <T,>(key: "feelings" | "weather" | "discoveries", value: T) => {
     const current = state[key] as T[];
     setField(
       key,
@@ -103,6 +102,11 @@ export function RecordPage({ slug }: { slug: string }) {
       return setValidationError("Enter a temperature between −100 and 150 °F.");
 
     const now = new Date().toISOString();
+    const missionsChanged =
+      !existing ||
+      missionChecksFor(hike, existing).some(
+        (checked, index) => checked !== state.missionsCompleted[index],
+      );
     const record: AdventureRecord = {
       ...existing,
       hikeId: hike.id,
@@ -114,24 +118,26 @@ export function RecordPage({ slug }: { slug: string }) {
       actualDistanceMiles: distance,
       durationMinutes: duration,
       temperatureF: temperature,
-      feeling: state.feeling,
+      feelings: state.feelings,
       rating: state.rating,
       weather: state.weather,
       discoveries: state.discoveries,
       passportStampCollected: state.passportStampCollected,
       completedEntireHike: state.completedEntireHike,
-      missionCompleted: state.missionsCompleted[0] ?? false,
-      secondMissionCompleted: state.missionsCompleted[1] ?? false,
-      missionsCompleted: state.missionsCompleted,
-      missionProgressVersion: [1, 2, 4, 5, 6].includes(hike.id)
-        ? MISSION_PROGRESS_VERSION
-        : existing?.missionProgressVersion,
-      legacyMissionCompletions: legacyMissionChecksFor(existing),
+      // Keep the exact historical checks and version on unrelated edits.
+      ...(missionsChanged && {
+        missionCompleted: state.missionsCompleted[0] ?? false,
+        secondMissionCompleted: state.missionsCompleted[1] ?? false,
+        missionsCompleted: state.missionsCompleted,
+        missionProgressVersion: MISSION_PROGRESS_VERSION,
+        legacyMissionCompletions:
+          existing?.legacyMissionCompletions ?? legacyMissionChecksFor(existing),
+      }),
       spottedFourSquirrels: state.spottedFourSquirrels,
-      favoritePart: state.favoritePart.trim() || undefined,
-      biggestSurprise: state.biggestSurprise.trim() || undefined,
+      favoritePart: state.favoritePart || undefined,
+      biggestSurprise: state.biggestSurprise || undefined,
       wouldHikeAgain: state.wouldHikeAgain,
-      notes: state.notes.trim() || undefined,
+      notes: state.notes || undefined,
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
     };
@@ -230,7 +236,7 @@ export function RecordPage({ slug }: { slug: string }) {
             </label>
             <div className="calculated-field">
               <span>
-                <Clock3 size={17} /> Duration
+                <Clock3 size={17} /> Recorded duration
               </span>
               <strong>
                 {duration === undefined ? "Add both times" : formatDuration(duration)}
@@ -241,19 +247,21 @@ export function RecordPage({ slug }: { slug: string }) {
 
         <JournalSection
           number="02"
-          title="How was your adventure?"
-          subtitle="Pick the feeling that fits best."
+          title="How did this adventure make you feel?"
+          subtitle="Choose as many as you like."
         >
-          <div className="choice-grid choice-grid--five" role="group" aria-label="Overall feeling">
+          <div
+            className="choice-grid choice-grid--six"
+            role="group"
+            aria-label="Adventure feelings"
+          >
             {feelingOptions.map((option) => (
               <ChoiceButton
                 key={option.value}
-                selected={state.feeling === option.value}
+                selected={state.feelings.includes(option.value)}
                 emoji={option.emoji}
                 label={option.label}
-                onClick={() =>
-                  setField("feeling", state.feeling === option.value ? undefined : option.value)
-                }
+                onClick={() => toggleArray("feelings", option.value)}
               />
             ))}
           </div>
@@ -319,6 +327,12 @@ export function RecordPage({ slug }: { slug: string }) {
           title="Trail achievements"
           subtitle="Mark the moments worth celebrating."
         >
+          {hike.story?.photo && (
+            <details className="more-history">
+              <summary>Check the witness tree photograph</summary>
+              <TrailPhoto photo={hike.story.photo} />
+            </details>
+          )}
           <div className="toggle-list">
             {missions.map((mission, index) => (
               <Toggle
@@ -406,7 +420,10 @@ export function RecordPage({ slug }: { slug: string }) {
             </fieldset>
             <label>
               <span>
-                Adventure notes <small>optional</small>
+                {hike.slug === "south-mountain"
+                  ? "Your mountain report · Give your story a headline"
+                  : "Adventure notes"}{" "}
+                <small>optional</small>
               </span>
               <textarea
                 maxLength={2000}

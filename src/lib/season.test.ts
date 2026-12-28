@@ -114,3 +114,22 @@ describe("winter challenge calendar", () => {
     expect(seasonStatus(challenge, records, "2026-12-30").master).toBeUndefined();
   });
 });
+
+it("counts January 1 in Eastern time but never substitutes either optional hike", () => {
+  const bonus = [4, 7].map((hikeId) => ({ ...records[0], hikeId }));
+  const partial = [...records.slice(0, 5), ...bonus];
+  const status = seasonStatus(challenge, partial, "2027-01-02");
+  expect(status.stats).toMatchObject({ adventures: 5, bonusAdventures: 2 });
+  expect(status.remainingMiles).toBe(2);
+  expect(status.master).toBeUndefined();
+  const full = [...records, ...bonus];
+  expect(seasonStatus(challenge, full, "2026-12-31").master).toBeUndefined();
+  expect(seasonStatus(challenge, full, "2027-01-01").master?.date).toBe("2027-01-01");
+  expect(
+    seasonStatus(
+      challenge,
+      [...partial, { ...records[5], completedDate: "2027-01-02" }],
+      "2027-01-02",
+    ).master,
+  ).toBeUndefined();
+});

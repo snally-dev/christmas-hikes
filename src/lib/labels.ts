@@ -6,6 +6,7 @@ export const feelingOptions: { value: Feeling; label: string; emoji: string }[] 
   { value: "proud", label: "Proud", emoji: "🥾" },
   { value: "tired", label: "Tired", emoji: "😮‍💨" },
   { value: "challenged", label: "Challenged", emoji: "💪" },
+  { value: "disliked", label: "Disliked it", emoji: "🙁" },
 ];
 export const weatherOptions: { value: Weather; label: string; emoji: string }[] = [
   { value: "sunny", label: "Sunny", emoji: "☀️" },

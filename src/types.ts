@@ -1,7 +1,7 @@
 export type Difficulty = "easy" | "moderate" | "hard";
 export type RouteType = "loop" | "out_and_back" | "combined";
 export type RouteProvider = "alltrails" | "nps";
-export type Feeling = "amazing" | "happy" | "proud" | "tired" | "challenged";
+export type Feeling = "amazing" | "happy" | "proud" | "tired" | "challenged" | "disliked";
 export type Weather = "sunny" | "cloudy" | "windy" | "rainy" | "snowy" | "cold";
 export type Discovery =
   | "wildlife"
@@ -37,8 +37,8 @@ export interface AdventureDefinition {
   alternateParking?: { name: string; destination: string; detail: string; sourceUrl?: string };
   trailhead: {
     name: string;
-    coordinates: { latitude: number; longitude: number };
-    coordinateAccuracy: "approximate" | "exact";
+    coordinates?: { latitude: number; longitude: number };
+    coordinateAccuracy?: "approximate" | "exact";
   };
   description: string;
   distanceMiles: number;
@@ -51,7 +51,9 @@ export interface AdventureDefinition {
   elevationLossFeet?: number;
   minElevationFeet?: number;
   maxElevationFeet?: number;
-  durationMinutes: number;
+  durationMinutes?: number;
+  durationRecorded?: boolean;
+  event?: { name: string; detail: string; email: string; note: string };
   itinerary?: string[];
   relatedTrailNote?: string;
   relatedAllTrails?: { id: number; url: string; label: string };
@@ -61,10 +63,10 @@ export interface AdventureDefinition {
   allTrailsTimeLabel?: string;
   allTrailsRouteType?: "verified" | "custom";
   routeProvider?: RouteProvider;
-  statsSource?: "alltrails" | "savedRouteProfile" | "calendar" | "nps" | "atc";
+  statsSource?: "alltrails" | "savedRouteProfile" | "calendar" | "nps" | "atc" | "dnr";
   difficulty: Difficulty;
-  routeType: RouteType;
-  returnsToStart: boolean;
+  routeType?: RouteType;
+  returnsToStart?: boolean;
   mission: string;
   secondMission: string;
   missions?: string[];
@@ -91,6 +93,7 @@ export interface AdventureDefinition {
     allTrails?: { url: string; description: string; label?: string };
   };
   story?: {
+    photo?: { image: string; alt: string; caption: string; url: string };
     title: string;
     text: string;
     findIt: string;
@@ -112,7 +115,7 @@ export interface AdventureRecord {
   actualDistanceMiles?: number;
   durationMinutes?: number;
   temperatureF?: number;
-  feeling?: Feeling;
+  feelings?: Feeling[];
   rating?: number;
   weather: Weather[];
   discoveries: Discovery[];
@@ -129,11 +132,22 @@ export interface AdventureRecord {
   biggestSurprise?: string;
   wouldHikeAgain?: boolean;
   notes?: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
-export interface StorageEnvelope {
+export interface TrailMasterAward {
+  date: string;
+  stats: { adventures: number; bonusAdventures: number; miles: number; stamps: number };
+}
+
+export interface ChallengeKeepsake {
+  previousAward?: TrailMasterAward;
+  finalMemory?: string;
+}
+
+export interface StorageEnvelope extends ChallengeKeepsake {
+  lineupVersion: 2;
   schemaVersion: 1;
   challengeYear: number;
   exportedAt?: string;

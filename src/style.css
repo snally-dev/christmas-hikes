@@ -313,7 +313,7 @@ a {
   aspect-ratio: 1;
 }
 .badge-image--small {
-  width: 94px;
+  width: min(100%, 94px);
 }
 .badge-image--medium {
   width: min(100%, 230px);

@@ -1,3 +1,4 @@
+import { requiredTargets } from "../lib/targets";
 import edition2026 from "./2026.json";
 import type { AdventureDefinition } from "../types";
 
@@ -19,29 +20,17 @@ export interface Challenge {
 
 const rawEditions = [edition2026 as Challenge];
 export const editions: Challenge[] = rawEditions
-  .map((edition) => {
-    const required = edition.hikes.filter((hike) => !hike.optional);
-    return {
-      ...edition,
-      targetMiles:
-        Math.round(required.reduce((total, hike) => total + hike.distanceMiles, 0) * 100) / 100,
-      targetElevationGainFeet: required.reduce(
-        (total, hike) => total + (hike.elevationGainFeet ?? 0),
-        0,
-      ),
-      targetElevationGainKnownHikes: required.filter((hike) => hike.elevationGainFeet !== undefined)
-        .length,
-    };
-  })
+  .map((edition) => ({ ...edition, ...requiredTargets(edition.hikes) }))
   .sort((a, b) => b.year - a.year);
 export const challenge = editions[0];
 export const hikes = challenge.hikes;
 export const assetUrl = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 export const badgeUrl = (filename: string) => assetUrl(`badges/${filename}`);
 export const directionsUrl = (hike: AdventureDefinition, destination?: string) => {
+  const point = hike.trailhead.coordinates;
   const target =
     destination ??
     hike.drivingDestination ??
-    `${hike.trailhead.coordinates.latitude},${hike.trailhead.coordinates.longitude}`;
+    (point ? `${point.latitude},${point.longitude}` : hike.address);
   return `https://maps.apple.com/directions?destination=${encodeURIComponent(target)}&mode=driving`;
 };

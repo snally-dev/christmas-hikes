@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { SaxesParser } from "saxes";
 import editionData from "../src/data/2026.json";
+import { requiredTargets } from "../src/lib/targets";
 import type { Challenge } from "../src/data/hikes";
 
 const edition = editionData as unknown as Challenge;
@@ -89,12 +90,15 @@ function parse(xml: string) {
   return { segments, waypoints };
 }
 
+const snapshotOnly = process.argv[2] === "--snapshot";
 const sourceDir = process.argv[2];
 const outputDir = ".routes.local";
 const files = [];
 for (const [id, slug, source, expectedMiles, latitude, longitude] of sources) {
+  if (snapshotOnly) break;
   const hike = edition.hikes.find((item) => item.id === id && item.slug === slug);
   if (!hike) throw new Error(`Missing hike ${id} (${slug})`);
+  if (hike.statsSource === "dnr") throw new Error(`Cannot import a GPX for the DNR event ${slug}`);
   const stem = `${String(id).padStart(2, "0")}-${slug}`;
   const input = sourceDir ? join(sourceDir, source + ".gpx") : join(outputDir, stem + ".gpx");
   try {
@@ -218,10 +222,8 @@ for (const [id, slug, source, expectedMiles, latitude, longitude] of sources) {
     });
   }
 }
-const total = edition.hikes.reduce((sum, hike) => sum + hike.distanceMiles, 0);
-edition.targetMiles = total;
-if (Math.abs(total - 8.3) > 0.06) console.warn("Challenge mileage differs from reference");
-await mkdir(outputDir, { recursive: true });
+Object.assign(edition, requiredTargets(edition.hikes));
+if (files.length) await mkdir(outputDir, { recursive: true });
 for (const [file, content] of files) await writeFile(join(outputDir, file), content);
 const { completionBadge: _, startDate: _startDate, endDate: _endDate, ...summary } = edition;
 await writeFile("src/data/2026.json", JSON.stringify(edition, null, 2) + "\n");
@@ -230,12 +232,12 @@ await writeFile(
   JSON.stringify(
     {
       ...summary,
-      hikes: edition.hikes.map(({ badge, ...hike }) => ({
+      hikes: edition.hikes.map((hike) => ({
         ...hike,
         badge: {
-          ...badge,
-          unlockedImage: `badges/${badge.unlockedImage}`,
-          lockedImage: `badges/${badge.lockedImage}`,
+          ...hike.badge,
+          unlockedImage: `badges/${hike.badge.unlockedImage}`,
+          lockedImage: `badges/${hike.badge.lockedImage}`,
         },
       })),
     },
@@ -243,4 +245,4 @@ await writeFile(
     2,
   ) + "\n",
 );
-console.log(`Challenge total: ${total.toFixed(3)} mi`);
+console.log(`Challenge total: ${edition.targetMiles.toFixed(3)} mi`);

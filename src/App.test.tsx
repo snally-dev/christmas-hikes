@@ -29,16 +29,17 @@ afterEach(() => {
 
 describe("challenge flow", () => {
   it("renders every supplied adventure in dataset order", () => {
-    expect(hikes.map((hike) => hike.id)).toEqual([3, 2, 5, 6, 8, 7, 4]);
-    expect(hikes.map((hike) => hike.scheduleNumber)).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(hikes.map((hike) => hike.id)).toEqual([3, 2, 5, 6, 8, 9, 4, 7]);
+    expect(hikes.map((hike) => hike.scheduleNumber)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
     expect(hikes.map((hike) => hike.trailTags)).toEqual([
       ["Blue Blazes Whiskey Still Trail"],
       ["Brooks Hill Loop"],
       ["Williamsport Canal Walking Tour"],
       ["Virginius Island Trail", "Lower Town"],
       ["Iron Trail", "African American Cemetery Interpretive Trail", "Historic village"],
-      ["Lower Trail · First Day Hike"],
+      ["Ranger-led First Day Hike", "Crampton’s Gap"],
       ["Snavely Ford Trail · Burnside Bridge walk"],
+      ["Lower Trail"],
     ]);
     expect(hikes.every((hike) => hike.story?.sources.length)).toBe(true);
     expect(hikes.map((hike) => hike.trailMap?.image)).toEqual([
@@ -47,8 +48,9 @@ describe("challenge flow", () => {
       "maps/williamsport-map.svg",
       "maps/harpers-ferry-map.svg",
       "maps/catoctin-furnace-map.svg",
-      "maps/cunningham-falls-map.svg",
+      "maps/south-mountain-map.svg",
       "maps/antietam-map.svg",
+      "maps/cunningham-falls-map.svg",
     ]);
     renderApp();
     const headings = screen
@@ -136,7 +138,7 @@ describe("challenge flow", () => {
       "Find a historic water channel or millrace and explain how flowing water could power machinery.",
       "Locate John Brown’s Fort and the marker identifying its original location.",
       "At The Point, find where the Potomac and Shenandoah rivers come together.",
-      "Visit the Lower Town Bookshop and collect a passport stamp.",
+      "Look for a passport stamp at the Lower Town Bookshop. If it’s closed or the stamp is unavailable, design your own Harpers Ferry stamp.",
     ]);
     expect(harpers.missionNote).toContain("follow posted closures");
     window.location.hash = `#adventure/${harpers.slug}`;
@@ -216,15 +218,16 @@ describe("challenge flow", () => {
         "https://dnr.maryland.gov/publiclands/pages/western/cunninghamfalls/hiking-cunninghamfalls.aspx",
         undefined,
       ],
-      [
-        7,
-        "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
-        "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
-      ],
+      [9, "https://dnr.maryland.gov/publiclands/Pages/firstdayhikes.aspx", undefined],
       [
         4,
         "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm",
         "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop",
+      ],
+      [
+        7,
+        "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
+        "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
       ],
     ]);
     expect(byId(3).allTrails).toMatchObject({ id: 10831659, rating: 4.6 });
@@ -252,9 +255,9 @@ describe("challenge flow", () => {
     expect(byId(7)).not.toHaveProperty("eventDate");
     expect(byId(7)).not.toHaveProperty("eventTime");
     expect(byId(7).routeNotes).not.toContain("Planned itinerary");
-    expect(challenge.targetMiles).toBe(8.3);
-    expect(challenge.targetElevationGainFeet).toBe(480);
-    expect(challenge.targetElevationGainKnownHikes).toBe(4);
+    expect(challenge.targetMiles).toBe(9.1);
+    expect(challenge.targetElevationGainFeet).toBe(316);
+    expect(challenge.targetElevationGainKnownHikes).toBe(3);
     expect(byId(6)).toMatchObject({
       trailUrl: "https://www.nps.gov/hafe/planyourvisit/virginius-island-trail.htm",
       trailhead: { coordinates: { latitude: 39.316667, longitude: -77.756389 } },
@@ -305,9 +308,9 @@ describe("challenge flow", () => {
   it("renders trail tags, landmark stories, expandable history, and five ordered missions", async () => {
     expect(
       hikes.filter((hike) => !hike.optional).reduce((sum, hike) => sum + hike.distanceMiles, 0),
-    ).toBeCloseTo(8.3, 5);
-    expect(challenge.targetElevationGainFeet).toBe(480);
-    expect(hikes.map((hike) => hike.missions?.length)).toEqual([5, 5, 5, 5, 5, 5, 5]);
+    ).toBeCloseTo(9.1, 5);
+    expect(challenge.targetElevationGainFeet).toBe(316);
+    expect(hikes.map((hike) => hike.missions?.length)).toEqual([5, 5, 5, 5, 5, 5, 5, 5]);
     for (const hike of hikes) {
       if (hike.id === 6 || hike.id === 7) {
         expect(hike.badge.unlockedImage).toBe(`${hike.slug}-color.webp`);
@@ -327,7 +330,7 @@ describe("challenge flow", () => {
         expect(within(document.querySelector(".detail-trail-tags")!).getByText(tag)).toBeVisible();
       }
       const story = screen.getByRole("article", { name: "Trail story" });
-      expect(story).toHaveTextContent(hike.story!.text);
+      expect(story).toHaveTextContent(hike.story!.text.replace(/\s+/g, " "));
       expect(story).toHaveTextContent(`Find it: ${hike.story!.findIt}`);
       const history = screen.getByText("More history").closest("details")!;
       expect(history).not.toHaveAttribute("open");
@@ -498,8 +501,8 @@ describe("challenge flow", () => {
     first.unmount();
     window.location.hash = "#adventures";
     renderApp();
-    expect(screen.getByAltText("Cunningham Falls – First Day Hike badge")).toBeInTheDocument();
-    expect(screen.getByLabelText("1 of 6 required hikes completed")).toBeInTheDocument();
+    expect(screen.getByAltText("Cunningham Falls Waterfall Explorer badge")).toBeInTheDocument();
+    expect(screen.getByLabelText("0 of 6 required hikes completed")).toBeInTheDocument();
     expect(screen.getByText("2.00")).toBeInTheDocument();
   });
 
@@ -535,7 +538,7 @@ describe("challenge flow", () => {
     window.location.hash = "#collection";
     renderApp();
 
-    const badge = screen.getByRole("button", { name: /Cunningham Falls – First Day Hike/i });
+    const badge = screen.getByRole("button", { name: /Cunningham Falls Waterfall Explorer/i });
     fireEvent.click(badge);
     const close = await screen.findByRole("button", { name: "Close badge details" });
     expect(close).toHaveFocus();
@@ -625,13 +628,18 @@ it("validates a journal file and waits for confirmation before restoring", async
   renderApp();
   const file = new File([""], "journal.json", { type: "application/json" });
   Object.defineProperty(file, "text", {
-    value: async () => JSON.stringify({ schemaVersion: 1, challengeYear: 2026, records: journal }),
+    value: async () =>
+      JSON.stringify({
+        schemaVersion: 1,
+        challengeYear: 2026,
+        records: [{ ...journal[0], feeling: "proud" }],
+      }),
   });
   fireEvent.change(screen.getByLabelText("Backup JSON file"), { target: { files: [file] } });
   const restore = await screen.findByRole("button", { name: "Restore backup" });
   expect(loadRecords().records).toHaveLength(0);
   fireEvent.click(restore);
-  expect(loadRecords().records).toEqual(journal);
+  expect(loadRecords().records).toEqual([{ ...journal[0], feelings: ["proud"] }]);
 });
 
 it.each(hikes)("links $name to directions and its planned trail guide", (hike) => {
@@ -642,8 +650,9 @@ it.each(hikes)("links $name to directions and its planned trail guide", (hike) =
     name: "Drive to parking",
   });
   const destination = new URL(directions.href);
-  const { latitude, longitude } = hike.trailhead.coordinates;
-  const expectedDestination = hike.drivingDestination ?? `${latitude},${longitude}`;
+  const point = hike.trailhead.coordinates;
+  const expectedDestination =
+    hike.drivingDestination ?? (point ? `${point.latitude},${point.longitude}` : hike.address);
   expect(destination.origin).toBe("https://maps.apple.com");
   expect(destination.pathname).toBe("/directions");
   expect(destination.searchParams.get("destination")).toBe(expectedDestination);
@@ -790,7 +799,7 @@ it("lists five missions for each hike while keeping legacy checks aligned", asyn
     "Spot the creek beside the trail.",
     "Read an interpretive sign about whiskey-making history.",
     "Find the wooden footbridge by the trailhead.",
-    "Follow the orange blazes on the Park Headquarters leg, then retrace your route.",
+    "If you take the optional Park Headquarters extension, look for orange blazes. Staying on the still spur? Pick a landmark to guide you back.",
   ]);
   expect(hikes.find((hike) => hike.id === 2)?.missions).toEqual([
     "Find Worthington House. Which window level would Glenn have watched from?",
@@ -811,21 +820,21 @@ it("lists five missions for each hike while keeping legacy checks aligned", asyn
     "Find a historic water channel or millrace and explain how flowing water could power machinery.",
     "Locate John Brown’s Fort and the marker identifying its original location.",
     "At The Point, find where the Potomac and Shenandoah rivers come together.",
-    "Visit the Lower Town Bookshop and collect a passport stamp.",
+    "Look for a passport stamp at the Lower Town Bookshop. If it’s closed or the stamp is unavailable, design your own Harpers Ferry stamp.",
   ]);
   expect(hikes.find((hike) => hike.id === 4)?.missions).toEqual([
-    "Follow Antietam Creek until you can see it bend.",
-    "Find a trail marker on the Snavely Ford loop and use it to check your direction.",
-    "Count the stone arches at Burnside Bridge.",
-    "Match the witness sycamore beside the bridge to the young tree in Gardner’s 1862 photo.",
-    "Look up at the steep bank across the creek. What could someone up there see that someone on the bridge couldn’t?",
+    "Find a bend in Antietam Creek from the trail. Trace its shape in the air. Which way is the water moving?",
+    "Find a trail marker on the Snavely Ford loop. Use it to show your hiking partner where the path goes next.",
+    "Count the stone arches of Burnside Bridge. Trace one curve with your finger in the air. Where does it carry the weight of the road?",
+    "Find the young sycamore under the arrow in Gardner’s photograph. Use the end of the bridge as a clue to spot the same tree today.",
+    "Compare the bridge and high bank with the 1862 photograph. Can you find three things that have changed and three that look the same?",
   ]);
   expect(hikes.find((hike) => hike.id === 7)?.missions).toEqual([
-    "Spot a red trail blaze from the trail and explain how blazes help hikers stay on the route.",
-    "Find three signs of winter in the forest, such as bare branches, frost, animal tracks or ice.",
-    "From the designated viewing area, count the visible cascades. If winter flow is low, count the rock ledges water flows over.",
-    "Without leaving the trail, spot a boulder or exposed rock and look for cracks, layers or other clues to how it changes over time.",
-    "Sign the First Day Hike binder at the Falls Trailhead, collect the official 2027 sticker and share your favorite Six Hikes of Christmas memory.",
+    "Be the family navigator. Spot a red blaze and show your hiking partner how it marks the Lower Trail.",
+    "Find three clues to the season. Try looking up in the branches, down at the ground and out into the forest.",
+    "From the viewing area, count the steps the water takes down the rocks. If the flow is low, count the ledges instead.",
+    "Where do you first hear the falls? From the trail, look for a crack or ledge that changes the water’s song. If it’s quiet, imagine the sound after rain.",
+    "Imagine you’re a raindrop at the top. Tell the story of your trip down the falls. Which sight or sound would you bring home?",
   ]);
   expect(loadRecords().records).toEqual([]);
 });
@@ -867,4 +876,252 @@ it("loads a previously saved Blue Blazes entry and its two mission checks", () =
     screen.getByRole("checkbox", { name: "Trail mission · Spot the creek beside the trail." }),
   ).toBeChecked();
   expect(screen.getByDisplayValue("We found the still together.")).toBeVisible();
+});
+
+it("edits and clears mixed feelings without losing a completed journal or its mission history", async () => {
+  vi.setSystemTime(new Date("2027-01-04T12:00:00Z"));
+  try {
+    const saved = {
+      hikeId: 7,
+      completed: true,
+      completedDate: "2026-12-15",
+      durationMinutes: 67,
+      actualDistanceMiles: 1.32,
+      juniorRangerBadgeEarned: true,
+      passportStampCollected: true,
+      weather: ["sunny"],
+      discoveries: ["water"],
+      missionProgressVersion: 4,
+      missionsCompleted: [true, false, false, false, true],
+      legacyMissionCompletions: { version: 2, completed: [true, true, false] },
+      favoritePart: "The view",
+      rating: 5,
+      createdAt: "2026-12-15T18:00:00Z",
+    };
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        schemaVersion: 1,
+        challengeYear: 2026,
+        records: [{ ...saved, feeling: "proud" }],
+      }),
+    );
+    const open = () => {
+      window.location.hash = "#record/cunningham-falls";
+      renderApp();
+      return within(screen.getByRole("group", { name: "Adventure feelings" }));
+    };
+    const first = open();
+    expect(first.getAllByRole("button")).toHaveLength(6);
+    expect(first.getByRole("button", { name: "Proud", pressed: true })).toBeVisible();
+    fireEvent.click(first.getByRole("button", { name: "Disliked it", pressed: false }));
+    fireEvent.click(first.getByRole("button", { name: "Happy" }));
+    fireEvent.click(first.getByRole("button", { name: "Happy", pressed: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    expect(loadRecords().records[0]).toMatchObject({ ...saved, feelings: ["proud", "disliked"] });
+    expect(loadRecords().records[0]).not.toHaveProperty("feeling");
+    cleanup();
+    window.location.hash = "#journal";
+    renderApp();
+    expect(screen.getByText("Proud")).toBeVisible();
+    expect(screen.getByText("Disliked it")).toBeVisible();
+    fireEvent.click(screen.getByText("Edit"));
+    const again = within(await screen.findByRole("group", { name: "Adventure feelings" }));
+    expect(again.getAllByRole("button", { pressed: true })).toHaveLength(2);
+    for (const button of again.getAllByRole("button", { pressed: true })) fireEvent.click(button);
+    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    expect(loadRecords().records[0]).toMatchObject({ ...saved, feelings: [] });
+    cleanup();
+    expect(open().queryByRole("button", { pressed: true })).toBeNull();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("keeps an earned Trail Master and its certificate after the lineup change and a new save", async () => {
+  vi.setSystemTime(new Date("2027-01-05T12:00:00Z"));
+  try {
+    const records = [3, 2, 5, 6, 8, 7].map((hikeId) => ({
+      hikeId,
+      completed: true,
+      completedDate: hikeId === 7 ? "2027-01-01" : "2026-12-15",
+      actualDistanceMiles: 2,
+    }));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ schemaVersion: 1, challengeYear: 2026, records }),
+    );
+    renderApp();
+    expect(screen.getByText("Christmas Trail Master!")).toBeVisible();
+    expect(screen.getByLabelText("5 of 6 required hikes completed")).toBeVisible();
+    fireEvent.click(screen.getByRole("link", { name: /Bonus Adventure.*Antietam/ }));
+    fireEvent.click(await screen.findByText("Record My Adventure"));
+    fireEvent.click(await screen.findByText("Earn My Badge"));
+    expect(loadRecords().previousAward).toMatchObject({
+      date: "2027-01-01",
+      stats: { miles: 12, adventures: 6, bonusAdventures: 0 },
+    });
+    cleanup();
+    window.location.hash = "#certificate";
+    renderApp();
+    expect(screen.getByText("January 1, 2027")).toBeVisible();
+    expect(screen.getByText("12.0")).toBeVisible();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("never overwrites unreadable local data on a normal journal save", () => {
+  localStorage.setItem(STORAGE_KEY, "invalid-json");
+  window.location.hash = "#record/south-mountain";
+  renderApp();
+  fireEvent.click(screen.getByText("Dismiss"));
+  fireEvent.click(screen.getByText("Earn My Badge"));
+  expect(screen.getByText(/Saving is paused/)).toBeVisible();
+  expect(localStorage.getItem(STORAGE_KEY)).toBe("invalid-json");
+});
+
+it("displays a retired patch in the journal without adding it to the current goal", () => {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({
+      schemaVersion: 1,
+      challengeYear: 2026,
+      records: [{ hikeId: 1, completed: true, feeling: "happy", notes: "Test archive" }],
+    }),
+  );
+  window.location.hash = "#journal";
+  renderApp();
+  expect(screen.getByAltText("Appalachian Adventurer badge")).toBeVisible();
+  expect(screen.getByText("Test archive")).toBeVisible();
+  expect(screen.getByText("Happy")).toBeVisible();
+  expect(screen.queryByText("Edit")).toBeNull();
+});
+
+it("shows registration as event information and accepts an independent South Mountain visit", () => {
+  vi.setSystemTime(new Date("2026-12-29T15:00:00Z"));
+  try {
+    window.location.hash = "#adventure/south-mountain";
+    renderApp();
+    expect(screen.getByText(/1 PM.*January 1, 2027.*50 people/)).toBeVisible();
+    expect(screen.getByRole("link", { name: /Register by email/ })).toHaveAttribute(
+      "href",
+      "mailto:SMRA.Interpreter@Maryland.gov",
+    );
+    expect(screen.queryByText(/AllTrails/)).toBeNull();
+    cleanup();
+    window.location.hash = "#record/south-mountain";
+    renderApp();
+    fireEvent.click(screen.getByText("Earn My Badge"));
+    expect(loadRecords().records[0]).toMatchObject({
+      hikeId: 9,
+      completed: true,
+      completedDate: "2026-12-29",
+      feelings: [],
+      passportStampCollected: false,
+    });
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it.each([9, 2])("celebrates only the first qualifying finish with hike %i last", async (lastId) => {
+  vi.setSystemTime(new Date("2027-01-01T19:00:00Z"));
+  try {
+    const last = hikes.find((h) => h.id === lastId)!;
+    saveRecords(
+      hikes
+        .filter((h) => h.id !== lastId)
+        .map((h) => ({
+          hikeId: h.id,
+          completed: true,
+          completedDate: "2026-12-25",
+          actualDistanceMiles: h.optional ? 12 : 2,
+          discoveries: ["water"],
+          weather: [],
+          passportStampCollected: false,
+          completedEntireHike: true,
+        })),
+    );
+    window.location.hash = "#record/" + last.slug;
+    renderApp();
+    fireEvent.click(screen.getByText("Earn My Badge"));
+    const reveal = within(screen.getByRole("dialog", { name: "Christmas Trail Master!" }));
+    expect(reveal.getAllByRole("img")).toHaveLength(7);
+    expect(reveal.getByRole("img", { name: last.badge.name })).toHaveClass("last-patch");
+    expect(reveal.getByText(/10.0 miles logged · 5 discoveries/)).toBeVisible();
+    for (const bonus of hikes.filter((h) => h.optional))
+      expect(reveal.queryByRole("img", { name: bonus.badge.name })).toBeNull();
+    fireEvent.click(reveal.getByText(/Open certificate/));
+    const field = await screen.findByLabelText(/relive one moment/);
+    expect(screen.getByText(/Includes .* mi from route estimates/)).toBeVisible();
+    const before = loadRecords().records;
+    const memory = "A cloud shaped like a castle";
+    fireEvent.change(field, { target: { value: memory } });
+    fireEvent.click(screen.getByText("Save memory"));
+    expect(loadRecords()).toMatchObject({ records: before, finalMemory: memory });
+    expect(screen.getByText("“" + memory + "”")).toBeVisible();
+    cleanup();
+    window.location.hash = "#record/" + last.slug;
+    renderApp();
+    fireEvent.click(screen.getByText("Save Changes"));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    cleanup();
+    window.location.hash = "#journal";
+    renderApp();
+    expect(screen.getByText("“" + memory + "”")).toBeVisible();
+    fireEvent.click(screen.getByText("Edit on my certificate"));
+    const reopened = await screen.findByLabelText(/relive one moment/);
+    expect(reopened).toHaveValue(memory);
+    fireEvent.change(reopened, { target: { value: "" } });
+    fireEvent.click(screen.getByText("Save memory"));
+    expect(loadRecords().finalMemory).toBeUndefined();
+    expect(screen.queryByText("“" + memory + "”")).toBeNull();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it("opens clues, the site illustration and the witness photo directly from missions", () => {
+  window.location.hash = "#missions";
+  renderApp();
+  const south = within(screen.getByRole("heading", { name: hikes[5].name }).closest("section")!);
+  fireEvent.click(south.getByText("Read the trail story"));
+  expect(south.getByText(/Three words on a stone/)).toBeVisible();
+  fireEvent.click(south.getByText("See the illustrated site map"));
+  fireEvent.click(south.getByText("View full map"));
+  expect(screen.getByRole("dialog", { name: hikes[5].name })).toBeVisible();
+  fireEvent.keyDown(document, { key: "Escape" });
+  expect(screen.getByRole("img", { name: /young sycamore/ })).toHaveAttribute(
+    "src",
+    expect.stringContaining("photos/burnside-bridge-1862.jpg"),
+  );
+});
+
+it("awards Trail Master when a corrected date qualifies, even after the deadline", () => {
+  vi.setSystemTime(new Date("2027-01-04T16:00:00Z"));
+  try {
+    const records = hikes
+      .filter((h) => !h.optional)
+      .map((h) => ({
+        hikeId: h.id,
+        completed: true,
+        completedDate: h.id === 9 ? "2027-01-02" : "2026-12-25",
+      }));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ schemaVersion: 1, lineupVersion: 2, challengeYear: 2026, records }),
+    );
+    window.location.hash = "#record/south-mountain";
+    renderApp();
+    fireEvent.change(screen.getByLabelText(/Date completed/), { target: { value: "2027-01-01" } });
+    fireEvent.click(screen.getByText("Save Changes"));
+    const reveal = screen.getByRole("dialog", { name: "Christmas Trail Master!" });
+    expect(reveal).not.toHaveTextContent(/miles logged|0 discoveries/);
+    expect(loadRecords().records.find((record) => record.hikeId === 9)?.completedDate).toBe(
+      "2027-01-01",
+    );
+  } finally {
+    vi.useRealTimers();
+  }
 });

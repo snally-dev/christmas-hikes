@@ -1,12 +1,19 @@
+import { useState } from "react";
+import { ChallengePatches } from "../components/ChallengePatches";
 import { ArrowLeft, Printer } from "lucide-react";
 import { useRecords } from "../context/RecordsContext";
 import { badgeUrl } from "../data/hikes";
-import { seasonStatus } from "../lib/season";
 import { formatDate } from "../lib/storage";
 
 export function CertificatePage() {
-  const { edition, records, today } = useRecords();
-  const { master } = seasonStatus(edition, records, today);
+  const { edition, season, finalMemory, saveMemory } = useRecords();
+  const [memory, setMemory] = useState(finalMemory ?? "");
+  const [saved, setSaved] = useState(false);
+  const { master } = season;
+  const estimatedMiles =
+    master && "plannedMiles" in master.stats && typeof master.stats.plannedMiles === "number"
+      ? master.stats.plannedMiles
+      : 0;
 
   return (
     <div className="page certificate-page">
@@ -27,10 +34,13 @@ export function CertificatePage() {
               height={445}
             />
             <h2>{edition.completionBadge.name}</h2>
+            <ChallengePatches />
             <p>
               Celebrating an explorer who completed all {edition.goal} required winter hikes in the
               Six Hikes of Christmas challenge.
-              {master.stats.bonusAdventures ? " The bonus adventure was completed too." : ""}
+              {master.stats.bonusAdventures
+                ? ` Plus ${master.stats.bonusAdventures} bonus adventure${master.stats.bonusAdventures === 1 ? "" : "s"}.`
+                : ""}
             </p>
             <dl>
               <div>
@@ -46,7 +56,40 @@ export function CertificatePage() {
                 <dd>{master.stats.stamps}</dd>
               </div>
             </dl>
+            {estimatedMiles > 0 && (
+              <p className="certificate-estimate">
+                Includes {estimatedMiles.toFixed(1)} mi from route estimates for hikes without
+                recorded mileage.
+              </p>
+            )}
+            {finalMemory && <blockquote className="final-memory">“{finalMemory}”</blockquote>}
           </article>
+          <form
+            className="paper-card keepsake-editor print-control"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setSaved(saveMemory(memory));
+            }}
+          >
+            <label htmlFor="final-memory">
+              If you could relive one moment from all six adventures, which would you choose?
+            </label>
+            <textarea
+              id="final-memory"
+              rows={3}
+              value={memory}
+              maxLength={300}
+              placeholder="Optional · Add a memory to your certificate and journal"
+              onChange={(event) => {
+                setMemory(event.target.value);
+                setSaved(false);
+              }}
+            />
+            <button type="submit" className="button button--secondary">
+              Save memory
+            </button>
+            <span role="status">{saved && (finalMemory ? "Memory saved" : "Memory cleared")}</span>
+          </form>
           <button className="button button--primary print-control" onClick={() => window.print()}>
             <Printer /> Print certificate
           </button>

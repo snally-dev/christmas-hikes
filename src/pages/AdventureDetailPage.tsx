@@ -2,6 +2,7 @@ import { ArrowLeft, Check, ExternalLink, MapPin, Pencil, Route, Stamp, Star } fr
 import { lazy, Suspense } from "react";
 import { AllTrailsMap } from "../components/AllTrailsMap";
 import { BadgeImage } from "../components/BadgeImage";
+import { TrailPhoto } from "../components/TrailPhoto";
 import { IllustratedTrailMap } from "../components/IllustratedTrailMap";
 import { useRecords } from "../context/RecordsContext";
 import { directionsUrl } from "../data/hikes";
@@ -45,7 +46,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
         <div className="detail-heading">
           <span className="eyebrow">
             {hike.optional
-              ? "Bonus Adventure · Hike 7"
+              ? `Bonus Adventure · Hike ${hike.scheduleNumber}`
               : `Hike ${hike.scheduleNumber ?? hike.id} of ${edition.goal}`}
           </span>
           <h1>{hike.name}</h1>
@@ -59,14 +60,24 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
             </p>
           )}
           <p>{hike.description}</p>
+          {hike.event && (
+            <section className="event-info">
+              <h2>{hike.event.name}</h2>
+              <p>{hike.event.detail}</p>
+              <a className="text-link" href={`mailto:${hike.event.email}`}>
+                Register by email at {hike.event.email}
+              </a>
+              <p>{hike.event.note}</p>
+            </section>
+          )}
           {hike.itinerary && (
             <section className="outing-itinerary" aria-labelledby="outing-itinerary-title">
-              <h2 id="outing-itinerary-title">Suggested outing</h2>
-              <ol>
+              <h2 id="outing-itinerary-title">Explore at Your Own Pace</h2>
+              <ul>
                 {hike.itinerary.map((stop) => (
                   <li key={stop}>{stop}</li>
                 ))}
-              </ol>
+              </ul>
             </section>
           )}
           {hike.trailTags && (
@@ -109,23 +120,28 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
                 </strong>
               </span>
             </div>
-            {hike.difficultyNote && <p className="fact-note">{hike.difficultyNote}</p>}
-            {hike.statsNote && <p className="fact-note">{hike.statsNote}</p>}
+            {hike.allTrails && (
+              <div>
+                <Star aria-hidden="true" />
+                <span>
+                  <small>AllTrails rating</small>
+                  <strong>
+                    {hike.allTrails?.rating
+                      ? `${hike.allTrails.rating.toFixed(1)} / 5`
+                      : "Not listed"}
+                  </strong>
+                </span>
+              </div>
+            )}
             <div>
-              <Star aria-hidden="true" />
               <span>
-                <small>AllTrails rating</small>
+                <small>{hike.durationRecorded ? "Recorded outing" : "Estimated duration"}</small>
                 <strong>
-                  {hike.allTrails?.rating
-                    ? `${hike.allTrails.rating.toFixed(1)} / 5`
-                    : "Not listed"}
+                  {hike.durationLabel ??
+                    (hike.durationMinutes === undefined
+                      ? "Not published"
+                      : `${hike.durationMinutes} min`)}
                 </strong>
-              </span>
-            </div>
-            <div>
-              <span>
-                <small>Family outing</small>
-                <strong>{hike.durationLabel ?? `${hike.durationMinutes} min`}</strong>
               </span>
             </div>
             {hike.allTrailsTimeLabel && (
@@ -136,16 +152,20 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
                 </span>
               </div>
             )}
-            <div>
-              <span>
-                <small>Route type</small>
-                <strong>
-                  {hike.routeProvider === "nps"
-                    ? `Official NPS ${routeLabels[hike.routeType].toLowerCase()}`
-                    : routeLabels[hike.routeType]}
-                </strong>
-              </span>
-            </div>
+            {hike.routeType && (
+              <div>
+                <span>
+                  <small>Route type</small>
+                  <strong>
+                    {hike.routeProvider === "nps"
+                      ? `Official NPS ${routeLabels[hike.routeType].toLowerCase()}`
+                      : routeLabels[hike.routeType]}
+                  </strong>
+                </span>
+              </div>
+            )}
+            {hike.difficultyNote && <p className="fact-note">{hike.difficultyNote}</p>}
+            {hike.statsNote && <p className="fact-note">{hike.statsNote}</p>}
           </div>
           <div className="detail-actions">
             {record?.completed ? (
@@ -263,6 +283,19 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
       )}
 
       <IllustratedTrailMap hike={hike} />
+      {hike.story?.photo && (
+        <section className="paper-card witness-card">
+          <div>
+            <span className="eyebrow">Then and now</span>
+            <h2>Find the witness tree</h2>
+            <p>
+              Start at the near end of the bridge. Follow the arrow to the young sycamore. Can you
+              match the bend of the road and the curve of the arches to the scene today?
+            </p>
+          </div>
+          <TrailPhoto photo={hike.story.photo} />
+        </section>
+      )}
 
       <section className="paper-card trail-mission">
         <div className="mission-heading">
@@ -319,7 +352,7 @@ export function AdventureDetailPage({ slug }: { slug: string }) {
           {hike.story && (
             <article className="look-for-story trail-story" aria-label="Trail story">
               <h3>{hike.story.title}</h3>
-              <p>{hike.story.text}</p>
+              <p className="story-text">{hike.story.text}</p>
               <p className="story-find-it">
                 <strong>Find it:</strong> {hike.story.findIt}
               </p>

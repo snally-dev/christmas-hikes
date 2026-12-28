@@ -1,5 +1,5 @@
 import type { Challenge } from "../data/hikes";
-import type { AdventureRecord } from "../types";
+import type { AdventureRecord, TrailMasterAward } from "../types";
 
 const DAY_MS = 86_400_000;
 const dayNumber = (date: string) => Date.parse(`${date}T00:00:00Z`) / DAY_MS;
@@ -48,10 +48,52 @@ function summarize(records: readonly AdventureRecord[], hikes: Challenge["hikes"
   };
 }
 
+// Earlier releases derived the certificate from completed records. Only reconstruct it
+// while reading a pre-South Mountain journal, never after adding a new bonus hike.
+export function previousTrailMaster(
+  edition: Challenge,
+  records: AdventureRecord[],
+  today: string,
+): TrailMasterAward | undefined {
+  if (edition.year !== 2026 || records.some((record) => record.hikeId === 9)) return;
+  const eligible = records.filter(
+    ({ completed, completedDate }) =>
+      completed &&
+      isCalendarDate(completedDate) &&
+      completedDate >= edition.startDate &&
+      completedDate <= edition.endDate &&
+      completedDate <= today,
+  );
+  // Catoctin Furnace replaced Antietam as a requirement. Before Cunningham
+  // Falls, the sixth hike was Weverton Cliffs (retired ID 1).
+  const furnace = records.some((record) => record.hikeId === 8);
+  const sixth = furnace || records.some((record) => record.hikeId === 7) ? 7 : 1;
+  const ids = [3, 2, 5, 6, furnace ? 8 : 4, sixth];
+  const required = eligible.filter((record) => ids.includes(record.hikeId));
+  if (required.length !== edition.goal) return;
+  const bonus = eligible.filter((record) => furnace && record.hikeId === 4);
+  const counted = [...required, ...bonus];
+  const { miles, stamps } = summarize(counted, edition.hikes);
+  const retired = required.find((record) => record.hikeId === 1);
+  return {
+    date: required
+      .map((record) => record.completedDate!)
+      .sort()
+      .at(-1)!,
+    stats: {
+      adventures: required.length,
+      bonusAdventures: bonus.length,
+      stamps,
+      miles: miles + (retired && retired.actualDistanceMiles === undefined ? 2 : 0),
+    },
+  };
+}
+
 export function seasonStatus(
   edition: Challenge,
   records: readonly AdventureRecord[],
   today: string,
+  previousAward?: TrailMasterAward,
 ) {
   const { startDate, endDate, goal, hikes } = edition;
   const completed = hikes
@@ -80,12 +122,13 @@ export function seasonStatus(
         : [];
     });
   const master =
-    eligible.length >= goal
+    previousAward ??
+    (eligible.length >= goal
       ? {
           date: eligible.map((record) => record.completedDate!).sort()[goal - 1],
           stats: summarize([...eligible, ...eligibleBonus], hikes),
         }
-      : undefined;
+      : undefined);
 
   return {
     phase: master

@@ -1,20 +1,23 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { challenge, editions, type Challenge } from "../data/hikes";
-import { challengeDate } from "../lib/season";
+import { challengeDate, seasonStatus } from "../lib/season";
 import { loadRecords, saveRecords } from "../lib/storage";
-import type { AdventureRecord } from "../types";
+import type { AdventureRecord, StorageEnvelope, ChallengeKeepsake } from "../types";
 
-interface RecordsContextValue {
+interface RecordsContextValue extends ChallengeKeepsake {
   records: AdventureRecord[];
   edition: Challenge;
   today: string;
+  season: ReturnType<typeof seasonStatus>;
+  saveMemory: (memory: string) => boolean;
+  readFailed: boolean;
   selectYear: (year: number) => void;
   warning?: string;
   error?: string;
-  celebrationHikeId?: number;
+  celebration?: { hikeId: number; trailMaster: boolean };
   getRecord: (hikeId: number) => AdventureRecord | undefined;
   upsertRecord: (record: AdventureRecord, celebrate?: boolean) => boolean;
-  replaceRecords: (records: AdventureRecord[]) => boolean;
+  replaceRecords: (backup: StorageEnvelope) => boolean;
   resetRecords: () => boolean;
   clearCelebration: () => void;
   clearMessage: () => void;
@@ -76,14 +79,23 @@ function EditionRecords({
     };
   }, [edition.timeZone]);
   const [records, setRecords] = useState(initial.records);
+  const [keepsake, setKeepsake] = useState<ChallengeKeepsake>({
+    previousAward: initial.previousAward,
+    finalMemory: initial.finalMemory,
+  });
+  const season = seasonStatus(edition, records, today, keepsake.previousAward);
+  const [readFailed, setReadFailed] = useState(Boolean(initial.warning));
   const [warning, setWarning] = useState(initial.warning);
   const [error, setError] = useState<string>();
-  const [celebrationHikeId, setCelebrationHikeId] = useState<number>();
+  const [celebration, setCelebration] = useState<RecordsContextValue["celebration"]>();
 
-  const commit = (next: AdventureRecord[]) => {
+  const commit = (next: AdventureRecord[], extras: ChallengeKeepsake) => {
     try {
-      saveRecords(next, edition);
+      saveRecords(next, edition, extras);
       setRecords(next);
+      setKeepsake({ previousAward: extras.previousAward, finalMemory: extras.finalMemory });
+      setReadFailed(false);
+      setWarning(undefined);
       setError(undefined);
       return true;
     } catch (caught) {
@@ -96,22 +108,35 @@ function EditionRecords({
     records,
     edition,
     today,
+    ...keepsake,
+    readFailed,
+    season,
+    saveMemory: (memory) =>
+      !readFailed &&
+      !!season.master &&
+      commit(records, { ...keepsake, finalMemory: memory.trim() || undefined }),
     selectYear,
     warning,
     error,
-    celebrationHikeId,
+    celebration,
     getRecord: (hikeId) => records.find((record) => record.hikeId === hikeId),
     upsertRecord: (record, celebrate = false) => {
+      if (readFailed) {
+        setError(initial.warning);
+        return false;
+      }
       const next = [...records.filter((item) => item.hikeId !== record.hikeId), record].sort(
         (a, b) => a.hikeId - b.hikeId,
       );
-      const saved = commit(next);
-      if (saved && celebrate) setCelebrationHikeId(record.hikeId);
-      return saved;
+      if (!commit(next, keepsake)) return false;
+      // A date correction can earn the award even on an already completed hike.
+      const trailMaster = !season.master && !!seasonStatus(edition, next, today).master;
+      if (celebrate || trailMaster) setCelebration({ hikeId: record.hikeId, trailMaster });
+      return true;
     },
-    replaceRecords: commit,
-    resetRecords: () => commit([]),
-    clearCelebration: () => setCelebrationHikeId(undefined),
+    replaceRecords: (backup) => commit(backup.records, backup),
+    resetRecords: () => commit([], {}),
+    clearCelebration: () => setCelebration(undefined),
     clearMessage: () => {
       setWarning(undefined);
       setError(undefined);

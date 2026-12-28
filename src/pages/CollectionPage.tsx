@@ -3,20 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { BadgeImage } from "../components/BadgeImage";
 import { useRecords } from "../context/RecordsContext";
 import { badgeUrl, editions } from "../data/hikes";
-import { seasonStatus } from "../lib/season";
 import { formatDate } from "../lib/storage";
 
 export function CollectionPage() {
-  const { records, edition, today, selectYear } = useRecords();
+  const { records, edition, season, previousAward, selectYear } = useRecords();
   const { hikes, goal, completionBadge } = edition;
-  const { master } = seasonStatus(edition, records, today);
-  const completed = records.filter((record) => record.completed);
-  const requiredCompleted = hikes.filter(
-    (hike) => !hike.optional && completed.some((record) => record.hikeId === hike.id),
-  ).length;
-  const bonusCompleted = hikes.filter(
-    (hike) => hike.optional && completed.some((record) => record.hikeId === hike.id),
-  ).length;
+  const { master } = season;
+  const { adventures: requiredCompleted, bonusAdventures: bonusCompleted } = season.stats;
   const [openId, setOpenId] = useState<number>();
   const dialogRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -106,8 +99,16 @@ export function CollectionPage() {
           </div>
         </div>
         {bonusCompleted > 0 && (
-          <p className="collection-bonus-note">Plus {bonusCompleted} bonus adventure collected</p>
+          <p className="collection-bonus-note">
+            Plus {bonusCompleted} bonus adventure{bonusCompleted === 1 ? "" : "s"} collected
+          </p>
         )}
+        {edition.year === 2026 &&
+          records.some((record) => record.hikeId === 1 && record.completed) && (
+            <a className="text-link" href="#journal">
+              See your archived Weverton Cliffs badge in the journal
+            </a>
+          )}
       </header>
       <section className="master-banner">
         <img
@@ -121,14 +122,18 @@ export function CollectionPage() {
           </h2>
           {master ? (
             <>
-              <p>Earned {formatDate(master.date)}</p>
+              <p>
+                Earned {formatDate(master.date)}
+                {previousAward && " with the earlier lineup"}
+              </p>
               <a className="button button--secondary" href="#certificate">
                 View certificate
               </a>
             </>
           ) : (
             <p>
-              Earn this patch by completing all {goal} required hikes during the challenge season.
+              Earn this patch by completing all {goal} required hikes from{" "}
+              {formatDate(edition.startDate)} through {formatDate(edition.endDate)}.
             </p>
           )}
         </div>
@@ -136,7 +141,7 @@ export function CollectionPage() {
       <div className="collection-case">
         <div className="case-plaque">
           <span>Six Hikes of Christmas</span>
-          <small>{edition.year} National Park Collection</small>
+          <small>{edition.year} Park Collection</small>
         </div>
         <div className="collection-grid">
           {hikes.map((hike) => {

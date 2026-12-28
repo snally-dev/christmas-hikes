@@ -3,7 +3,6 @@ import { BadgeImage } from "../components/BadgeImage";
 import { useRecords } from "../context/RecordsContext";
 import { assetUrl, badgeUrl } from "../data/hikes";
 import { allTrailsUrl, useRouteSettings } from "../data/privateRoutes";
-import { seasonStatus } from "../lib/season";
 import { formatDate } from "../lib/storage";
 
 const seasonalHeadings = {
@@ -15,17 +14,26 @@ const seasonalHeadings = {
 };
 
 export function AdventuresPage() {
-  const { records, edition, today } = useRecords();
+  const { records, edition, season, previousAward } = useRecords();
   const { hikes, goal } = edition;
   const settings = useRouteSettings();
   const collectionUrl = allTrailsUrl(edition.allTrailsCollectionUrl ?? settings?.collectionUrl);
-  const { phase, master, stats, remainingMiles } = seasonStatus(edition, records, today);
+  const { phase, master, stats, remainingMiles } = season;
+  const reportingFinale =
+    stats.adventures === goal - 1 &&
+    hikes.some(
+      (hike) =>
+        hike.slug === "south-mountain" &&
+        !records.some((record) => record.hikeId === hike.id && record.completed),
+    );
   const encouragement =
     stats.adventures === 0
       ? "Pick any trail to start your passport."
-      : stats.adventures < goal
-        ? "Every trail has a new story to bring home."
-        : "Your trail patch collection is full!";
+      : reportingFinale
+        ? "Five patches earned! Be a reporter at South Mountain. What headline would you give your six hikes?"
+        : stats.adventures < goal
+          ? "Every trail has a new story to bring home."
+          : "You’ve collected all the required trail patches!";
 
   return (
     <div className="page adventures-page">
@@ -49,8 +57,13 @@ export function AdventuresPage() {
               <img src={badgeUrl(edition.completionBadge.unlockedImage)} alt="" />
               <div>
                 <p>
-                  Completed {goal} required hikes on {formatDate(master.date)}
-                  {master.stats.bonusAdventures ? " · plus the bonus adventure" : ""}
+                  {previousAward
+                    ? "Earned with the earlier lineup on "
+                    : "Completed the challenge on "}
+                  {formatDate(master.date)}
+                  {master.stats.bonusAdventures
+                    ? ` · plus ${master.stats.bonusAdventures} bonus`
+                    : ""}
                 </p>
                 <a href="#certificate">View your certificate</a>
               </div>
@@ -77,7 +90,7 @@ export function AdventuresPage() {
         </div>
         <dl className="summary-row">
           <div>
-            <dt>Badges collected</dt>
+            <dt>Required badges</dt>
             <dd>
               {stats.adventures} / {goal}
             </dd>
@@ -101,7 +114,7 @@ export function AdventuresPage() {
             completed
           </p>
         )}
-        {stats.adventures > 0 && (
+        {stats.adventures + stats.bonusAdventures > 0 && (
           <p className="mileage-breakdown">
             {stats.plannedMiles.toFixed(2)} mi from planned routes · {stats.actualMiles.toFixed(2)}{" "}
             mi recorded in the journal
@@ -113,14 +126,13 @@ export function AdventuresPage() {
         <div>
           <h2>Choose an adventure</h2>
           <p>
-            {goal} required hikes + {hikes.filter((hike) => hike.optional).length} bonus adventure ·{" "}
-            {edition.targetMiles.toFixed(2)} planned miles ·{" "}
+            {goal} required hikes + {hikes.filter((hike) => hike.optional).length} bonus adventures
+            · {edition.targetMiles.toFixed(2)} planned miles ·{" "}
             {edition.targetElevationGainFeet?.toLocaleString() ?? "—"} ft known climb
           </p>
           <p className="route-summary-note">
-            Includes an estimated 2.0-mile Catoctin custom outing; combined distance and elevation
-            are not published. Known climb: {edition.targetElevationGainFeet?.toLocaleString()} ft
-            across {edition.targetElevationGainKnownHikes} hikes. Bonus miles are separate.
+            Catoctin Furnace and South Mountain are about 2 miles each. Climb is published for{" "}
+            {edition.targetElevationGainKnownHikes} required hikes. Bonus miles are separate.
           </p>
         </div>
         <a className="button button--secondary" href="#missions">
@@ -149,7 +161,7 @@ export function AdventuresPage() {
               <BadgeImage hike={hike} earned={earned} priority={index < 3} showStatus={false} />
               <div className="adventure-card__copy">
                 <span className="eyebrow">
-                  {hike.optional ? "Bonus Adventure" : `Hike ${hike.scheduleNumber ?? hike.id}`}
+                  {`${hike.optional ? "Bonus Adventure · " : ""}Hike ${hike.scheduleNumber ?? hike.id}`}
                 </span>
                 {earned && (
                   <span className="status-chip status-chip--earned">
@@ -160,7 +172,10 @@ export function AdventuresPage() {
                 {hike.subtitle && <p>{hike.subtitle}</p>}
                 <p>{hike.park}</p>
                 <div className="trail-meta">
-                  <span>{hike.distanceMiles.toFixed(1)} mi</span>
+                  <span>
+                    {hike.distanceEstimated && "About "}
+                    {hike.distanceMiles.toFixed(1)} mi
+                  </span>
                 </div>
               </div>
             </a>

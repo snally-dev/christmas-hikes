@@ -64,7 +64,7 @@ export function IllustratedTrailMap({ hike }: { hike: AdventureDefinition }) {
         <div className="illustrated-map-heading">
           <div>
             <span className="eyebrow">Field guide illustration</span>
-            <h2 id={headingId}>Illustrated trail map</h2>
+            <h2 id={headingId}>{hike.event ? "Illustrated site map" : "Illustrated trail map"}</h2>
           </div>
           <button
             className="button button--secondary"

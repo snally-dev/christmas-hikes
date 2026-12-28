@@ -26,8 +26,7 @@
   .field-grid--three {
     grid-template-columns: repeat(2, 1fr);
   }
-  .choice-grid--six,
-  .choice-grid--five {
+  .choice-grid--six {
     grid-template-columns: repeat(3, 1fr);
   }
   .collection-grid {
@@ -142,7 +141,6 @@
   .memory-fields > label:last-child {
     grid-column: auto;
   }
-  .choice-grid--five,
   .choice-grid--six,
   .choice-grid--four {
     grid-template-columns: repeat(2, 1fr);
@@ -211,7 +209,6 @@
   }
   .journal-stats {
     padding: 12px 15px;
-    flex-wrap: wrap;
     gap: 10px 15px;
   }
   .settings-list section {
@@ -254,7 +251,17 @@
     display: none;
   }
   .certificate {
+    padding: 20px;
     break-inside: avoid;
+  }
+  .certificate > img {
+    width: 110px;
+  }
+  .certificate h1 {
+    font-size: 2.25rem;
+  }
+  .certificate .challenge-patches {
+    max-width: 380px;
   }
   .timeline-entry {
     break-inside: avoid;

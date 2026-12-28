@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 600" width="900" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">South Mountain · Gathland State Park</title>
+  <desc id="desc">Landmark sketch at Crampton’s Gap. The Appalachian Trail passes the foot of the War Correspondents Memorial Arch. The battlefield interpretive trail lies east of the arch. No guided route or scale is shown.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#9dc4cc"/><stop offset="1" stop-color="#fff3cd"/>
+    </linearGradient>
+    <pattern id="stone" width="44" height="19" patternUnits="userSpaceOnUse">
+      <rect width="44" height="19" fill="#65594c"/>
+      <path fill="#aa9172" d="M0 0h24v8H0zM13 10h30v8H13z"/>
+      <path fill="#bda78a" d="M26 0h17v8H26zM0 10h11v8H0z"/>
+    </pattern>
+    <g id="pine">
+      <path stroke="#584e3e" stroke-width="5" d="M0 0v-70"/>
+      <path fill="currentColor" d="M0-98l-19 38 10-3-17 32 10-3-18 26Q0-1 34-8L16-34l10 3L9-63l10 3z"/>
+      <path fill="#f7f4df" d="M0-98l-15 30 13-8 15 5zM-13-54l-9 17 13-8 9 3zM16-34l-10 12 9-3 12 7z"/>
+    </g>
+    <g id="grove" color="#487062">
+      <use xlink:href="#pine" transform="translate(42 -4) scale(.83)"/>
+      <use xlink:href="#pine" transform="translate(76 12) scale(1.2)" color="#305749"/>
+      <use xlink:href="#pine" transform="translate(12 15) scale(1.3)" color="#264c42"/>
+      <use xlink:href="#pine" transform="translate(115 18) scale(.75)"/>
+    </g>
+    <clipPath id="frame"><rect x="26" y="88" width="848" height="400" rx="15"/></clipPath>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#253f35}
+      .serif{font-family:Georgia,serif;font-weight:bold}
+      .label{font-size:18px;font-weight:bold}
+      .small{font-size:15px}
+      .tag{letter-spacing:2px;font-weight:bold;font-size:13px;fill:#943d29}
+    </style>
+  </defs>
+  <rect width="900" height="600" rx="16" fill="#f6eedb"/>
+  <text x="32" y="45" class="serif" font-size="33">South Mountain</text>
+  <text x="34" y="70" class="label">Gathland State Park · Crampton’s Gap</text>
+  <text x="866" y="46" text-anchor="end" class="tag">LANDMARK SKETCH</text>
+  <text x="866" y="69" text-anchor="end" class="small">Blue Ridge Mountains · Maryland</text>
+  <g clip-path="url(#frame)">
+    <rect x="26" y="88" width="848" height="400" fill="url(#sky)"/>
+    <circle cx="580" cy="173" r="47" fill="#ffe2a0"/>
+    <path fill="#fff6dc" d="M493 184q24-9 42-5 16-16 36-4 27-6 71 9zM228 153q20-9 34-6 19-18 43 0 20-2 35 6z"/>
+    <path fill="#77999a" d="M0 169Q135 110 302 211T563 213Q670 146 737 161T900 118V440H0z"/>
+    <path fill="#547874" d="M0 185Q81 138 256 222T483 262Q627 173 727 214T900 183V450H0z"/>
+    <path fill="#395e54" d="M0 277q152-81 308 0t264 12q91-70 328-45v207H0z"/>
+    <use xlink:href="#grove" transform="translate(162 344)"/>
+    <use xlink:href="#grove" transform="translate(263 335) scale(.73)"/>
+    <use xlink:href="#grove" transform="translate(573 344) scale(.75)"/>
+    <use xlink:href="#grove" transform="translate(718 339)"/>
+    <path fill="#d3dfd9" d="M0 349Q173 306 302 330T591 336T900 359V510H0z"/>
+    <path fill="#fff9ea" d="M0 386Q247 302 552 350T900 386V510H0z"/>
+    <ellipse cx="457" cy="363" rx="144" ry="10" fill="#bdcbc3"/>
+    <g stroke="#534c40" stroke-width="3" fill="url(#stone)">
+      <path fill-rule="evenodd" d="M383 363V152h15v8h14v-8h15v8h14v-8h15v8h14v-8h15v8h14v-8h15v8h14v-8h15v-19h12v230h-51v-44a47 47 0 0 0-94 0v44z
+      M400 238v-35a18 18 0 0 1 36 0v35zM449 238v-35a18 18 0 0 1 36 0v35zM498 238v-35a18 18 0 0 1 36 0v35z"/>
+      <path d="M337 363l8-229-5-7v-16h10v8h11v-8h11v8h11v-8h10v16l-5 7v229z"/>
+      <path fill="#58453a" d="M354 207h23v29h-23z"/>
+      <path stroke="#873f2e" stroke-width="10" fill="none" d="M346 251h206M404 317a53 53 0 0 1 106 0"/>
+      <path stroke="#fffcf2" stroke-width="4" d="M340 110h11m9 0h12m11 0h11m5 40h127"/>
+    </g>
+    <g stroke="#524135" stroke-width="4" fill="#826244">
+      <path d="M84 391l27-86-6-82-59-74-4-18 64 67-18-115h33l16 112 54-93 9 8-58 119 13 164z"/>
+      <path d="M122 298l-4-68m12 92l-11 40m18-40l4 21M98 356l8-22"/>
+      <path fill="white" stroke-width="1" d="M118 242l18-2 3 53-18 2z"/>
+    </g>
+    <g transform="translate(650 296) rotate(8)" stroke="#584636" stroke-width="4">
+      <path d="M12 23v38m63-38v38" stroke-width="9"/>
+      <rect width="87" height="36" fill="#f5e5bc"/>
+      <path d="M8 8h37M8 16h29M8 24h32" stroke-width="2"/>
+      <path fill="#527968" d="M51 28l11-17 17 17z"/>
+    </g>
+    <use xlink:href="#grove" transform="translate(807 370) scale(1.5)"/>
+    <g text-anchor="middle">
+      <text x="173" y="417" class="label">Appalachian Trail</text>
+      <text x="173" y="441" class="small">Look for a white blaze.</text>
+      <text x="173" y="462" class="small">The trail passes the arch.</text>
+      <rect x="301" y="384" width="298" height="91" rx="12" fill="#26483b"/>
+      <text x="450" y="408" class="tag" style="fill:#ffd694">MEETING POINT</text>
+      <text x="450" y="434" class="serif" font-size="21" style="fill:white">War Correspondents</text>
+      <text x="450" y="458" class="serif" font-size="21" style="fill:white">Memorial Arch</text>
+      <text x="737" y="417" class="label">Battlefield waysides</text>
+      <text x="737" y="441" class="small">Interpretive trail east</text>
+      <text x="737" y="462" class="small">of the arch, downhill</text>
+    </g>
+  </g>
+  <rect x="26" y="88" width="848" height="400" rx="15" fill="none" stroke="#345444" stroke-width="2"/>
+  <text x="450" y="528" text-anchor="middle" class="label">The guided route is unpublished and is not drawn here.</text>
+  <text x="450" y="560" class="tag" text-anchor="middle">NOT TO SCALE · NOT FOR NAVIGATION</text>
+</svg>

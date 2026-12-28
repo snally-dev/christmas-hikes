@@ -9,6 +9,7 @@ import {
   Stamp,
 } from "lucide-react";
 import { BadgeImage } from "../components/BadgeImage";
+import { badgeUrl } from "../data/hikes";
 import { ShareHike } from "../components/ShareHike";
 import { missionChecksFor } from "../lib/missions";
 import { useRecords } from "../context/RecordsContext";
@@ -16,7 +17,7 @@ import { discoveryOptions, feelingOptions, labelFor, weatherOptions } from "../l
 import { formatDate, formatDuration } from "../lib/storage";
 
 export function JournalPage() {
-  const { records, edition } = useRecords();
+  const { records, edition, finalMemory, season } = useRecords();
   const completed = records
     .filter((record) => record.completed)
     .sort((a, b) => (b.completedDate ?? "").localeCompare(a.completedDate ?? ""));
@@ -33,6 +34,17 @@ export function JournalPage() {
           </button>
         )}
       </header>
+      {finalMemory && (
+        <section className="paper-card journal-keepsake">
+          <span className="eyebrow">One moment I’d relive</span>
+          <blockquote className="final-memory">“{finalMemory}”</blockquote>
+          {season.master && (
+            <a className="text-link print-control" href="#certificate">
+              Edit on my certificate
+            </a>
+          )}
+        </section>
+      )}
       {!completed.length ? (
         <section className="empty-state">
           <div className="empty-icon">
@@ -48,10 +60,11 @@ export function JournalPage() {
         <div className="timeline">
           {completed.map((record, index) => {
             const hike = edition.hikes.find((item) => item.id === record.hikeId);
-            if (!hike) return null;
-            const missions = hike.missions ?? [hike.mission, hike.secondMission];
-            const completedMissions = missionChecksFor(hike, record);
-            const feeling = feelingOptions.find((option) => option.value === record.feeling);
+            const missions = hike ? (hike.missions ?? [hike.mission, hike.secondMission]) : [];
+            const completedMissions = hike ? missionChecksFor(hike, record) : [];
+            const feelings = feelingOptions.filter((option) =>
+              record.feelings?.includes(option.value),
+            );
             return (
               <article className="timeline-entry" key={record.hikeId}>
                 <div className="timeline-marker">
@@ -60,22 +73,32 @@ export function JournalPage() {
                 <div className="journal-card">
                   <header>
                     <div className="journal-badge">
-                      <BadgeImage hike={hike} earned size="small" showStatus={false} />
+                      {hike ? (
+                        <BadgeImage hike={hike} earned size="small" showStatus={false} />
+                      ) : (
+                        <img
+                          width="90"
+                          height="90"
+                          className="archived-patch"
+                          src={badgeUrl("01-weverton-cliffs.webp")}
+                          alt="Appalachian Adventurer badge"
+                        />
+                      )}
                     </div>
                     <div>
                       <span className="journal-date">
                         <CalendarDays size={15} />
                         {formatDate(record.completedDate)}
                       </span>
-                      <h2>{hike.name}</h2>
+                      <h2>{hike?.name ?? "Weverton Cliffs · Appalachian Trail"}</h2>
                       <p>
                         <MapPin size={14} />
-                        {hike.park}
+                        {hike?.park ?? "Archived adventure"}
                       </p>
                     </div>
-                    <a href={`#record/${hike.slug}`}>Edit</a>
+                    {hike && <a href={`#record/${hike.slug}`}>Edit</a>}
                   </header>
-                  <ShareHike hike={hike} />
+                  {hike && <ShareHike hike={hike} />}
                   <div className="journal-stats">
                     <span>
                       <Footprints />{" "}
@@ -86,11 +109,11 @@ export function JournalPage() {
                         <Clock3 /> <strong>{formatDuration(record.durationMinutes)}</strong>
                       </span>
                     )}
-                    {feeling && (
-                      <span className="feeling-stat">
+                    {feelings.map((feeling) => (
+                      <span key={feeling.value} className="feeling-stat">
                         <b>{feeling.emoji}</b> <strong>{feeling.label}</strong>
                       </span>
-                    )}
+                    ))}
                     {record.rating && (
                       <span className="stars" aria-label={`${record.rating} out of 5 stars`}>
                         {Array.from({ length: record.rating }, (_, i) => (

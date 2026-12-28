@@ -112,7 +112,7 @@
         "Spot the creek beside the trail.",
         "Read an interpretive sign about whiskey-making history.",
         "Find the wooden footbridge by the trailhead.",
-        "Follow the orange blazes on the Park Headquarters leg, then retrace your route."
+        "If you take the optional Park Headquarters extension, look for orange blazes. Staying on the still spur? Pick a landmark to guide you back."
       ],
       "distanceLabel": "0.6 mi (AllTrails)",
       "routeSources": {
@@ -156,7 +156,8 @@
         "label": "Blue Blazes Whiskey Still Trail · 0.6 mi · 4.6/5",
         "id": 10831659,
         "rating": 4.6
-      }
+      },
+      "durationRecorded": true
     },
     {
       "id": 2,
@@ -499,7 +500,7 @@
         "coordinateAccuracy": "exact"
       },
       "description": "Ride the park shuttle from the Visitor Center to Lower Town, walk the Virginius Island loop among historic mill ruins, then explore Lower Town and return by shuttle.",
-      "distanceMiles": 1.0,
+      "distanceMiles": 1,
       "distanceEstimated": false,
       "difficulty": "easy",
       "routeType": "loop",
@@ -540,7 +541,7 @@
         "Find a historic water channel or millrace and explain how flowing water could power machinery.",
         "Locate John Brown’s Fort and the marker identifying its original location.",
         "At The Point, find where the Potomac and Shenandoah rivers come together.",
-        "Visit the Lower Town Bookshop and collect a passport stamp."
+        "Look for a passport stamp at the Lower Town Bookshop. If it’s closed or the stamp is unavailable, design your own Harpers Ferry stamp."
       ],
       "resources": [
         {
@@ -638,7 +639,7 @@
       "scheduleNumber": 5,
       "slug": "catoctin-furnace",
       "name": "Catoctin Furnace · Iron Trail & Historic Village",
-      "subtitle": "Sunday, December 27, 2026 · Dad and Hazel",
+      "subtitle": "Historic ironworks and village paths",
       "park": "Cunningham Falls State Park · Manor Area",
       "parkType": "Maryland State Park",
       "location": "Thurmont, Maryland",
@@ -664,7 +665,7 @@
         "coordinateAccuracy": "approximate"
       },
       "description": "A custom, family-paced walk linking the historic furnace area, African American Cemetery Interpretive Trail, Museum of the Ironworker, village features, and a portion of the Iron Trail. The route is estimated at about 2 miles; no combined route is published.",
-      "distanceMiles": 2.0,
+      "distanceMiles": 2,
       "distanceEstimated": true,
       "distanceLabel": "About 2.0 mi (custom outing estimate)",
       "difficulty": "easy",
@@ -674,7 +675,7 @@
       "routeGeometryVerified": false,
       "allTrailsRouteType": "custom",
       "durationMinutes": 180,
-      "durationLabel": "Flexible 11 AM–2 PM outing",
+      "durationLabel": "About 3 hours with time to explore",
       "mission": "Iron Detective — Find the furnace stack and investigate how it turned raw materials into iron.",
       "secondMission": "Ruins Explorer — From the public path, locate the Ironmaster’s Mansion ruins and imagine what the building once looked like. Do not enter the ruins.",
       "missions": [
@@ -785,12 +786,13 @@
         "lockedImage": "badges/catoctin-furnace-locked.webp"
       },
       "itinerary": [
-        "11:00 AM — Arrive and explore the furnace ruins from public paths.",
-        "11:15 AM — Walk the Iron Trail and African American Cemetery Interpretive Trail; adjust the order and turnaround to conditions and museum access.",
-        "12:15 PM — Explore the Museum of the Ironworker if it is open (normally winter weekends, 10 AM–4 PM; holiday/weather closures may apply).",
-        "12:45 PM — Optional driving detour to Catoctin Mountain Park Visitor Center for its separate NPS passport cancellation.",
-        "1:15 PM — Lunch in Thurmont.",
-        "2:00 PM — Finish the outing."
+        "Explore the furnace ruins from the public paths.",
+        "Walk as much of the Iron Trail as you like.",
+        "Visit the African American Cemetery Interpretive Trail respectfully. Stay on the path and pause at the overlook.",
+        "Look for traces of village life among the historic buildings.",
+        "Explore the Museum of the Ironworker if open, or read the outdoor panels.",
+        "Find the historic iron bridge over Little Hunting Creek.",
+        "For an optional passport stop, take a separate drive to the Catoctin Mountain Park Visitor Center."
       ],
       "seasonalNotes": [
         "Cunningham Falls Manor Area park hours are 10 AM to sunset November–March. Check current park notices, weather and trail closures. Winter surfaces can be icy or slick near water; use traction and turn back if unsafe.",
@@ -887,153 +889,143 @@
       }
     },
     {
-      "id": 7,
+      "id": 9,
       "scheduleNumber": 6,
-      "slug": "cunningham-falls",
-      "name": "Cunningham Falls",
-      "trailMap": {
-        "image": "maps/cunningham-falls-map.svg",
-        "fallbackImage": "maps/cunningham-falls-map.webp",
-        "alt": "Schematic red-blazed Lower Trail from William Houck Area parking to Cunningham Falls. South Beach is marked separately for the First Day Hike Open House. Not for navigation.",
-        "note": "South Beach and the Open House are separate from the 1.2-mile Lower Trail route. Maryland DNR describes the Lower Trail as about 1 mile round trip."
-      },
-      "subtitle": "First Day Hike & Open House",
-      "park": "Cunningham Falls State Park",
-      "parkCode": "cunn",
-      "parkUrl": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx",
-      "address": "14274 William Houck Drive, Thurmont, MD 21788",
-      "drivingDestination": "14274 William Houck Drive, Thurmont, MD 21788",
-      "arrivalNote": "Park in the designated day-use parking near the Lower Trail in the William Houck Area. Follow park signs to South Beach for the Open House. This is separate from the Manor Area near Catoctin Furnace.",
-      "feeNote": "Maryland vehicles: $3; out-of-state vehicles: $5. Pay by cash or check at the entrance honor box.",
-      "feeUrl": "https://dnr.maryland.gov/publiclands/Pages/firstdayhikes.aspx",
+      "slug": "south-mountain",
+      "name": "South Mountain · Gathland State Park",
+      "subtitle": "First Day Hike · January 1, 2027",
+      "park": "Gathland State Park",
+      "parkType": "Maryland State Park",
+      "location": "Jefferson, Maryland",
+      "region": "South Mountain, Blue Ridge Mountains",
+      "parkCode": "gathland",
+      "parkUrl": "https://dnr.maryland.gov/publiclands/Pages/western/gathland.aspx",
+      "address": "900 Arnoldstown Road, Jefferson, MD 21755",
+      "drivingDestination": "900 Arnoldstown Road, Jefferson, MD 21755",
+      "arrivalNote": "Gathland is about a mile west of Burkittsville off MD 17. Use 900 Arnoldstown Road, Jefferson, MD 21755 and follow signs for park parking. Meet at the stone arch at the park entrance. DNR recommends carpooling because space is limited and lists portable toilets for the event.",
+      "feeNote": "Check with the park about current fees before visiting. Registration is required for the ranger-led event.",
+      "feeUrl": "https://dnr.maryland.gov/publiclands/Pages/parkinfo.aspx?parkname=Gathland",
       "trailhead": {
-        "name": "William Houck Area day-use parking near Lower Trail",
-        "coordinates": {
-          "latitude": 39.619158,
-          "longitude": -77.466383
-        },
-        "coordinateAccuracy": "approximate"
+        "name": "War Correspondents Memorial Arch"
       },
-      "description": "Finish the Six Hikes of Christmas in the Catoctin Mountains with a visit to Maryland’s tallest cascading waterfall. Follow the forest trail to Cunningham Falls, complete five final adventure missions and celebrate the new year at the park’s official First Day Hike Open House. This is the sixth and final adventure of the challenge.",
-      "distanceMiles": 1.2,
-      "distanceEstimated": false,
-      "distanceLabel": "1.2 miles (AllTrails; DNR describes about 1 mile round trip)",
-      "elevationGainFeet": 164,
-      "elevationGainLabel": "164 ft gain (AllTrails)",
-      "durationMinutes": 60,
-      "durationLabel": "30–60 min family hiking estimate",
-      "allTrailsTimeLabel": "30 min avg",
-      "allTrailsRouteType": "verified",
-      "statsSource": "alltrails",
+      "description": "Today you’re the mountain correspondent. A reporter named Gath built a giant stone arch here to honor people who told stories. Your assignment is to bring home the story of six Christmas adventures. What would you put on the front page?",
+      "event": {
+        "name": "Interpreting South Mountain",
+        "detail": "The ranger-led walk starts at 1 PM on January 1, 2027 at the War Correspondents Memorial Arch. Registration is required and limited to 50 people.",
+        "email": "SMRA.Interpreter@Maryland.gov",
+        "note": "You can also explore on your own. The event time and attendance have no effect on your badge."
+      },
+      "distanceMiles": 2,
+      "distanceEstimated": true,
+      "distanceLabel": "About 2 miles (guided walk)",
+      "statsSource": "dnr",
       "difficulty": "easy",
-      "routeType": "out_and_back",
-      "returnsToStart": true,
-      "mission": "Spot a red trail blaze from the trail and explain how blazes help hikers stay on the route.",
-      "secondMission": "Find three signs of winter in the forest, such as bare branches, frost, animal tracks or ice.",
+      "difficultyNote": "DNR describes a beginner-friendly woodland walk on a trail unsuitable for strollers.",
+      "routeGeometryVerified": false,
+      "statsNote": "DNR has not published the exact guided route, elevation gain or duration.",
+      "trailName": "Interpreting South Mountain · wooded trail at Gathland",
+      "trailTags": ["Ranger-led First Day Hike", "Crampton’s Gap"],
       "missionTitles": [
-        "Follow the Red Blazes",
-        "Winter Detective",
-        "Count the Cascades",
-        "Read the Rocks",
-        "First Day Finisher"
+        "Guardian of the Gap",
+        "Stories in Stone",
+        "White Blaze Explorer",
+        "Mountain Time Traveler",
+        "First Day Adventurer"
       ],
       "missions": [
-        "Spot a red trail blaze from the trail and explain how blazes help hikers stay on the route.",
-        "Find three signs of winter in the forest, such as bare branches, frost, animal tracks or ice.",
-        "From the designated viewing area, count the visible cascades. If winter flow is low, count the rock ledges water flows over.",
-        "Without leaving the trail, spot a boulder or exposed rock and look for cracks, layers or other clues to how it changes over time.",
-        "Sign the First Day Hike binder at the Falls Trailhead, collect the official 2027 sticker and share your favorite Six Hikes of Christmas memory."
+        "Trace the ridge in the air. Imagine guiding a wagon across South Mountain in 1862. Where would you cross? Why would a gap help?",
+        "Look for a shape, a name or a symbol on the arch or in its illustration. What would you tell a reader about the people this monument honors?",
+        "Can you spot a white rectangle from an open path or on the illustrated tree? It marks the Appalachian Trail. Point out how one little blaze helps hikers on a trail stretching from Georgia to Maine.",
+        "Solve the mystery of “Good Night Gath” using the story or a wayside. What did Gath build for himself that he never used? How do people use the mountain today?",
+        "Tell your hiking partner one thing you learned from the ranger, a sign or this guide. Interview each other about your favorite Christmas hiking memories. Give your report a headline!"
       ],
-      "missionNote": "Complete every mission from designated trails and viewing areas. Do not climb rocks around the waterfall.",
+      "missionNote": "Report from open paths in any order. You can use the illustration and story for clues, even if the buildings are closed or you’re exploring without a ranger.",
       "highlights": [
-        "Cunningham Falls, Maryland’s tallest cascading waterfall",
-        "Red-blazed Lower Trail",
-        "Catoctin Mountains forest and mountain scenery",
-        "Maryland State Parks First Day Hike"
+        "War Correspondents Memorial Arch",
+        "Crampton’s Gap and the Battle of South Mountain",
+        "Remains of George Alfred Townsend’s mountain estate",
+        "Appalachian Trail white blazes"
       ],
-      "routeNotes": "Follow the red-blazed Lower Trail from the William Houck Area toward Cunningham Falls. DNR describes it as ½ mile each way, with interpretive signs and benches; the trail ends at the falls. Return along the same trail from the designated viewing area. The official round trip is about 1 mile; AllTrails maps a slightly longer 1.2-mile route. These are two distinct published measurements. The yellow-blazed Cliff Trail is a strenuous alternative with rough terrain and rocks that may be slippery; skip it in icy conditions. The self-guided hike is separate from the 1–3 PM Open House at the South Beach Concessions Building. Registration is not required. Park staff, a fire and hot drinks are available during the Open House; hot drinks have a suggested donation to Friends of Cunningham Falls and Gambrill State Parks. Sign the binder at the Falls Trailhead for the official 2027 sticker. The hike itself is not ranger-led.",
-      "trailName": "Red-blazed Cunningham Falls Lower Trail from the William Houck Area; return the same way.",
-      "trailTags": ["Lower Trail · First Day Hike"],
-      "trailUrl": "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
-      "allTrails": {
-        "url": "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
-        "label": "Cunningham Falls via Lower Trail · 1.2 mi · 4.6/5 (AllTrails)",
-        "id": 11505899,
-        "rating": 4.6
+      "routeNotes": "The Appalachian Trail passes the base of the memorial on its way between Georgia and Maine. For independent exploration, DNR also describes a roughly 0.6-mile Battle of Crampton’s Gap Interpretive Trail east of the arch. Both are local landmarks. The event listing does not specify which trails the ranger will use.",
+      "seasonalNotes": [
+        "October through March hours are 10 AM to sunset. Check for weather closures and event changes before leaving. For event questions call 301-791-4656.",
+        "Bring warm layers, water, snacks and boots with good grip. Ice can hide under leaves. Stay together on marked paths, respect private land and turn back if footing is unsafe. Leave time to return before dark."
+      ],
+      "trailMap": {
+        "image": "maps/south-mountain-map.svg",
+        "fallbackImage": "maps/south-mountain-map.webp",
+        "alt": "Gathland site sketch. The Appalachian Trail passes the memorial arch at Crampton’s Gap. The battlefield interpretive trail lies downhill to the east. No guided route is drawn.",
+        "note": "Meet at the War Correspondents Memorial Arch. The illustration shows landmarks only. The guided route is unpublished."
       },
+      "trailUrl": "https://dnr.maryland.gov/publiclands/Pages/firstdayhikes.aspx",
       "routeSources": {
         "nps": {
-          "url": "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
-          "description": "Lower Trail · ½ mile each way, red blaze (Maryland DNR)",
-          "label": "Maryland DNR"
-        },
-        "allTrails": {
-          "url": "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
-          "description": "Cunningham Falls via Lower Trail",
-          "label": "AllTrails"
+          "label": "Maryland DNR",
+          "url": "https://dnr.maryland.gov/publiclands/Pages/firstdayhikes.aspx",
+          "description": "First Day Hikes · See Gathland State Park in Frederick County for registration and updates."
         }
       },
-      "difficultyNote": "AllTrails rates this route Easy. Maryland DNR describes the Lower Trail as easy to moderate.",
-      "statsNote": "AllTrails route: 1.2 miles, 164 ft gain, Easy, 4.6/5. Maryland DNR describes the Lower Trail as ½ mile each way (about 1 mile round trip); its published route measurement and the AllTrails track are distinct.",
-      "routeGeometryVerified": false,
-      "seasonalNotes": [
-        "Winter park hours are 10 AM until sunset. Limited cellular service: download maps before arriving. Verify winter restroom availability before departure. Check weather, park alerts and trail conditions. Bring warm layers, gloves, water, snacks and footwear with good traction. Stay on marked trails and designated viewing areas; do not climb the waterfall or walk on frozen water. Shorten or skip the hike if conditions are unsafe. Gift shop availability on New Year’s Day is unconfirmed; no NPS passport cancellation stamp is confirmed here. The official 2027 First Day Hike sticker is the primary collectible. Call the park at 301-271-7574 to verify winter restroom availability and current conditions."
-      ],
       "resources": [
         {
-          "label": "Cunningham Falls State Park information (Maryland DNR)",
-          "url": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx"
+          "label": "Official Gathland park map",
+          "url": "https://dnr.maryland.gov/publiclands/Pages/parkmaps/gathlandmap.aspx"
         },
         {
-          "label": "2027 First Day Hike Open House details (Maryland DNR)",
-          "url": "https://dnr.maryland.gov/publiclands/Pages/firstdayhikes.aspx"
+          "label": "Hiking at Gathland (Maryland DNR)",
+          "url": "https://dnr.maryland.gov/publiclands/Pages/western/Gathland/Hiking-Gathland.aspx"
+        },
+        {
+          "label": "How to recognize trail blazes (Appalachian Trail Conservancy)",
+          "url": "https://appalachiantrail.org/experience/hike-the-trail/essential-skills/navigation-tools/"
+        },
+        {
+          "label": "Winter hiking tips (National Park Service)",
+          "url": "https://www.nps.gov/articles/000/winterhikingtips.htm"
         }
       ],
-      "passportStamp": {
-        "name": "No confirmed passport cancellation stamp at this location",
-        "address": "Cunningham Falls State Park, William Houck Area, Thurmont, Maryland",
-        "url": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx",
-        "detail": "The 2027 First Day Hike sticker is the confirmed collectible."
-      },
-      "badge": {
-        "name": "Cunningham Falls – First Day Hike",
-        "unlockedImage": "badges/cunningham-falls-color.webp",
-        "lockedImage": "badges/cunningham-falls-grayscale.webp"
-      },
       "story": {
-        "title": "Maryland’s tallest cascading waterfall",
-        "text": "Cunningham Falls is Maryland’s tallest cascading waterfall: the Maryland Geological Survey lists its height as approximately 78 feet and classifies it as cascading rather than a single free-falling drop. Its water steps over successive rock ledges. The falls are also called McAfee Falls by the park. The 78-foot figure is approximate; the Geological Survey notes that few Maryland waterfalls have been accurately measured by survey methods. From the safe viewing area, notice how the ledges divide the flow and how the amount of water changes with weather and season. Ask why winter rain, snowmelt, freezing temperatures and ice can change what the falls look and sound like. First Day Hikes are part of a nationwide America’s State Parks initiative that invites all 50 states to welcome the new year outdoors.",
-        "findIt": "From the designated viewing area, count the visible cascades. If winter flow is low, count the rock ledges water flows over without leaving the trail or climbing on rocks.",
-        "oneMoreThing": "The official hike is self-guided. The separate New Year’s Day Open House brings visitors to the South Beach Concessions Building to meet park staff, warm up by the fire and enjoy hot drinks; donations support Friends of Cunningham Falls and Gambrill State Parks. Sign the trailhead binder for the 2027 First Day Hike sticker. This final Christmas challenge adventure is also the first outdoor exploration of a new year.",
+        "title": "The Journalist Who Built a Castle in the Mountains",
+        "text": "Three words on a stone doorway high on South Mountain say “Good Night Gath.” Who was Gath? And why would anyone say good night to an empty room?\n\nWrite down George Alfred Townsend’s initials. Add an H. You’ve just discovered the pen name of a Civil War reporter who sent news home to families waiting for word from the front.\n\nA gap is a low place in a ridge. Crossing there saved travelers a steep climb. On September 14, 1862, Union and Confederate soldiers fought for control of Crampton’s Gap during the Battle of South Mountain. Years later, Gath came here to research a novel. He loved the gap so much that he made it his summer home, Gapland.\n\nOne of his creations looks like a castle gate. In 1896 he dedicated the War Correspondents Memorial Arch to fellow reporters. And that mysterious doorway? Gath built a stone burial room called a mausoleum for himself. He was buried elsewhere. The room stayed empty.",
+        "findIt": "Look for three little arches above one big opening. Imagine sending a newspaper a one-sentence report about what you can see through one of them.",
+        "oneMoreThing": "Gath designed ten structures at Gapland, including a hall and a lodge. Listen closely to the names. Gapland was the estate in the gap. Gathland, the park, takes its name from the writer. In 1946 the arch was rededicated to correspondents of all wars.",
         "sources": [
           {
-            "label": "Cunningham Falls trail information (Maryland DNR)",
-            "url": "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx"
+            "label": "Townsend, Gapland and the arch (Maryland DNR)",
+            "url": "https://dnr.maryland.gov/publiclands/Pages/western/Gathland/History-Gathland.aspx"
           },
           {
-            "label": "Maryland's highest waterfalls (Maryland Geological Survey)",
-            "url": "https://mgs.md.gov/geology/highest_waterfalls_and_mountains.html"
+            "label": "The Battle of South Mountain (Maryland DNR)",
+            "url": "https://dnr.maryland.gov/publiclands/pages/western/southmountainbattlefield/battle-of-south-mountain.aspx"
+          },
+          {
+            "label": "The arch and the unused mausoleum (Visit Frederick)",
+            "url": "https://www.visitfrederick.org/blog/stories/post/frederick-countys-war-correspondents-arch-the-first-of-its-kind/"
           }
         ],
         "moreHistorySources": [
           {
-            "label": "Cunningham Falls State Park information (Maryland DNR)",
-            "url": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx"
+            "label": "Crampton’s Gap and the battlefield trails (Maryland DNR)",
+            "url": "https://dnr.maryland.gov/publiclands/pages/western/southmountainbattlefield/visiting.aspx"
           },
           {
-            "label": "Maryland's highest waterfalls (Maryland Geological Survey)",
-            "url": "https://mgs.md.gov/geology/highest_waterfalls_and_mountains.html"
-          },
-          {
-            "label": "2027 First Day Hike Open House (Maryland DNR)",
-            "url": "https://dnr.maryland.gov/publiclands/Pages/firstdayhikes.aspx"
+            "label": "Gathland and the Blue Ridge (National Park Service)",
+            "url": "https://www.nps.gov/places/gathland-state-park.htm"
           }
         ]
       },
-      "parkType": "Maryland State Park",
-      "location": "Thurmont, Maryland",
-      "region": "Catoctin Mountains",
-      "routeProvider": "alltrails"
+      "passportStamp": {
+        "name": "Ask a ranger about keepsakes",
+        "address": "900 Arnoldstown Road, Jefferson, MD 21755",
+        "url": "https://dnr.maryland.gov/publiclands/Pages/western/gathland.aspx",
+        "detail": "DNR offers First Day Hike stickers at select sites while supplies last. A sticker, NPS passport cancellation and Junior Ranger badge are all unconfirmed at Gathland. Try sketching the arch in your passport."
+      },
+      "badge": {
+        "name": "South Mountain Explorer",
+        "unlockedImage": "badges/south-mountain.webp",
+        "lockedImage": "badges/south-mountain-locked.webp"
+      },
+      "mission": "Trace the ridge in the air. Imagine guiding a wagon across South Mountain in 1862. Where would you cross? Why would a gap help?",
+      "secondMission": "Look for a shape, a name or a symbol on the arch or in its illustration. What would you tell a reader about the people this monument honors?"
     },
     {
       "id": 4,
@@ -1066,7 +1058,7 @@
         },
         "coordinateAccuracy": "exact"
       },
-      "description": "Walk the official Snavely Ford loop, then visit Burnside Bridge and the Witness Sycamore from nearby Auto Tour Stop 8.",
+      "description": "Can you find a tree in a photograph taken more than 160 years ago, then meet it in person? Look beside Burnside Bridge and explore the bends of Antietam Creek on the Snavely Ford loop.",
       "distanceMiles": 2,
       "distanceEstimated": false,
       "difficulty": "moderate",
@@ -1097,8 +1089,8 @@
         "https://www.nps.gov/anti/planyourvisit/conditions.htm",
         "https://www.alltrails.com/trail/us/maryland/snavely-s-ford-trail-and-burnside-bridge-loop"
       ],
-      "mission": "Follow Antietam Creek until you can see it bend.",
-      "secondMission": "Find a trail marker on the Snavely Ford loop and use it to check your direction.",
+      "mission": "Find a bend in Antietam Creek from the trail. Trace its shape in the air. Which way is the water moving?",
+      "secondMission": "Find a trail marker on the Snavely Ford loop. Use it to show your hiking partner where the path goes next.",
       "allTrailsRouteType": "verified",
       "durationMinutes": 125,
       "durationLabel": "2 hr 5 min",
@@ -1114,17 +1106,13 @@
       },
       "scheduleNumber": 7,
       "missions": [
-        "Follow Antietam Creek until you can see it bend.",
-        "Find a trail marker on the Snavely Ford loop and use it to check your direction.",
-        "Count the stone arches at Burnside Bridge.",
-        "Match the witness sycamore beside the bridge to the young tree in Gardner’s 1862 photo.",
-        "Look up at the steep bank across the creek. What could someone up there see that someone on the bridge couldn’t?"
+        "Find a bend in Antietam Creek from the trail. Trace its shape in the air. Which way is the water moving?",
+        "Find a trail marker on the Snavely Ford loop. Use it to show your hiking partner where the path goes next.",
+        "Count the stone arches of Burnside Bridge. Trace one curve with your finger in the air. Where does it carry the weight of the road?",
+        "Find the young sycamore under the arrow in Gardner’s photograph. Use the end of the bridge as a clue to spot the same tree today.",
+        "Compare the bridge and high bank with the 1862 photograph. Can you find three things that have changed and three that look the same?"
       ],
       "resources": [
-        {
-          "label": "Gardner’s Burnside Bridge photograph (Library of Congress)",
-          "url": "https://www.loc.gov/item/2002713093/"
-        },
         {
           "label": "Antietam hiking trails (NPS)",
           "url": "https://www.nps.gov/anti/planyourvisit/hiking.htm"
@@ -1134,16 +1122,8 @@
           "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm"
         },
         {
-          "label": "Burnside Bridge (NPS)",
-          "url": "https://www.nps.gov/places/antietam-battlefield-burnside-bridge.htm"
-        },
-        {
           "label": "Union Advance Trail to Burnside Bridge (NPS)",
           "url": "https://www.nps.gov/anti/planyourvisit/union-advance-trail-guide.htm"
-        },
-        {
-          "label": "Burnside Sycamore / witness tree (NPS)",
-          "url": "https://www.nps.gov/anti/learn/nature/trees-and-shrubs.htm"
         },
         {
           "label": "Antietam hours and holiday closures (NPS)",
@@ -1180,10 +1160,10 @@
       "trailName": "AllTrails Snavely Ford and Burnside Bridge loop from Auto Tour Stop 8; NPS lists the Snavely Ford core loop separately.",
       "trailTags": ["Snavely Ford Trail · Burnside Bridge walk"],
       "story": {
-        "title": "Find the tree in the photograph",
-        "text": "Burnside Bridge was built in 1836 to connect Sharpsburg with Rohrersville. During the Battle of Antietam on September 17, 1862, it was known as the Rohrbach or Lower Bridge. Confederate General Robert Toombs and fewer than 500 Georgia soldiers held the high ground above Antietam Creek against three Union assaults for more than three hours. The creek’s steep banks, open approach and narrow bridge gave the defenders a strong position. Around 1 p.m., Union troops crossed downstream while another attack pressed the bridge; Toombs’s force retreated, and the delay helped Confederate reinforcements under A.P. Hill reach the battlefield from Harpers Ferry. Alexander Gardner photographed the bridge in September 1862. A sycamore beside the stonework appears in the photograph and still stands today. The bridge remained in road use until 1966, when a bypass allowed it to be restored to its 1862 appearance.",
-        "findIt": "Compare Gardner’s 1862 photograph with the bridge and witness sycamore. From the public path, look at the high bank and open ground to understand why the approach was difficult; stay off the creek banks.",
-        "oneMoreThing": "The Snavely Ford loop follows Antietam Creek to a separate crossing site used by Union troops under Isaac Rodman while fighting continued at the bridge. The historic ford is on private property, so use the public marker and remain on the trail. The nearby bridge has three stone arches; count them from the public viewing area.",
+        "title": "The Tree That Remembers",
+        "text": "Look at the little tree beside the bridge in the old photograph. If you could step into that picture, Abraham Lincoln would be president. The sycamore was only a few years old.\n\nOn September 17, 1862, soldiers fought for hours to cross Antietam Creek here. Days later, Alexander Gardner set up his camera. He came to photograph the bridge, and the young tree got into the picture too.\n\nNow look up from the photograph. The same sycamore is still growing beside the bridge. People call it a witness tree because it was alive when the battle happened. If you could ask it one question about the years since then, what would you ask?",
+        "findIt": "Look from the public path. Match the stonework to the photograph first, then look for the tree beside it. Stay off the creek banks.",
+        "oneMoreThing": "Built in 1836, the crossing was called the Rohrbach or Lower Bridge. The narrow approach and steep bank gave Confederate defenders a clear view of the Union forces trying to cross. While fighting continued here, Union soldiers under Isaac Rodman crossed downstream at Snavely Ford. You can see a marker from the public trail. The bridge carried road traffic until 1966.",
         "sources": [
           {
             "label": "Open Alexander Gardner’s September 1862 Burnside Bridge photograph (Library of Congress)",
@@ -1196,10 +1176,6 @@
           {
             "label": "Burnside Bridge history (NPS)",
             "url": "https://www.nps.gov/places/antietam-battlefield-burnside-bridge.htm"
-          },
-          {
-            "label": "Open the NPS annotated Gardner photo showing the witness tree",
-            "url": "https://npgallery.nps.gov/AssetDetail/49892793-8d5b-4cd4-a0f7-e5e53c5d94cb"
           }
         ],
         "moreHistorySources": [
@@ -1207,15 +1183,172 @@
             "label": "Snavely Ford Trail and public marker (NPS)",
             "url": "https://www.nps.gov/anti/planyourvisit/snavely-ford-trail.htm"
           }
+        ],
+        "photo": {
+          "image": "photos/burnside-bridge-1862.jpg",
+          "alt": "An arrow points to the leafy young sycamore at the near end of Burnside Bridge, on the left of the 1862 photograph.",
+          "caption": "Burnside Bridge, September 1862 · Alexander Gardner, Library of Congress. Arrow added by the National Park Service.",
+          "url": "https://npgallery.nps.gov/AssetDetail/49892793-8d5b-4cd4-a0f7-e5e53c5d94cb"
+        }
+      },
+      "routeProvider": "alltrails",
+      "optional": true,
+      "missionTitles": [
+        "Creek Explorer",
+        "Trail Navigator",
+        "Bridge Engineer",
+        "Witness Tree Detective",
+        "Then and Now"
+      ],
+      "missionNote": "Stay on public paths and use the photograph for clues. The ford itself is on private land. Pause for a quiet moment to remember the people who fought here."
+    },
+    {
+      "id": 7,
+      "scheduleNumber": 8,
+      "slug": "cunningham-falls",
+      "name": "Cunningham Falls",
+      "trailMap": {
+        "image": "maps/cunningham-falls-map.svg",
+        "fallbackImage": "maps/cunningham-falls-map.webp",
+        "alt": "Schematic of the red-blazed Lower Trail from William Houck Area parking to Cunningham Falls. South Beach is a separate landmark. Not for navigation.",
+        "note": "Follow the Lower Trail out and back. DNR describes about 1 mile round trip. AllTrails maps 1.2 miles."
+      },
+      "subtitle": "Bonus waterfall walk · Lower Trail",
+      "park": "Cunningham Falls State Park",
+      "parkCode": "cunn",
+      "parkUrl": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx",
+      "address": "14274 William Houck Drive, Thurmont, MD 21788",
+      "drivingDestination": "14274 William Houck Drive, Thurmont, MD 21788",
+      "arrivalNote": "Look for designated day-use parking near the Lower Trail in the William Houck Area. The Manor Area at Catoctin Furnace is a separate destination.",
+      "feeNote": "Vehicle fees can vary by season. Check current rates and payment options before visiting.",
+      "feeUrl": "https://dnr.maryland.gov/publiclands/Pages/parkinfo.aspx?parkname=Cunningham+Falls",
+      "trailhead": {
+        "name": "William Houck Area day-use parking near Lower Trail",
+        "coordinates": {
+          "latitude": 39.619158,
+          "longitude": -77.466383
+        },
+        "coordinateAccuracy": "approximate"
+      },
+      "description": "Can you hear the falls before you see them? Follow the red blazes through the forest to Maryland’s tallest cascading waterfall. Take this bonus adventure whenever the trail is open and conditions are safe, even after the challenge ends.",
+      "distanceMiles": 1.2,
+      "distanceEstimated": false,
+      "distanceLabel": "1.2 miles (AllTrails; DNR describes about 1 mile round trip)",
+      "elevationGainFeet": 164,
+      "elevationGainLabel": "164 ft gain (AllTrails)",
+      "durationMinutes": 60,
+      "durationLabel": "30–60 min family hiking estimate",
+      "allTrailsTimeLabel": "30 min avg",
+      "allTrailsRouteType": "verified",
+      "statsSource": "alltrails",
+      "difficulty": "easy",
+      "routeType": "out_and_back",
+      "returnsToStart": true,
+      "mission": "Be the family navigator. Spot a red blaze and show your hiking partner how it marks the Lower Trail.",
+      "secondMission": "Find three clues to the season. Try looking up in the branches, down at the ground and out into the forest.",
+      "missionTitles": [
+        "Follow the Red Blazes",
+        "Forest Detective",
+        "Count the Cascades",
+        "Waterfall Listener",
+        "Waterfall Storyteller"
+      ],
+      "missions": [
+        "Be the family navigator. Spot a red blaze and show your hiking partner how it marks the Lower Trail.",
+        "Find three clues to the season. Try looking up in the branches, down at the ground and out into the forest.",
+        "From the viewing area, count the steps the water takes down the rocks. If the flow is low, count the ledges instead.",
+        "Where do you first hear the falls? From the trail, look for a crack or ledge that changes the water’s song. If it’s quiet, imagine the sound after rain.",
+        "Imagine you’re a raindrop at the top. Tell the story of your trip down the falls. Which sight or sound would you bring home?"
+      ],
+      "missionNote": "Choose what to try from designated trails and viewing areas. Stay off the rocks around the falls.",
+      "highlights": [
+        "Cunningham Falls, Maryland’s tallest cascading waterfall",
+        "Red-blazed Lower Trail",
+        "Catoctin Mountains forest and mountain scenery",
+        "Rock ledges and changing water patterns"
+      ],
+      "routeNotes": "Follow the red-blazed Lower Trail from the William Houck Area toward Cunningham Falls. DNR describes it as ½ mile each way, with interpretive signs and benches; the trail ends at the falls. Return along the same trail from the designated viewing area. The official round trip is about 1 mile; AllTrails maps a slightly longer 1.2-mile route. These are two distinct published measurements. The yellow-blazed Cliff Trail is a strenuous alternative with rough terrain and rocks that may be slippery; skip it in icy conditions.",
+      "trailName": "Red-blazed Cunningham Falls Lower Trail from the William Houck Area; return the same way.",
+      "trailTags": ["Lower Trail"],
+      "trailUrl": "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
+      "allTrails": {
+        "url": "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
+        "label": "Cunningham Falls via Lower Trail · 1.2 mi · 4.6/5 (AllTrails)",
+        "id": 11505899,
+        "rating": 4.6
+      },
+      "routeSources": {
+        "nps": {
+          "url": "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx",
+          "description": "Lower Trail · ½ mile each way, red blaze (Maryland DNR)",
+          "label": "Maryland DNR"
+        },
+        "allTrails": {
+          "url": "https://www.alltrails.com/trail/us/maryland/cunningham-falls-via-lower-trail",
+          "description": "Cunningham Falls via Lower Trail",
+          "label": "AllTrails"
+        }
+      },
+      "difficultyNote": "AllTrails rates this route Easy. Maryland DNR describes the Lower Trail as easy to moderate.",
+      "statsNote": "AllTrails route: 1.2 miles, 164 ft gain, Easy, 4.6/5. Maryland DNR describes the Lower Trail as ½ mile each way (about 1 mile round trip); its published route measurement and the AllTrails track are distinct.",
+      "routeGeometryVerified": false,
+      "seasonalNotes": [
+        "Winter park hours are 10 AM until sunset. Limited cellular service: download maps before arriving. Verify winter restroom availability before departure. Check weather, park alerts and trail conditions. Bring warm layers, gloves, water, snacks and footwear with good traction. Stay on marked trails and designated viewing areas; do not climb the waterfall or walk on frozen water. Shorten or skip the hike if conditions are unsafe. Call 301-271-7574 for current conditions.",
+        "Optional event on January 1, 2027 only — the First Day Hike Open House runs from 1–3 PM at the South Beach Concessions Building. The Lower Trail walk is self-guided and can be enjoyed on another day."
+      ],
+      "resources": [
+        {
+          "label": "Cunningham Falls State Park information (Maryland DNR)",
+          "url": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx"
+        },
+        {
+          "label": "2027 First Day Hike Open House details (Maryland DNR)",
+          "url": "https://dnr.maryland.gov/publiclands/Pages/firstdayhikes.aspx"
+        }
+      ],
+      "passportStamp": {
+        "name": "No confirmed passport cancellation stamp at this location",
+        "address": "Cunningham Falls State Park, William Houck Area, Thurmont, Maryland",
+        "url": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx",
+        "detail": "Ask park staff about souvenirs. No sticker, stamp or event attendance is needed for this badge."
+      },
+      "badge": {
+        "name": "Cunningham Falls Waterfall Explorer",
+        "unlockedImage": "badges/cunningham-falls-color.webp",
+        "lockedImage": "badges/cunningham-falls-grayscale.webp"
+      },
+      "story": {
+        "title": "The Waterfall That Walks Down a Mountain",
+        "text": "Some waterfalls leap off cliffs. This one takes the stairs.\n\nImagine you’re a raindrop sliding toward the first ledge at Cunningham Falls. Do you tumble over the edge in a ribbon of foam? Or slip sideways into a crack and pop out beside a different stream of drops?\n\nAll the way down, the rocks split the water apart and bring it back together. Those steps make this kind of waterfall a cascade. On a rainy day your ride might roar. On a dry day you might have a whole ledge to yourself.",
+        "findIt": "From the designated viewing area, pick a spot near the top and follow one ribbon of water with your eyes. Where does it split or join another one? If the rocks are dry, imagine its path.",
+        "oneMoreThing": "The park also calls this waterfall McAfee Falls. The Maryland Geological Survey lists Cunningham Falls as Maryland’s tallest cascading waterfall at about 78 feet. That’s the height of all the steps together. The survey says few Maryland waterfalls have been measured precisely. Rain, snowmelt and ice can change the sights and sounds from one visit to the next.",
+        "sources": [
+          {
+            "label": "Cunningham Falls trail information (Maryland DNR)",
+            "url": "https://dnr.maryland.gov/publiclands/Pages/western/CunninghamFalls/Hiking-CunninghamFalls.aspx"
+          },
+          {
+            "label": "Maryland's highest waterfalls (Maryland Geological Survey)",
+            "url": "https://mgs.md.gov/geology/highest_waterfalls_and_mountains.html"
+          }
+        ],
+        "moreHistorySources": [
+          {
+            "label": "Cunningham Falls State Park information (Maryland DNR)",
+            "url": "https://dnr.maryland.gov/publiclands/Pages/western/cunningham.aspx"
+          }
         ]
       },
+      "parkType": "Maryland State Park",
+      "location": "Thurmont, Maryland",
+      "region": "Catoctin Mountains",
       "routeProvider": "alltrails",
       "optional": true
     }
   ],
   "startLabel": "First hike",
   "goal": 6,
-  "targetMiles": 8.3,
-  "targetElevationGainFeet": 480,
-  "targetElevationGainKnownHikes": 4
+  "targetMiles": 9.1,
+  "targetElevationGainFeet": 316,
+  "targetElevationGainKnownHikes": 3
 }

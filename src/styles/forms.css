@@ -114,9 +114,6 @@ fieldset small {
   display: grid;
   gap: 10px;
 }
-.choice-grid--five {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
 .choice-grid--six {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }

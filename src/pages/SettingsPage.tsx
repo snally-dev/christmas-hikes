@@ -14,7 +14,8 @@ import type { StorageEnvelope } from "../types";
 import { createExport, parseBackup } from "../lib/storage";
 
 export function SettingsPage() {
-  const { records, edition, replaceRecords, resetRecords } = useRecords();
+  const { records, edition, readFailed, previousAward, finalMemory, replaceRecords, resetRecords } =
+    useRecords();
   const inputRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -23,7 +24,9 @@ export function SettingsPage() {
   const [confirmingReset, setConfirmingReset] = useState(false);
 
   const exportData = () => {
-    const blob = new Blob([createExport(records, edition)], { type: "application/json" });
+    const blob = new Blob([createExport(records, edition, { previousAward, finalMemory })], {
+      type: "application/json",
+    });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -56,7 +59,7 @@ export function SettingsPage() {
   };
 
   const restoreBackup = () => {
-    if (!pendingBackup || !replaceRecords(pendingBackup.records)) return;
+    if (!pendingBackup || !replaceRecords(pendingBackup)) return;
     const count = pendingBackup.records.length;
     setPendingBackup(undefined);
     setMessage(`Imported ${count} adventure record${count === 1 ? "" : "s"}.`);
@@ -103,9 +106,12 @@ export function SettingsPage() {
           </div>
           <div>
             <h2>Export a backup</h2>
-            <p>Download all {edition.year} adventure records as a JSON file.</p>
+            <p>
+              Download all {edition.year} adventure records and your challenge keepsake as a JSON
+              file.
+            </p>
           </div>
-          <button className="button button--secondary" onClick={exportData}>
+          <button className="button button--secondary" disabled={readFailed} onClick={exportData}>
             <FileJson /> Export JSON
           </button>
         </section>
